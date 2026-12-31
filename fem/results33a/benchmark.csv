@@ -1,0 +1,3 @@
+case,original_MiB,repeat_MiB,repeat_wall_s,repeat_rate,identical
+coarse,720.257812,220.15625,94.2725719,0.0636452351,True
+standing,1213.96094,219.816406,213.646209,0.0280838122,True
