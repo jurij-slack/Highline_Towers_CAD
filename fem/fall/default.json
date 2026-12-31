@@ -1,0 +1,16 @@
+{
+  "walker_kg": 72.0,
+  "height_m": 1.70,
+  "com_m": 0.95,
+  "harness_m": 0.90,
+  "leash_m": 1.20,
+  "diameter_m": 0.0127,
+  "EA_N": 50000.0,
+  "ring_kg": 0.058,
+  "ring_ID_m": 0.072,
+  "gravity_m_s2": 9.81,
+  "seconds": 6.0,
+  "elements": 32,
+  "step_us": 1,
+  "sample_us": 1000
+}

@@ -1,0 +1,10 @@
+{
+  "revision": "712d04323d9f8d20ba589c3fc8a29ebe7466dc66",
+  "sag_m": 3.6367992360385424,
+  "tension_N": 2528.481861931006,
+  "elastic_J": 2416.1585219116087,
+  "elastic_difference_J": -6.184563972055912e-11,
+  "static_max_difference_m": 2.9715119254092315e-13,
+  "release_max_difference_m": 2.7506930067033863e-10,
+  "release_ring_rise_m": 0.06267876323457866
+}
