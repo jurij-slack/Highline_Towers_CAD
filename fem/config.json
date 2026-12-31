@@ -1,0 +1,27 @@
+{
+  "installation": "installations/exports/existing_permarig",
+  "gravity_m_s2": 9.81,
+  "reference_span_m": 50.0,
+  "mesh": {"line": 8, "guy": 8, "beam": 1},
+  "rig": {
+    "pretension_N": 2000.0,
+    "walker_kg": 72.0,
+    "run": "B_4_60_m2",
+    "assembly_kg": 2.88,
+    "hardware_kg": {"shackles": 0.216, "weblock": 0.215},
+    "internal_m": 4.0,
+    "external_m": 4.0,
+    "limiter": "dyneemite",
+    "outer_main": "dyneemite",
+    "outer_backup": "dyneemite",
+    "backup_extra": 0.025,
+    "centre_m": 5.0,
+    "centre_main": 65,
+    "centre_backup": "dyneemite",
+    "sleeves": ["lsdtube", 163]
+  },
+  "aluminium": {"E_Pa": 70000000000, "G_Pa": 27000000000, "density_kg_m3": 2700, "plate_density_kg_m3": 2810},
+  "bases": {"A": "fixed", "B": "fixed"},
+  "guy": {"EA_N": 400000, "kg_m": 0.035, "preload_N": 600, "anchor_N_m": null},
+  "guy_overrides": {}
+}

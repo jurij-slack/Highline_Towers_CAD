@@ -1,0 +1,328 @@
+"""Sparse incremental equilibrium on the resolved installation graph."""
+
+import csv
+import itertools
+from hashlib import sha256
+
+import numpy as np
+from scipy.sparse import coo_matrix
+from scipy.sparse.linalg import spsolve
+
+from .beam import Beams, rotate, spin
+from .guys import Guys
+from .materials import ROOT, Aluminium, read
+from .rig import UP, Rig
+
+
+def rows(path):
+    with open(path) as f:
+        return list(csv.DictReader(f))
+
+
+def snapshot(cfg):
+    geo = read(cfg["installation"] + "/resolved_geometry.json")
+    if sha256((ROOT / geo["source"]).read_bytes()).hexdigest() != geo["configuration_sha256"]:
+        raise ValueError("Stale installation export")
+    return geo
+
+
+def endpoints(line):
+    return np.array([line["start_mm"], line["end_mm"]]) / 1000
+
+
+def transform(r):
+    """Rigid offset map from master spatial increment to end increment."""
+    T = np.broadcast_to(np.eye(6), (*r.shape[:-1], 6, 6)).copy()
+    T[..., :3, 3:] = -spin(r)
+    return T
+
+
+def balance(weights, supports, g):
+    """External wrench about the local site origin in the current geometry."""
+    F, M = np.zeros(3), np.zeros(3)
+    for xyz, mass in weights:
+        w = -g * mass[:, None] * UP
+        F += w.sum(0)
+        M += np.cross(xyz, w).sum(0)
+    for xyz, f, m in supports:
+        F += f
+        M += np.cross(xyz, f) + m
+    return {"force_N": F, "moment_Nm": M}
+
+
+class Installation:
+    def __init__(self, cfg):
+        geo = self.geo = snapshot(cfg)
+        directory = ROOT / cfg["installation"]
+        nodes = rows(directory / "structural_nodes.csv")
+        elements = rows(directory / "structural_elements.csv")
+        sections = {s["section_id"]: s for s in rows(ROOT / "models/exports/cross_sections.csv")}
+        materials = read("models/config/materials.json")
+        xyz = {r["node_id"]: np.array([float(r[k + "_mm"]) for k in "xyz"]) / 1000 for r in nodes}
+        names = {r["legacy_references"]: r["node_id"] for r in nodes}
+        heads = [names[k + "_Plate_Reference"] for k in "AB"]
+        slaves = {
+            e["start_node"]: e["end_node"]
+            for e in elements
+            if e["element_type"] == "rigid_link" and e["end_node"] in heads
+        }
+        if len(slaves) != 8:
+            raise ValueError("Expected four plate-to-chord links per tower")
+        self.ids, self.records, pairs, offsets, props = {}, [], [], [], []
+
+        def index(key):
+            return self.ids.setdefault(key, len(self.ids))
+
+        self.head = np.array([index(k) for k in heads])
+        count = cfg["mesh"]["beam"]
+        if not isinstance(count, int) or count < 1:
+            raise ValueError("Positive beam subdivision required")
+        for e in elements:
+            if e["element_type"] == "rigid_link":
+                continue
+            if (
+                e["element_type"] != "beam"
+                or "6082" not in materials[e["material_id"]]["description"]
+            ):
+                raise ValueError(e["element_id"])
+            s = sections[e["cross_section_id"]]
+            assert s["Iy_mm4"] == s["Iz_mm4"]
+            a, b = e["start_node"], e["end_node"]
+            if (
+                abs(np.linalg.norm(xyz[b] - xyz[a]) * 1000 - float(e["geometric_length_mm"]))
+                > 0.001
+            ):
+                raise ValueError("Inconsistent beam and node snapshots")
+            keys = [a]
+            for j in range(1, count):
+                key = e["element_id"] + f"#{j}"
+                xyz[key] = xyz[a] + (xyz[b] - xyz[a]) * j / count
+                keys.append(key)
+            keys.append(b)
+            for j, ends in enumerate(itertools.pairwise(keys)):
+                masters = [slaves.get(k, k) for k in ends]
+                pairs.append([index(k) for k in masters])
+                offsets.append([xyz[k] - xyz[m] for k, m in zip(ends, masters)])
+                props.append(
+                    [
+                        float(s["area_mm2"]) * 1e-6,
+                        float(s["Iy_mm4"]) * 1e-12,
+                        float(s["J_mm4"]) * 1e-12,
+                        float(s["outside_diameter_mm"]) * 0.0005,
+                    ]
+                )
+                self.records.append((e, j, ends))
+        self.X = np.array([xyz[k] for k in self.ids])
+        self.u = np.zeros_like(self.X)
+        self.R = np.tile(np.eye(3), (len(self.X), 1, 1))
+        self.pair, self.offset = np.array(pairs), np.array(offsets)
+        self.dofs = (self.pair[:, :, None] * 6 + np.arange(6)).reshape(-1, 12)
+        self.X0 = self.X[self.pair] + self.offset
+        self.delta = self.X0[:, 1] - self.X0[:, 0]
+        al = Aluminium(**cfg["aluminium"])
+        self.beams = Beams(self.delta, al, *np.array(props).T)
+        self.g = cfg["gravity_m_s2"]
+        self.legs, self.base = {}, {}
+        locked = np.zeros((len(self.X), 6), bool)
+        for k in "AB":
+            self.base[k] = xyz[names[k + "_Base_Centre"]]
+            legs = self.legs[k] = [self.ids[names[f"{k}_Base_Chord_{j}"]] for j in range(1, 5)]
+            locked[legs, : {"pin_each": 3, "fixed": 6}[cfg["bases"][k]]] = True
+        self.free = ~locked.ravel()
+        plate = read("models/config/geometry.json")["plate"]
+        x, y, z = np.array(plate["size_mm"]) / 1000
+        self.plate_mass = (
+            al.plate_density_kg_m3
+            * z
+            * (x * y - len(plate["holes_mm"]) * np.pi * (plate["hole_diameter_mm"] / 2000) ** 2)
+        )
+        self.cg = np.array([0.0, 0.0, -z / 2])
+        self.rig = Rig(cfg)
+        self.ends = endpoints(geo["lines"]["AB"])
+        self.line_arm = self.ends - self.X[self.head]
+        gs = geo["configuration"]["guy_lines"]
+        if len(gs) != 12 or len({s["anchor_id"] for s in gs}) != 12:
+            raise ValueError("Expected the twelve independent guys of existing_permarig")
+        records = [(s["id"], s["tower_id"], *endpoints(geo["lines"][s["id"]])) for s in gs]
+        if set(cfg["guy_overrides"]) - {r[0] for r in records}:
+            raise ValueError("Unknown guy override")
+        self.gh = np.array([self.head["AB".index(k)] for _, k, _, _ in records])
+        self.guy_arm = np.array([p for _, _, p, _ in records]) - self.X[self.gh]
+        self.guys = Guys(
+            cfg, [(key, k, a) for key, k, _, a in records], self.X[self.gh] + self.guy_arm
+        )
+        self.cut = None
+
+    def solve(self, case):
+        history, seed = [], None
+        if case == 3 and self.cut is None:
+            raise ValueError("LC2 inventory required")
+        for _ in range(35):
+            X = self.X + self.u
+            R = self.R[self.pair]
+            r = np.einsum("neij,nej->nei", R, self.offset)
+            du = self.u[self.pair] + r - self.offset
+            delta = self.delta + du[:, 1] - du[:, 0]
+            forces = self.beams.forces(delta, R)
+            load = forces.reshape(-1, 2, 6).copy()
+            load[:, :, 2] += self.beams.mass[:, None] * self.g / 2
+            resid = np.zeros((len(X), 6))
+            correction = np.zeros((len(X), 6, 6))
+
+            def accumulate(indices, arm, f, m=0.0, K=None, resid=resid, correction=correction):
+                # Include force transport and its geometric tangent.
+                np.add.at(resid[:, :3], indices, f)
+                np.add.at(resid[:, 3:], indices, np.cross(arm, f) + m)
+                np.add.at(correction[:, 3:, 3:], indices, spin(f) @ spin(arm))
+                if K is not None:
+                    T = transform(arm)[:, :3]
+                    np.add.at(correction, indices, T.transpose(0, 2, 1) @ K @ T)
+
+            accumulate(self.pair, r, load[:, :, :3], load[:, :, 3:])
+            cg = self.R[self.head] @ self.cg
+            accumulate(self.head, cg, np.tile(self.plate_mass * self.g * UP, (2, 1)))
+            guys, line, weights = {}, None, []
+            if case >= 1:
+                ga = np.einsum("nij,nj->ni", self.R[self.gh], self.guy_arm)
+                pull, K, guys = self.guys.evaluate(X[self.gh] + ga)
+                accumulate(self.gh, ga, -pull, K=K)
+            if case >= 2:
+                la = np.einsum("nij,nj->ni", self.R[self.head], self.line_arm)
+                line, weights, seed = self.rig.solve(
+                    X[self.head] + la, self.cut if case == 3 else None, seed
+                )
+                accumulate(self.head, la, -line["pulls_N"])
+            free = resid.ravel()[self.free]
+            history.append(float(max(abs(free))))
+            if history[-1] < 1e-5:
+                break
+            K = self.beams.tangent(delta, R)
+            T = np.zeros_like(K)
+            T[:, :6, :6], T[:, 6:, 6:] = transform(r[:, 0]), transform(r[:, 1])
+            K = T.transpose(0, 2, 1) @ K @ T
+            dofs = self.dofs
+            I, J = np.broadcast_arrays(dofs[:, :, None], dofs[:, None, :])
+            A = coo_matrix((K.ravel(), (I.ravel(), J.ravel())), shape=(resid.size,) * 2).tocsr()
+            ii, jj, kk = correction.nonzero()
+            A += coo_matrix(
+                (correction[ii, jj, kk], (6 * ii + jj, 6 * ii + kk)), shape=A.shape
+            ).tocsr()
+            step = np.zeros_like(resid)
+            step.ravel()[self.free] = spsolve(A[self.free][:, self.free], -free)
+            self.u += step[:, :3]
+            self.R = rotate(step[:, 3:]) @ self.R
+        else:
+            raise ArithmeticError(("Frame solve failed", history))
+        if case == 2:
+            self.cut = line["cut_m"]
+        weights.extend(
+            [
+                (X[self.head] + cg, np.full(2, self.plate_mass)),
+                ((self.X0 + du).reshape(-1, 3), np.repeat(self.beams.mass / 2, 2)),
+            ]
+        )
+        supports = []
+        for guy in guys.values():
+            nodes = guy["nodes_m"]
+            weights.append(
+                (
+                    nodes,
+                    np.r_[0.5, np.ones(len(nodes) - 2), 0.5] * guy["mass_kg"] / (len(nodes) - 1),
+                )
+            )
+            supports.append((nodes[-1], guy["anchor_reaction_N"], 0.0))
+        towers, members = self.recover(delta, forces, du)
+        for i, k in enumerate("AB"):
+            legs = self.legs[k]
+            f = resid[legs, :3].sum(0)
+            m = (resid[legs, 3:] + np.cross(X[legs] - self.base[k], resid[legs, :3])).sum(0)
+            supports.append((self.base[k], f, m))
+            towers[k].update(
+                base_m=self.base[k],
+                base_force_N=f,
+                base_moment_Nm=m,
+                head_u_m=self.u[self.head[i]].copy(),
+                head_m=X[self.head[i]],
+                AB_u_m=self.u[self.head[i]] + (self.R[self.head[i]] - np.eye(3)) @ self.line_arm[i],
+            )
+        return {
+            "towers": towers,
+            "guys": guys,
+            "line": line,
+            "balance": balance(weights, supports, self.g),
+            "free_residual_history": history,
+            "total_kg": sum(sum(m) for _, m in weights),
+        }, members
+
+    def recover(self, delta, forces, du):
+        N, M, T, vm = self.beams.recover(delta, forces)
+        towers, members = {}, []
+        for i, (e, j, ends) in enumerate(self.records):
+            kind = (
+                "chord"
+                if "_Chord_" in e["element_id"]
+                else ("diagonal" if "Diagonal" in e["element_id"] else "end_brace")
+            )
+            k = e["tower_id"]
+            towers.setdefault(k, {})
+            members.append(
+                {
+                    "tower": k,
+                    "element": e["element_id"],
+                    "member": e["member_id"],
+                    "part": j,
+                    "kind": kind,
+                    "section": e["cross_section_id"],
+                    "nodes": ends,
+                    "reference_m": self.X0[i],
+                    "u_m": du[i],
+                    "axial_N": N[i],
+                    "end_forces_N": forces[i].reshape(2, 6)[:, :3],
+                    "bending_Nm": M[i],
+                    "torsion_Nm": T[i],
+                    "vm_Pa": vm[i],
+                }
+            )
+        for k, tower in towers.items():
+            group = [m for m in members if m["tower"] == k]
+            tower["cuts"] = section_cuts(
+                group,
+                self.base[k],
+                forces,
+                np.array([e["tower_id"] == k for e, _, _ in self.records]),
+            )
+            worst = max(group, key=lambda m: max(m["vm_Pa"]))
+            end = np.argmax(worst["vm_Pa"])
+            tower["peak"] = {
+                "vm_Pa": worst["vm_Pa"][end],
+                "element": worst["element"],
+                "node": worst["nodes"][end],
+                "xyz_m": (worst["reference_m"] + worst["u_m"])[end],
+            }
+            for kind in ("chord", "diagonal", "end_brace"):
+                values = [m["axial_N"] for m in group if m["kind"] == kind]
+                tower[kind + "_range_N"] = [min(values), max(values)]
+            tower["member_bending_max_Nm"] = max(
+                np.linalg.norm(m["bending_Nm"], axis=1).max() for m in group
+            )
+        return towers, members
+
+
+def section_cuts(group, base, forces, mask):
+    """Resultants exerted on upper portion at each half panel, spatial axes."""
+    X0 = np.array([m["reference_m"] for m in group])
+    X = X0 + np.array([m["u_m"] for m in group])
+    z = X0[:, :, 2] - base[2]
+    levels = np.unique(np.round(z, 8))
+    chords = np.array([m["kind"] == "chord" for m in group])
+    wrenches = forces[mask].reshape(-1, 2, 6)
+    cuts = []
+    for h in (levels[1:] + levels[:-1]) / 2:
+        i = np.where((z.min(1) < h) & (z.max(1) > h))[0]
+        upper = z[i].argmax(1)
+        ratio = (h - z[i, 0]) / (z[i, 1] - z[i, 0])
+        centre = (X[i, 0] + ratio[:, None] * (X[i, 1] - X[i, 0]))[chords[i]].mean(0)
+        f = -wrenches[i, upper, :3]
+        m = -wrenches[i, upper, 3:] + np.cross(X[i, upper] - centre, f)
+        cuts.append({"height_m": h, "centre_m": centre, "force_N": f.sum(0), "moment_Nm": m.sum(0)})
+    return cuts
