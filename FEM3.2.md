@@ -102,14 +102,14 @@ D on A in standing receives 677.7 J net, dissipates 457.0 J viscously and 196.7 
 
 Absolute L peaks include the installed displacement. VM is the largest tube-end von Mises stress, and amplitude is the largest half-range on the fixed angular grid. Pressure refers to the underside. Times and locations can differ between columns. [Complete results](fem/results32/response.csv) include both head translation components in plan, elevation, rotation vector norm, acceleration norm, individual tube compression and bending, signed normal extrema, support motions and slack. The six seconds cover the source record without a free-decay extension.
 
-| Input | Layout | L A/B (mm) | VM A/B (MPa) | Amplitude A/B (MPa) | Lift A/B (mm) | Pressure A/B (kPa) |
-|---|---|---:|---:|---:|---:|---:|
-| Standing | B | 89.4 / 93.3 | 44.4 / 56.2 | 38.5 / 51.1 | 2.30 / 3.14 | 262 / 310 |
-| Standing | D | 87.3 / 87.9 | 57.4 / 65.4 | 45.1 / 48.5 | 1.92 / 1.92 | 304 / 370 |
-| 5.00 m/s | B | 84.5 / 85.1 | 16.7 / 18.9 | 11.8 / 14.3 | 0.88 / 1.24 | 224 / 238 |
-| 5.00 m/s | D | 68.7 / 70.8 | 38.7 / 40.3 | 15.7 / 15.8 | 0.11 / 0.15 | 139 / 156 |
-| 7.18 m/s | B | 110.0 / 94.5 | 32.9 / 30.8 | 23.9 / 27.0 | 1.85 / 1.81 | 286 / 312 |
-| 7.18 m/s | D | 88.5 / 89.5 | 46.4 / 48.2 | 22.0 / 29.5 | 0.33 / 0.55 | 192 / 221 |
+| Input    | Layout |   L A/B (mm) | VM A/B (MPa) | Amplitude A/B (MPa) | Lift A/B (mm) | Pressure A/B (kPa) |
+| -------- | ------ | -----------: | -----------: | ------------------: | ------------: | -----------------: |
+| Standing | B      |  89.4 / 93.3 |  44.4 / 56.2 |         38.5 / 51.1 |   2.30 / 3.14 |          262 / 310 |
+| Standing | D      |  87.3 / 87.9 |  57.4 / 65.4 |         45.1 / 48.5 |   1.92 / 1.92 |          304 / 370 |
+| 5.00 m/s | B      |  84.5 / 85.1 |  16.7 / 18.9 |         11.8 / 14.3 |   0.88 / 1.24 |          224 / 238 |
+| 5.00 m/s | D      |  68.7 / 70.8 |  38.7 / 40.3 |         15.7 / 15.8 |   0.11 / 0.15 |          139 / 156 |
+| 7.18 m/s | B      | 110.0 / 94.5 |  32.9 / 30.8 |         23.9 / 27.0 |   1.85 / 1.81 |          286 / 312 |
+| 7.18 m/s | D      |  88.5 / 89.5 |  46.4 / 48.2 |         22.0 / 29.5 |   0.33 / 0.55 |          192 / 221 |
 
 In standing the D pair reaches 19.79 kN individual tube compression, 174 N m member bending and 360 m/s² head acceleration. The high acceleration is a local model output at a rigid plate. In the highest bounce, adding the loops increases A's maximum tube bending from 59.4 to 80.1 N m. For the 5 m/s entry D leaves at least 87.5% contact on both plates. In standing its transverse peaks grow from B's 16.0/14.0 to 19.1/25.3 mm. On B's second tower the maximum horizontal plate movement is 32.1 mm, but the most travelled spring accumulates 215 mm slip through reversals. Wall penetration reaches 22.5 mm. The ground parameters and the continued validity of the idealised excavation at such motion are major uncertainties.
 

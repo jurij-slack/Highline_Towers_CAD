@@ -19,7 +19,7 @@ static M crossMatrix(const V& x) {
 extern "C" double evaluate(const int *size, const double *cfg, const double *node,
     const double *beam, const double *guy, const double *poly, const double *patch,
     const double *wall, const double *q, const double *load, const double *old,
-    double *trial, double *r, double *result, int freeze) {
+    double *trial, double *r, double *result, int freeze, double *parts) {
     const auto [nn,nb,ng,ns,nc,nw,np,head,base] =
         std::array<int,9>{size[0],size[1],size[2],size[3],size[4],size[5],size[6],size[7],size[8]};
     const double g=cfg[0], kn=cfg[1], kt=cfg[2], mu=cfg[3], area=cfg[4];
@@ -76,6 +76,7 @@ extern "C" double evaluate(const int *size, const double *cfg, const double *nod
             }
         }
     }
+    if(parts) { parts[0]=elastic; parts[1]=gravity; }
     for(int i=0;i<ng;++i,guy+=7+3*ns) {
         int j=guy[0], offset=6*nn+3*i*(ns-1);
         V arm=R[j]*Vec(guy+1);
@@ -108,6 +109,7 @@ extern "C" double evaluate(const int *size, const double *cfg, const double *nod
         }
         if(result) { Out(result+0)=F+.5*w; result+=3; }
     }
+    if(parts) { parts[2]=elastic-parts[0]; parts[3]=gravity-parts[1]; }
     V force=V::Zero(), moment=V::Zero();
     for(int i=0;i<nc;i++,patch+=3,old+=4,trial+=4) {
         V arm=R[base]*Vec(patch), d=Vec(cfg+8)+Vec(q+6*base)+arm-Vec(patch);

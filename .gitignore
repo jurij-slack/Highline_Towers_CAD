@@ -82,3 +82,7 @@ Thumbs.db
 # FEM 3.2 raw loads, matrices, trajectories, CAD views and media
 /fem/results32/runs/
 /fem/results32/figures/
+
+# FEM 3.3a coupled histories, figures and films
+/fem/results33a/runs/
+/fem/results33a/figures/

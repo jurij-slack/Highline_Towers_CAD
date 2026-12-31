@@ -30,7 +30,7 @@ extern "C" int bounce(int count, int ring, int n, int paths, int steps, int stri
                       int start, const double* mass, const int* nodes, const Path* laws,
                       const Interval* table, Vec* q, Vec* v, double* history,
                       Vec* states, double* tensions, const Control* c, double* memory,
-                      double* off_time) {
+                      double* off_time, const Vec* heads) {
     int a = count-3, b = a+1, w = b+1;
     std::vector<Vec> f(count);
     std::vector<double> field(n*paths);
@@ -38,6 +38,10 @@ extern "C" int bounce(int count, int ring, int n, int paths, int steps, int stri
         double* row = history + t*(26+7*paths+11);
         double* extra = row+26+7*paths;
         bool save = states && t%stride==0;
+        if (heads) {
+            q[a] = heads[0]; q[b] = heads[1];
+            v[a] = heads[2]; v[b] = heads[3];
+        }
         forces(count,ring,q,f.data(),mass,g,offset,length,stiffness,row,false);
         double time = (start+t)*dt;
         double gap = q[w].z-q[ring].z;
@@ -139,6 +143,11 @@ extern "C" int bounce(int count, int ring, int n, int paths, int steps, int stri
                 v[i] = v[i]+kick;
                 q[i] = q[i]+v[i]*dt;
             }
+        }
+        if (heads) {
+            f[a] = f[a]-heads[4]*mass[a];
+            f[b] = f[b]-heads[5]*mass[b];
+            heads += 6;
         }
         row[10] = f[a].x; row[11] = f[a].y; row[12] = f[a].z;
         row[13] = f[b].x; row[14] = f[b].y; row[15] = f[b].z;

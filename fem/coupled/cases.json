@@ -1,0 +1,20 @@
+{
+  "base": {"step_us": 500, "window": 1, "damping": 0.01},
+  "cases": {
+    "hold": {"source":"coarse", "hold":true},
+    "standing": {"source":"standing"},
+    "replay": {"source":"standing","solver":{"rigid_replay":true}},
+    "entry_replay": {"source":"b150","solver":{"rigid_replay":true}},
+    "coarse": {"source":"coarse"},
+    "both": {"source":"both"},
+    "rubber": {"source":"rubber"},
+    "web": {"source":"web"},
+    "bounce": {"source":"b150"},
+    "undamped": {"source":"coarse", "solver":{"damping":0}},
+    "micro": {"source":"medium"},
+    "half": {"source":"coarse","solver":{"step_us":250}},
+    "window": {"source":"coarse","solver":{"window":2}},
+    "fine": {"source":"standing","solver":{"step_us":250}},
+    "B": {"source":"coarse","layout":"B","seconds":0.3}
+  }
+}

@@ -32,7 +32,7 @@ def kernel():
         subprocess.run(["g++", "-std=c++17", "-O3", "-fPIC", "-shared",
                         str(HERE/"step.cpp"), "-o", str(so)], check=True)
         fn = ct.CDLL(str(so)).bounce
-    fn.argtypes = [ct.c_int]*6 + [ct.c_double]*5 + [ct.c_int] + [ct.c_void_p]*12
+    fn.argtypes = [ct.c_int]*6 + [ct.c_double]*5 + [ct.c_int] + [ct.c_void_p]*13
     fn.restype = ct.c_int
     return fn
 
@@ -108,7 +108,12 @@ class Run:
         self.off = np.array([-1. if c["incoming"] else c["duration"]])
         self.start = 0
 
-    def advance(self, steps, stride=None):
+    def advance(self, steps, stride=None, *, heads=None):
+        """Optional moving boundaries use the same local convention as Model.integrate."""
+        if heads is not None:
+            heads = np.ascontiguousarray(heads, dtype=float)
+            if heads.shape != (steps+1, 3, 2, 3) or not np.isfinite(heads).all():
+                raise ValueError("Check prescribed head histories")
         c = self.c
         if not 0 <= steps <= 1000000 or (stride is not None and stride<1):
             raise ValueError("Invalid step count or stride")
@@ -119,7 +124,7 @@ class Run:
             states = np.empty((samples, 2, *self.q.shape))
             tension = np.empty((samples, len(PATHS), self.n))
         arrays = (self.mass, self.nodes, self.laws, self.table, self.q, self.v,
-                  rows, states, tension, self.control, self.memory, self.off)
+                  rows, states, tension, self.control, self.memory, self.off, heads)
         error = kernel()(len(self.mass), self.ring, self.n, len(PATHS), steps, stride or 1,
                          self.dt, self.rig.g, c["harness_m"]-c["com_m"],
                          c["leash_m"], c["EA_N"]/c["leash_m"], self.start,

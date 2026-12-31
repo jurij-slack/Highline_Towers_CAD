@@ -44,7 +44,7 @@ def kernel():
             check=True,
         )
         fn = ct.CDLL(str(so)).evaluate
-    fn.argtypes = [ct.c_void_p] * 14 + [ct.c_int]
+    fn.argtypes = [ct.c_void_p] * 14 + [ct.c_int, ct.c_void_p]
     fn.restype = ct.c_double
     return fn
 
@@ -198,7 +198,7 @@ class Tower:
         self.q0 = self.zero.copy()
         self.S = self.pattern()
 
-    def evaluate(self, q, force, history, freeze=False, detailed=True):
+    def evaluate(self, q, force, history, freeze=False, detailed=True, *, parts=None):
         """Return residual, trial history and packed section, cable, soil and work outputs."""
         if q.shape != (self.nd,) or force.shape != (3,) or history.shape != (self.nc, 4):
             raise ValueError("Check coordinate, force and contact dimensions")
@@ -208,7 +208,11 @@ class Tower:
         r, new = np.empty_like(self.zero), np.empty_like(history)
         out = np.empty(self.outsize) if detailed else None
         args = [*self.inputs, q, force, history, new, r, out]
-        energy = kernel()(*(x.ctypes.data if x is not None else None for x in args), freeze)
+        if parts is not None and (parts.shape != (4,) or parts.dtype != float
+                                  or not parts.flags.c_contiguous or not parts.flags.writeable):
+            raise ValueError("Expected writable float64 beam U,G and guy U,G buffer")
+        energy = kernel()(*(x.ctypes.data if x is not None else None for x in args), freeze,
+                          None if parts is None else parts.ctypes.data)
         if not np.isfinite(energy):
             raise ArithmeticError("Invalid trial geometry or guy outside tensile chart")
         return r, new, out
@@ -222,7 +226,7 @@ class Tower:
             y[..., -13:],
         )
 
-    def mass(self):
+    def mass(self, *, frame_only=False):
         M = np.zeros((self.nd, self.nd))
         _, _, node, beams, guys, *_ = self.inputs
         for e, pair in enumerate(self.pair):
@@ -238,6 +242,8 @@ class Tower:
                 width = 0.350 if i == self.head else self.width
                 block[3:, 3:] += np.diag([1, 1, 2]) * width**2 / 12
             M[6 * i : 6 * i + 6, 6 * i : 6 * i + 6] += node[i, 9] * block
+        if frame_only:
+            return sparse.csc_matrix(M)
         for i, a in enumerate(guys):
             j = int(a[0])
             T = transform(self.R[j] @ a[1:4])[:3]
