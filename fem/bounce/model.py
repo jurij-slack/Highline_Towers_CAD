@@ -1,0 +1,133 @@
+"""Rigid FreestyleV1. SI units except integration and recording intervals in µs."""
+import ctypes as ct
+import subprocess
+import tempfile
+from functools import lru_cache
+from pathlib import Path
+
+import numpy as np
+
+from ..fall.model import COLUMNS, Model, baseline, settings
+from ..rig import Rig
+
+HERE = Path(__file__).parent
+OUT = HERE.parent/"results31b"
+CONTROL = ("duration incoming leg_k leg_start stroke push rise rubber_K rubber_tau "
+           "web_K web_tau gauge").split()
+EXTRA = ("foot_N leg_J drive_m_s rubber_branch_J web_branch_J rubber_W web_W "
+         "cell_A_N cell_B_N muscle_W foot_com_W").split()
+PATHS = ("end_A_rubber end_A_internal end_A_external outer_A_main loop_A_backup "
+         "centre_main centre_backup outer_B_main loop_B_backup end_B_rubber "
+         "end_B_internal end_B_external").split()
+
+
+def defaults():
+    return settings() | settings(HERE/"default.json")
+
+
+@lru_cache(None)
+def kernel():
+    with tempfile.TemporaryDirectory() as temp:
+        so = Path(temp)/"bounce.so"
+        subprocess.run(["g++", "-std=c++17", "-O3", "-fPIC", "-shared",
+                        str(HERE/"step.cpp"), "-o", str(so)], check=True)
+        fn = ct.CDLL(str(so)).bounce
+    fn.argtypes = [ct.c_int]*6 + [ct.c_double]*5 + [ct.c_int] + [ct.c_void_p]*12
+    fn.restype = ct.c_int
+    return fn
+
+
+class Run:
+    """Own mutable integration state and reuse FEM 3.1's exact mesh builder."""
+    _mesh = Model._mesh
+
+    def __init__(self, c):
+        for k in settings():
+            if not np.isfinite(c[k]) or c[k] <= 0:
+                raise ValueError(f"Expected positive finite {k}")
+        if (c["harness_m"]>c["leash_m"] or c["com_m"]>c["height_m"] or
+                not 0<c["leg_start"]<=c["leg_start"]+c["stroke"]<=c["height_m"] or
+                c["leg_start"]+c["stroke"]+c["harness_m"]-c["com_m"]>c["leash_m"] or
+                c["bandwidth_Hz"]<=0):
+            raise ValueError("Check body, leg, leash and instrument parameters")
+        self.c = c.copy()
+        d = baseline()
+        lc2, cfg = d["states"]["LC2"]["line"], d["source"]["config"]
+        cfg["mesh"]["line"] = self.n = c["elements"]
+        cfg["gravity_m_s2"] = c["gravity_m_s2"]
+        inst = c["installation"]
+        cfg["rig"].update(inst.get("rig", {}))
+        self.rig = rig = Rig(cfg)
+        if c.get("split") and self.n < 4:
+            raise ValueError("Need interior nodes to split the centre")
+        ends = np.array(inst.get("ends_m", lc2["ends_m"]), float)
+        cut = inst.get("cut_m", lc2["cut_m"])
+        if cut is None:
+            cut = rig.solve(ends)[0]["cut_m"]
+        self.origin = ends[0]
+        axis = ends[1]-ends[0]
+        axis[2] = 0
+        axis /= np.linalg.norm(axis)
+        self.basis = np.array([axis, [-axis[1], axis[0], 0], [0., 0, 1]])
+        rig.c["walker_kg"] = c["ring_kg"]
+        self.unloaded = rig.solve(ends, cut)[0]
+        rig.c["walker_kg"] += c["walker_kg"]
+        self.standing = rig.solve(ends, cut)[0]
+        self._mesh(c["ring_kg"])
+        if self.names != PATHS:
+            raise ValueError("Expected standard FreestyleV1 path ordering")
+        self.dt = c["step_us"]*1e-6
+        self.control = np.array([c[key] for key in CONTROL], float)
+        if (not np.isfinite(self.control).all() or self.control.min()<0 or
+                min(c["leg_k"], c["rise"], c["gauge"], c["tail"], self.dt)<=0 or
+                min(c["web_tau"], c["rubber_tau"]) <= self.dt or
+                not 0 <= c["spread"] <= 1 or self.mass.min()<=0 or
+                (c["incoming"] and c["duration"])):
+            raise ValueError("Invalid contact, mass, dissipation or numerical settings")
+        for law, curve in zip(self.laws, self.curves):
+            if curve is rig.main or curve is rig.centre["backup"][0] or curve is rig.backup:
+                self.table[law["f1"], 3] *= c["tail"]
+        # Optional mass quadrature probe. Preserve mass and material centroid.
+        dm = c["spread"]*c["ring_kg"]
+        self.mass[self.ring-1:self.ring+2] += np.array([.5,-1,.5])*dm
+        if c.get("split") or dm:
+            from .probes import equilibrate, split_centre
+            if c.get("split"):
+                split_centre(self)
+            equilibrate(self, self.q, c["walker_kg"])
+            equilibrate(self, self.q0, 0.)
+            self.q[-1] = self.q[self.ring]+[0.,0.,c["com_m"]]
+        self.v = np.zeros_like(self.q)
+        if c["incoming"]:
+            self.q[:-1] = self.q0[:-1]
+            self.q[-1] = self.q[self.ring]+[0.,0.,c["leg_start"]]
+            self.v[-1,2] = -c["incoming"]
+        self.columns = COLUMNS + [name+"_"+unit for name in self.names
+                                  for unit in ("min_N","max_N","m","J","below","index","gauge_N")] + EXTRA
+        self.memory = np.zeros((len(PATHS),self.n,2))
+        self.off = np.array([-1. if c["incoming"] else c["duration"]])
+        self.start = 0
+
+    def advance(self, steps, stride=None):
+        c = self.c
+        if not 0 <= steps <= 1000000 or (stride is not None and stride<1):
+            raise ValueError("Invalid step count or stride")
+        rows = np.empty((steps+1, len(self.columns)))
+        states = tension = None
+        if stride:
+            samples = steps//stride+1
+            states = np.empty((samples, 2, *self.q.shape))
+            tension = np.empty((samples, len(PATHS), self.n))
+        arrays = (self.mass, self.nodes, self.laws, self.table, self.q, self.v,
+                  rows, states, tension, self.control, self.memory, self.off)
+        error = kernel()(len(self.mass), self.ring, self.n, len(PATHS), steps, stride or 1,
+                         self.dt, self.rig.g, c["harness_m"]-c["com_m"],
+                         c["leash_m"], c["EA_N"]/c["leash_m"], self.start,
+                         *(None if x is None else x.ctypes.data for x in arrays))
+        if error >= 0 or not np.isfinite(rows).all():
+            raise ArithmeticError(f"Bad trajectory in block starting at {self.start}, step {error}")
+        self.start += steps
+        for i in (3,10,13,20):
+            width = 2 if i==3 else 3
+            rows[:,i:i+width] = rows[:,i:i+width] @ self.basis[:width,:width]
+        return dict(zip(self.columns, rows.T)), states, tension

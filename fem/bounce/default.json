@@ -1,0 +1,18 @@
+{
+  "installation": {},
+  "duration": 0.0,
+  "incoming": 0.0,
+  "leg_k": 9000.0,
+  "leg_start": 0.95,
+  "stroke": 0.08,
+  "push": 1.00,
+  "rise": 0.45,
+  "rubber_K": 0.0,
+  "rubber_tau": 0.08,
+  "web_K": 0.0,
+  "web_tau": 0.001,
+  "gauge": 1.0,
+  "tail": 1.0,
+  "spread": 0.0,
+  "bandwidth_Hz": 100.0
+}
