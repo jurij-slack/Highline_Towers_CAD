@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "local_frame": "base_centre_xyz_up_mm",
+  "types": {
+    "legacy_12m": {
+      "name": "Legacy 12 m truss",
+      "geometry_status": "legacy_cad",
+      "height_mm": 12020,
+      "footprint_mm": [290, 290],
+      "cad_reference": "models/config/geometry.json",
+      "plate_size_mm": [350, 350, 20],
+      "attachments": {
+        "highline_pos_x": {"xyz_mm": [175, 0, 12020], "status": "legacy_cad", "role": "highline"},
+        "highline_neg_x": {"xyz_mm": [-175, 0, 12020], "status": "legacy_cad", "role": "highline"},
+        "guy_neg_x_pos_y": {"xyz_mm": [-175, 149, 12020], "status": "provisional"},
+        "guy_pos_x_pos_y": {"xyz_mm": [175, 149, 12020], "status": "provisional"},
+        "guy_pos_x_neg_y": {"xyz_mm": [175, -149, 12020], "status": "provisional"},
+        "guy_neg_x_neg_y": {"xyz_mm": [-175, -149, 12020], "status": "provisional"}
+      },
+      "attachment_layouts": {
+        "lineplan_A": {
+          "name": "Lineplan A",
+          "attachments": {
+            "guy_A1.0": {"label": "A1.0 · Upper left corner", "role": "guy", "xyz_mm": [-175, 175, 12020], "status": "provisional", "source": "models/digital_twin/drawings/Lineplan.svg#path3"},
+            "guy_A1.1": {"label": "A1.1 · Top edge", "role": "guy", "xyz_mm": [-19.99, 175, 12020], "status": "provisional", "source": "models/digital_twin/drawings/Lineplan.svg#path3-6"},
+            "guy_A2": {"label": "A2 · Upper right corner", "role": "guy", "xyz_mm": [175, 175, 12020], "status": "provisional", "source": "models/digital_twin/drawings/Lineplan.svg#path6"},
+            "guy_A3": {"label": "A3 · Lower right corner", "role": "guy", "xyz_mm": [175, -175, 12020], "status": "provisional", "source": "models/digital_twin/drawings/Lineplan.svg#path7"},
+            "guy_A4.0": {"label": "A4.0 · Bottom edge", "role": "guy", "xyz_mm": [-19.56, -175, 12020], "status": "provisional", "source": "models/digital_twin/drawings/Lineplan.svg#path4-5"},
+            "guy_A4.1": {"label": "A4.1 · Lower left corner", "role": "guy", "xyz_mm": [-175, -175, 12020], "status": "provisional", "source": "models/digital_twin/drawings/Lineplan.svg#path4"},
+            "highline_pos_x": {"label": "Highline · Right edge centre", "xyz_mm": [175, 0, 12020], "status": "legacy_cad", "role": "highline", "source": "models/config/geometry.json#highline_attachment_local_mm/A"}
+          }
+        },
+        "lineplan_B": {
+          "name": "Lineplan B",
+          "attachments": {
+            "guy_B1": {"label": "B1 · Upper left corner", "role": "guy", "xyz_mm": [-175, 175, 12020], "status": "provisional", "source": "models/digital_twin/drawings/Lineplan.svg#path8"},
+            "guy_B2": {"label": "B2 · Upper right corner", "role": "guy", "xyz_mm": [175, 175, 12020], "status": "provisional", "source": "models/digital_twin/drawings/Lineplan.svg#path10"},
+            "guy_B3": {"label": "B3 · Right edge, upper", "role": "guy", "xyz_mm": [175, 32.62, 12020], "status": "provisional", "source": "models/digital_twin/drawings/Lineplan.svg#path11"},
+            "guy_B4": {"label": "B4 · Right edge, near centre", "role": "guy", "xyz_mm": [175, 6.22, 12020], "status": "provisional", "source": "models/digital_twin/drawings/Lineplan.svg#path12"},
+            "guy_B5": {"label": "B5 · Lower right corner", "role": "guy", "xyz_mm": [175, -175, 12020], "status": "provisional", "source": "models/digital_twin/drawings/Lineplan.svg#path13"},
+            "guy_B6": {"label": "B6 · Lower left corner", "role": "guy", "xyz_mm": [-175, -175, 12020], "status": "provisional", "source": "models/digital_twin/drawings/Lineplan.svg#path9"},
+            "highline_neg_x": {"label": "Highline · Left edge centre", "xyz_mm": [-175, 0, 12020], "status": "legacy_cad", "role": "highline", "source": "models/config/geometry.json#highline_attachment_local_mm/B"}
+          }
+        }
+      },
+      "notes": "H34V 3000 + 4000, X34V 5000 and top plate 350 × 350 × 20 mm. Nominal base envelope from models/config/truss_types.json. The two highline offsets are the A and B alternatives in the CAD configuration. Guy offsets from models/config/ground_anchors.json are placeholders. No as-built verification."
+    },
+    "planning": {
+      "name": "Planning only · unspecified",
+      "geometry_status": "planning",
+      "height_mm": null,
+      "footprint_mm": null,
+      "cad_reference": null,
+      "attachments": {},
+      "notes": "Location study only. Copy under a new ID to define a planning type."
+    }
+  }
+}

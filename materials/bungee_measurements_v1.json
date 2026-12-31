@@ -1,0 +1,398 @@
+{
+  "schema_version": "1.0",
+  "status": "transcription_corrections_confirmed_by_user",
+  "source": "Bungees(2).py",
+  "source_sha256": "0e04bd20dcf67d8244209de2f20f462b6a063a1c66f233fd489af7be92019322",
+  "test": {
+    "temperature_C": 10,
+    "temperature_uncertainty_C": 1,
+    "length_accuracy_m": 0.01,
+    "relaxation_observation": {
+      "above_force_N": 3500,
+      "approx_force_change_N_per_s": -10,
+      "readout_delay_s": null,
+      "correction_applied": false
+    },
+    "notes": [
+      "# At higher forces > 3.5kN the force reading relaxed after pulling and before length readout with approx 0.01kN/s, thus uncertainty increases with higher forces",
+      "# +-1cm accuracy in length",
+      "# Pulley used: READ BLC 5:1 ",
+      "# Bungees anchored at trees > 50cm diameter with industrial slings",
+      "# Linescale 2 in slow mode",
+      "# Manual readout of force and elongation",
+      "# Temperature measured and stayed at around 10(1)°C"
+    ]
+  },
+  "interpretation": {
+    "strain": "(length_m - resting_length_m) / resting_length_m",
+    "force_N": "Total assembly force. Do not multiply by layer count.",
+    "nominal_max_length_m": "Unverified, not a measured limit",
+    "suggested_interpolation": "Piecewise linear within each run only. No added origin or extrapolation.",
+    "scope": "Loading data only. No unloading, dynamic response or strength model."
+  },
+  "confirmed_edits": [
+    {
+      "run": "B_4_60",
+      "field": "Force_kN",
+      "original_tokens": "2,69",
+      "corrected": 2.69
+    },
+    {
+      "run": "B_3_52",
+      "field": "Length_m",
+      "original_tokens": "1,49",
+      "corrected": 1.49
+    },
+    {
+      "run": "B_4_52",
+      "field": "Rubber_Layers",
+      "original": 60,
+      "corrected": 52,
+      "reason": "Identifier and two 4/26 units"
+    }
+  ],
+  "assemblies": {
+    "B_4_60": {
+      "resting_length_m": 1.5,
+      "nominal_max_length_m": 4.0,
+      "effective_layers": 60,
+      "configuration": "two parallel 4/30",
+      "runs": [
+        {
+          "id": "B_4_60",
+          "prestretched": false,
+          "source_notes": [
+            "Two parallel 4/30 Bungees, first number is max meters, second number is layers of rubber",
+            "Bungees were already used for more than 6 months in a permarigg and are at least 2 years old",
+            "og project 44 sleeve",
+            "First measurement without prestretch"
+          ],
+          "points": [
+            {
+              "length_m": 1.57,
+              "force_N": 1140,
+              "engineering_strain": 0.046666666667
+            },
+            {
+              "length_m": 1.73,
+              "force_N": 1860,
+              "engineering_strain": 0.153333333333
+            },
+            {
+              "length_m": 1.93,
+              "force_N": 2240,
+              "engineering_strain": 0.286666666667
+            },
+            {
+              "length_m": 2.04,
+              "force_N": 2400,
+              "engineering_strain": 0.36
+            },
+            {
+              "length_m": 2.24,
+              "force_N": 2690,
+              "engineering_strain": 0.493333333333
+            },
+            {
+              "length_m": 2.4,
+              "force_N": 3010,
+              "engineering_strain": 0.6
+            },
+            {
+              "length_m": 2.6,
+              "force_N": 3390,
+              "engineering_strain": 0.733333333333
+            },
+            {
+              "length_m": 2.84,
+              "force_N": 3920,
+              "engineering_strain": 0.893333333333
+            },
+            {
+              "length_m": 3.01,
+              "force_N": 4200,
+              "engineering_strain": 1.006666666667
+            },
+            {
+              "length_m": 3.24,
+              "force_N": 4800,
+              "engineering_strain": 1.16
+            },
+            {
+              "length_m": 3.4,
+              "force_N": 5200,
+              "engineering_strain": 1.266666666667
+            },
+            {
+              "length_m": 3.54,
+              "force_N": 5800,
+              "engineering_strain": 1.36
+            }
+          ]
+        },
+        {
+          "id": "B_4_60_m2",
+          "prestretched": true,
+          "source_notes": [
+            "Two parallel 4/30 Bungees",
+            "Bungees were already used for more than 6 months in a permarigg and are at least 2 years old",
+            "og project 44 sleeve",
+            "Second measurement with prestretch"
+          ],
+          "points": [
+            {
+              "length_m": 1.73,
+              "force_N": 1270,
+              "engineering_strain": 0.153333333333
+            },
+            {
+              "length_m": 2.07,
+              "force_N": 2350,
+              "engineering_strain": 0.38
+            },
+            {
+              "length_m": 2.6,
+              "force_N": 3050,
+              "engineering_strain": 0.733333333333
+            },
+            {
+              "length_m": 2.98,
+              "force_N": 3700,
+              "engineering_strain": 0.986666666667
+            },
+            {
+              "length_m": 3.28,
+              "force_N": 4450,
+              "engineering_strain": 1.186666666667
+            },
+            {
+              "length_m": 3.5,
+              "force_N": 5200,
+              "engineering_strain": 1.333333333333
+            }
+          ]
+        }
+      ]
+    },
+    "B_3_52": {
+      "resting_length_m": 1.085,
+      "nominal_max_length_m": 3.0,
+      "effective_layers": 52,
+      "configuration": "folded 6/26",
+      "runs": [
+        {
+          "id": "B_3_52",
+          "prestretched": true,
+          "source_notes": [
+            "Folded 6/26 Bungees",
+            "Bungees were already used for more than 3 months in a permarigg and are at least 1 years old",
+            "Orange sleve"
+          ],
+          "points": [
+            {
+              "length_m": 1.11,
+              "force_N": 700,
+              "engineering_strain": 0.023041474654
+            },
+            {
+              "length_m": 1.31,
+              "force_N": 1670,
+              "engineering_strain": 0.207373271889
+            },
+            {
+              "length_m": 1.49,
+              "force_N": 2020,
+              "engineering_strain": 0.373271889401
+            },
+            {
+              "length_m": 1.85,
+              "force_N": 2680,
+              "engineering_strain": 0.705069124424
+            },
+            {
+              "length_m": 2.07,
+              "force_N": 3200,
+              "engineering_strain": 0.907834101382
+            },
+            {
+              "length_m": 2.32,
+              "force_N": 3800,
+              "engineering_strain": 1.138248847926
+            },
+            {
+              "length_m": 2.52,
+              "force_N": 4300,
+              "engineering_strain": 1.322580645161
+            },
+            {
+              "length_m": 2.65,
+              "force_N": 4800,
+              "engineering_strain": 1.442396313364
+            }
+          ]
+        }
+      ]
+    },
+    "B_4_56": {
+      "resting_length_m": 1.56,
+      "nominal_max_length_m": 4.0,
+      "effective_layers": 56,
+      "configuration": "two parallel 4/28",
+      "runs": [
+        {
+          "id": "B_4_56",
+          "prestretched": true,
+          "source_notes": [
+            "Two parallel 4/28 Bungees, orange sleeve, used approx 10 times"
+          ],
+          "points": [
+            {
+              "length_m": 1.57,
+              "force_N": 150,
+              "engineering_strain": 0.00641025641
+            },
+            {
+              "length_m": 1.66,
+              "force_N": 1690,
+              "engineering_strain": 0.064102564103
+            },
+            {
+              "length_m": 1.76,
+              "force_N": 2090,
+              "engineering_strain": 0.128205128205
+            },
+            {
+              "length_m": 1.97,
+              "force_N": 2580,
+              "engineering_strain": 0.262820512821
+            },
+            {
+              "length_m": 2.18,
+              "force_N": 3040,
+              "engineering_strain": 0.397435897436
+            },
+            {
+              "length_m": 2.45,
+              "force_N": 3640,
+              "engineering_strain": 0.570512820513
+            },
+            {
+              "length_m": 2.74,
+              "force_N": 4350,
+              "engineering_strain": 0.75641025641
+            },
+            {
+              "length_m": 2.91,
+              "force_N": 4900,
+              "engineering_strain": 0.865384615385
+            },
+            {
+              "length_m": 3.13,
+              "force_N": 5700,
+              "engineering_strain": 1.00641025641
+            },
+            {
+              "length_m": 3.26,
+              "force_N": 6300,
+              "engineering_strain": 1.089743589744
+            },
+            {
+              "length_m": 3.38,
+              "force_N": 7000,
+              "engineering_strain": 1.166666666667
+            }
+          ]
+        }
+      ]
+    },
+    "B_4_52": {
+      "resting_length_m": 1.425,
+      "nominal_max_length_m": 4.0,
+      "effective_layers": 52,
+      "configuration": "two parallel 4/26",
+      "runs": [
+        {
+          "id": "B_4_52",
+          "prestretched": true,
+          "source_notes": [
+            "Two parallel 4/26 Bungees, black sleeve, used 2 times",
+            "Second measurement with prestretch, +-1cm accuracy",
+            "At higher forces the force reading droped, thus uncertainty increases with higher"
+          ],
+          "points": [
+            {
+              "length_m": 1.44,
+              "force_N": 80,
+              "engineering_strain": 0.010526315789
+            },
+            {
+              "length_m": 1.46,
+              "force_N": 420,
+              "engineering_strain": 0.024561403509
+            },
+            {
+              "length_m": 1.55,
+              "force_N": 1360,
+              "engineering_strain": 0.087719298246
+            },
+            {
+              "length_m": 1.64,
+              "force_N": 1660,
+              "engineering_strain": 0.150877192982
+            },
+            {
+              "length_m": 1.86,
+              "force_N": 2080,
+              "engineering_strain": 0.305263157895
+            },
+            {
+              "length_m": 2.03,
+              "force_N": 2370,
+              "engineering_strain": 0.424561403509
+            },
+            {
+              "length_m": 2.25,
+              "force_N": 2740,
+              "engineering_strain": 0.578947368421
+            },
+            {
+              "length_m": 2.52,
+              "force_N": 3230,
+              "engineering_strain": 0.768421052632
+            },
+            {
+              "length_m": 2.75,
+              "force_N": 3720,
+              "engineering_strain": 0.929824561404
+            },
+            {
+              "length_m": 2.9,
+              "force_N": 4100,
+              "engineering_strain": 1.035087719298
+            },
+            {
+              "length_m": 3.19,
+              "force_N": 4800,
+              "engineering_strain": 1.238596491228
+            },
+            {
+              "length_m": 3.34,
+              "force_N": 5350,
+              "engineering_strain": 1.343859649123
+            },
+            {
+              "length_m": 3.47,
+              "force_N": 5910,
+              "engineering_strain": 1.435087719298
+            },
+            {
+              "length_m": 3.63,
+              "force_N": 6950,
+              "engineering_strain": 1.547368421053
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

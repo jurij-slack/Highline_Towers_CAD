@@ -1,0 +1,84 @@
+{
+  "units": "mm N MPa",
+  "tower_A": {
+    "position_mm": [
+      0,
+      0,
+      0
+    ],
+    "rotation_deg": 0
+  },
+  "tower_B": {
+    "position_mm": [
+      50000,
+      0,
+      0
+    ],
+    "rotation_deg": 0
+  },
+  "sections": [
+    {
+      "type": "H34V",
+      "length_mm": 3000
+    },
+    {
+      "type": "H34V",
+      "length_mm": 4000
+    },
+    {
+      "type": "X34V",
+      "length_mm": 5000
+    }
+  ],
+  "plate": {
+    "size_mm": [
+      350,
+      350,
+      20
+    ],
+    "hole_diameter_mm": 12,
+    "holes_mm": [
+      [
+        -149,
+        -149
+      ],
+      [
+        -149,
+        149
+      ],
+      [
+        149,
+        -149
+      ],
+      [
+        149,
+        149
+      ]
+    ]
+  },
+  "highline_attachment_local_mm": {
+    "A": [
+      175,
+      0,
+      12020
+    ],
+    "B": [
+      -175,
+      0,
+      12020
+    ]
+  },
+  "bungee": {
+    "unstretched_length_mm": 1800,
+    "maximum_length_mm": 4000,
+    "current_length_mm": 2500,
+    "constitutive_model": null
+  },
+  "highline": {
+    "material": "dyneema_highline",
+    "pretension_N": 2000,
+    "unstretched_length_mm": null,
+    "constitutive_model": null,
+    "sag_mm": 0
+  }
+}

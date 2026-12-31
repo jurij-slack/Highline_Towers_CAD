@@ -1,0 +1,112 @@
+{
+  "H34V_chord": {
+    "description": "EN AW-6082 T6 parent aluminium",
+    "density": null,
+    "youngs_modulus_MPa": null,
+    "poisson_ratio": null,
+    "yield_strength_MPa": null,
+    "ultimate_strength_MPa": null,
+    "constitutive_model": null,
+    "source": "Supplied manufacturer datasheets"
+  },
+  "H34V_brace": {
+    "description": "EN AW-6082 T6 parent aluminium",
+    "density": null,
+    "youngs_modulus_MPa": null,
+    "poisson_ratio": null,
+    "yield_strength_MPa": null,
+    "ultimate_strength_MPa": null,
+    "constitutive_model": null,
+    "source": "Supplied manufacturer datasheets"
+  },
+  "X34V_chord": {
+    "description": "EN AW-6082 T6 parent aluminium",
+    "density": null,
+    "youngs_modulus_MPa": null,
+    "poisson_ratio": null,
+    "yield_strength_MPa": null,
+    "ultimate_strength_MPa": null,
+    "constitutive_model": null,
+    "source": "Supplied manufacturer datasheets"
+  },
+  "X34V_brace": {
+    "description": "EN AW-6082 T6 parent aluminium",
+    "density": null,
+    "youngs_modulus_MPa": null,
+    "poisson_ratio": null,
+    "yield_strength_MPa": null,
+    "ultimate_strength_MPa": null,
+    "constitutive_model": null,
+    "source": "Supplied manufacturer datasheets"
+  },
+  "plate": {
+    "description": "EN AW-7075 T6 aluminium",
+    "density": null,
+    "youngs_modulus_MPa": null,
+    "poisson_ratio": null,
+    "yield_strength_MPa": null,
+    "ultimate_strength_MPa": null,
+    "constitutive_model": null,
+    "source": "User specification"
+  },
+  "dyneema_highline": {
+    "description": "Dyneema highline",
+    "density": null,
+    "youngs_modulus_MPa": null,
+    "poisson_ratio": null,
+    "yield_strength_MPa": null,
+    "ultimate_strength_MPa": null,
+    "constitutive_model": null,
+    "source": "Unverified"
+  },
+  "dyneema_guy": {
+    "description": "Dyneema guy",
+    "density": null,
+    "youngs_modulus_MPa": null,
+    "poisson_ratio": null,
+    "yield_strength_MPa": null,
+    "ultimate_strength_MPa": null,
+    "constitutive_model": null,
+    "source": "Unverified"
+  },
+  "carbon_guy": {
+    "description": "Carbon fibre guy",
+    "density": null,
+    "youngs_modulus_MPa": null,
+    "poisson_ratio": null,
+    "yield_strength_MPa": null,
+    "ultimate_strength_MPa": null,
+    "constitutive_model": null,
+    "source": "Unverified"
+  },
+  "polyester": {
+    "description": "Polyester guy",
+    "density": null,
+    "youngs_modulus_MPa": null,
+    "poisson_ratio": null,
+    "yield_strength_MPa": null,
+    "ultimate_strength_MPa": null,
+    "constitutive_model": null,
+    "source": "Unverified"
+  },
+  "bungee": {
+    "description": "Bungee assembly",
+    "density": null,
+    "youngs_modulus_MPa": null,
+    "poisson_ratio": null,
+    "yield_strength_MPa": null,
+    "ultimate_strength_MPa": null,
+    "constitutive_model": null,
+    "source": "Unverified"
+  },
+  "unknown": {
+    "description": "Unknown guy material",
+    "density": null,
+    "youngs_modulus_MPa": null,
+    "poisson_ratio": null,
+    "yield_strength_MPa": null,
+    "ultimate_strength_MPa": null,
+    "constitutive_model": null,
+    "source": "Unverified"
+  }
+}

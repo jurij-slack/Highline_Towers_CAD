@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "origin": {"easting_m": 77700.0, "northing_m": 235850.0, "elevation_m": 577.0},
+  "extent": {
+    "mode": "explicit",
+    "west_m": 77717.0, "south_m": 235849.0, "east_m": 77815.0, "north_m": 235995.0,
+    "automatic_margin_m": 25
+  },
+  "mesh": {"spacing_m": 0.5, "diagonal": "NW-SE", "halo_cells": 1},
+  "boundary": {"drape": "triangle_intersections", "include_neighbours": true, "highlight_lift_mm": 35},
+  "orthophoto": {"method": "embedded_inventor_uv", "display_lift_mm": 5},
+  "visibility": {
+    "ground": true, "photo": true, "parcel": true, "neighbours": false,
+    "surface": false, "difference": false, "frame": false, "plan": false
+  },
+  "outputs": {"processed": "processed/phase2", "document": "cad/Property_1824.FCStd"}
+}

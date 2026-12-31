@@ -1,0 +1,12 @@
+{
+  "units": "N, degrees",
+  "reference_only": true,
+  "highline_operating_tension_N": 2000,
+  "representative_fall_force_N": [
+    4000,
+    5000
+  ],
+  "downward_angle_deg": 17,
+  "nominal_guy_pretension_N": 2000,
+  "warning": "Preliminary values; not verified design loads. Do not double-count equivalent forces and explicit cable forces."
+}

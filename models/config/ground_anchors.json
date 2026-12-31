@@ -1,0 +1,202 @@
+[
+  {
+    "id": "A1",
+    "tower": "A",
+    "ground_mm": [
+      -12000,
+      12000,
+      0
+    ],
+    "attachment_local_mm": [
+      -175,
+      149,
+      12020
+    ],
+    "material": null,
+    "diameter_mm": null,
+    "unstretched_length_mm": null,
+    "pretension_N": null,
+    "constitutive_model": null,
+    "status": "provisional; line count and assignment unverified"
+  },
+  {
+    "id": "A2",
+    "tower": "A",
+    "ground_mm": [
+      9000,
+      9000,
+      0
+    ],
+    "attachment_local_mm": [
+      175,
+      149,
+      12020
+    ],
+    "material": "polyester",
+    "diameter_mm": null,
+    "unstretched_length_mm": null,
+    "pretension_N": null,
+    "constitutive_model": null,
+    "status": "provisional; line count and assignment unverified"
+  },
+  {
+    "id": "A3",
+    "tower": "A",
+    "ground_mm": [
+      9000,
+      -9000,
+      0
+    ],
+    "attachment_local_mm": [
+      175,
+      -149,
+      12020
+    ],
+    "material": "polyester",
+    "diameter_mm": null,
+    "unstretched_length_mm": null,
+    "pretension_N": null,
+    "constitutive_model": null,
+    "status": "provisional; line count and assignment unverified"
+  },
+  {
+    "id": "A4",
+    "tower": "A",
+    "ground_mm": [
+      -12000,
+      -12000,
+      0
+    ],
+    "attachment_local_mm": [
+      -175,
+      -149,
+      12020
+    ],
+    "material": null,
+    "diameter_mm": null,
+    "unstretched_length_mm": null,
+    "pretension_N": null,
+    "constitutive_model": null,
+    "status": "provisional; line count and assignment unverified"
+  },
+  {
+    "id": "B1",
+    "tower": "B",
+    "ground_mm": [
+      41000,
+      9000,
+      0
+    ],
+    "attachment_local_mm": [
+      -175,
+      149,
+      12020
+    ],
+    "material": null,
+    "diameter_mm": null,
+    "unstretched_length_mm": null,
+    "pretension_N": null,
+    "constitutive_model": null,
+    "status": "provisional; line count and assignment unverified"
+  },
+  {
+    "id": "B2",
+    "tower": "B",
+    "ground_mm": [
+      62000,
+      12000,
+      0
+    ],
+    "attachment_local_mm": [
+      175,
+      149,
+      12020
+    ],
+    "material": "dyneema_guy",
+    "diameter_mm": 8,
+    "unstretched_length_mm": null,
+    "pretension_N": null,
+    "constitutive_model": null,
+    "status": "provisional; line count and assignment unverified"
+  },
+  {
+    "id": "B3",
+    "tower": "B",
+    "ground_mm": [
+      65000,
+      2000,
+      0
+    ],
+    "attachment_local_mm": [
+      175,
+      149,
+      12020
+    ],
+    "material": "carbon_guy",
+    "diameter_mm": 6,
+    "unstretched_length_mm": null,
+    "pretension_N": null,
+    "constitutive_model": null,
+    "status": "provisional; line count and assignment unverified"
+  },
+  {
+    "id": "B4",
+    "tower": "B",
+    "ground_mm": [
+      65000,
+      -2000,
+      0
+    ],
+    "attachment_local_mm": [
+      175,
+      -149,
+      12020
+    ],
+    "material": "carbon_guy",
+    "diameter_mm": 6,
+    "unstretched_length_mm": null,
+    "pretension_N": null,
+    "constitutive_model": null,
+    "status": "provisional; line count and assignment unverified"
+  },
+  {
+    "id": "B5",
+    "tower": "B",
+    "ground_mm": [
+      62000,
+      -12000,
+      0
+    ],
+    "attachment_local_mm": [
+      175,
+      -149,
+      12020
+    ],
+    "material": "dyneema_guy",
+    "diameter_mm": 8,
+    "unstretched_length_mm": null,
+    "pretension_N": null,
+    "constitutive_model": null,
+    "status": "provisional; line count and assignment unverified"
+  },
+  {
+    "id": "B6",
+    "tower": "B",
+    "ground_mm": [
+      41000,
+      -9000,
+      0
+    ],
+    "attachment_local_mm": [
+      -175,
+      -149,
+      12020
+    ],
+    "material": "polyester",
+    "diameter_mm": null,
+    "unstretched_length_mm": null,
+    "pretension_N": null,
+    "constitutive_model": null,
+    "status": "provisional; line count and assignment unverified"
+  }
+]

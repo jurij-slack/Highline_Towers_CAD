@@ -1,0 +1,324 @@
+{
+  "schema_version": 1,
+  "id": "existing_permarig",
+  "name": "Existing Permarig",
+  "description": "Topology from models/digital_twin/drawings/Lineplan.svg awaiting registration on the property.",
+  "site_id": "KG81111_GNR1824",
+  "coordinate_system": {
+    "frame": "geodata/model_config.json",
+    "epsg": 31254,
+    "origin_m": [
+      77700,
+      235850,
+      577
+    ],
+    "units": "mm",
+    "rotation_units": "deg"
+  },
+  "towers": [
+    {
+      "id": "A",
+      "position": {
+        "x_mm": 60789.158215843665,
+        "y_mm": 56666.26906236384
+      },
+      "elevation_mode": "terrain",
+      "manual_z_mm": null,
+      "elevation_offset_mm": 0.0,
+      "position_source": "user_defined",
+      "position_uncertainty_mm": null,
+      "notes": "",
+      "tower_type": "legacy_12m",
+      "rotation_deg": 70.0
+    },
+    {
+      "id": "B",
+      "position": {
+        "x_mm": 76046.95338732141,
+        "y_mm": 105372.68779153826
+      },
+      "elevation_mode": "terrain",
+      "manual_z_mm": null,
+      "elevation_offset_mm": 0.0,
+      "position_source": "user_defined",
+      "position_uncertainty_mm": null,
+      "notes": "",
+      "tower_type": "legacy_12m",
+      "rotation_deg": 70.0
+    }
+  ],
+  "ground_anchors": [
+    {
+      "id": "A1.0",
+      "position": {
+        "x_mm": 50018.0619015602,
+        "y_mm": 49377.01000829701
+      },
+      "elevation_mode": "terrain",
+      "manual_z_mm": null,
+      "elevation_offset_mm": 0.0,
+      "position_source": "user_defined",
+      "position_uncertainty_mm": null,
+      "notes": ""
+    },
+    {
+      "id": "A1.1",
+      "position": {
+        "x_mm": 49065.582768844906,
+        "y_mm": 48001.20681659712
+      },
+      "elevation_mode": "terrain",
+      "manual_z_mm": null,
+      "elevation_offset_mm": 0,
+      "position_source": "orthophoto_estimate",
+      "position_uncertainty_mm": null,
+      "notes": ""
+    },
+    {
+      "id": "A2",
+      "position": {
+        "x_mm": 58033.49448146845,
+        "y_mm": 65928.64773055312
+      },
+      "elevation_mode": "terrain",
+      "manual_z_mm": null,
+      "elevation_offset_mm": 0,
+      "position_source": "orthophoto_estimate",
+      "position_uncertainty_mm": null,
+      "notes": ""
+    },
+    {
+      "id": "A3",
+      "position": {
+        "x_mm": 70860.03973789723,
+        "y_mm": 63209.977812070916
+      },
+      "elevation_mode": "terrain",
+      "manual_z_mm": null,
+      "elevation_offset_mm": 0,
+      "position_source": "orthophoto_estimate",
+      "position_uncertainty_mm": null,
+      "notes": ""
+    },
+    {
+      "id": "A4.0",
+      "position": {
+        "x_mm": 64655.8955649507,
+        "y_mm": 43482.19353180275
+      },
+      "elevation_mode": "terrain",
+      "manual_z_mm": null,
+      "elevation_offset_mm": 0,
+      "position_source": "orthophoto_estimate",
+      "position_uncertainty_mm": null,
+      "notes": ""
+    },
+    {
+      "id": "A4.1",
+      "position": {
+        "x_mm": 64167.92916932569,
+        "y_mm": 43342.774561624174
+      },
+      "elevation_mode": "terrain",
+      "manual_z_mm": null,
+      "elevation_offset_mm": 0,
+      "position_source": "orthophoto_estimate",
+      "position_uncertainty_mm": null,
+      "notes": ""
+    },
+    {
+      "id": "B1",
+      "position": {
+        "x_mm": 66460.52711276604,
+        "y_mm": 100993.01547915733
+      },
+      "elevation_mode": "terrain",
+      "manual_z_mm": null,
+      "elevation_offset_mm": 0,
+      "position_source": "orthophoto_estimate",
+      "position_uncertainty_mm": null,
+      "notes": ""
+    },
+    {
+      "id": "B2",
+      "position": {
+        "x_mm": 71760.91800067706,
+        "y_mm": 117251.51786567087
+      },
+      "elevation_mode": "terrain",
+      "manual_z_mm": null,
+      "elevation_offset_mm": 0,
+      "position_source": "orthophoto_estimate",
+      "position_uncertainty_mm": null,
+      "notes": ""
+    },
+    {
+      "id": "B3",
+      "position": {
+        "x_mm": 77299.52870377508,
+        "y_mm": 115226.64943658128
+      },
+      "elevation_mode": "terrain",
+      "manual_z_mm": null,
+      "elevation_offset_mm": 0,
+      "position_source": "orthophoto_estimate",
+      "position_uncertainty_mm": null,
+      "notes": ""
+    },
+    {
+      "id": "B4",
+      "position": {
+        "x_mm": 79979.50162462896,
+        "y_mm": 114511.98999102024
+      },
+      "elevation_mode": "terrain",
+      "manual_z_mm": null,
+      "elevation_offset_mm": 0.0,
+      "position_source": "user_defined",
+      "position_uncertainty_mm": null,
+      "notes": ""
+    },
+    {
+      "id": "B5",
+      "position": {
+        "x_mm": 87006.9861726458,
+        "y_mm": 112487.12156193065
+      },
+      "elevation_mode": "terrain",
+      "manual_z_mm": null,
+      "elevation_offset_mm": 0,
+      "position_source": "orthophoto_estimate",
+      "position_uncertainty_mm": null,
+      "notes": ""
+    },
+    {
+      "id": "B6",
+      "position": {
+        "x_mm": 80991.93583917376,
+        "y_mm": 94203.7507463275
+      },
+      "elevation_mode": "terrain",
+      "manual_z_mm": null,
+      "elevation_offset_mm": 0,
+      "position_source": "orthophoto_estimate",
+      "position_uncertainty_mm": null,
+      "notes": ""
+    }
+  ],
+  "highlines": [
+    {
+      "id": "AB",
+      "start": {
+        "tower_id": "A",
+        "attachment_id": "highline_pos_x"
+      },
+      "end": {
+        "tower_id": "B",
+        "attachment_id": "highline_neg_x"
+      },
+      "installed_webbing_mm": null,
+      "nominal_base_mm": 50000,
+      "description": "Legacy nominal spacing for comparison only.",
+      "status": "confirmed"
+    }
+  ],
+  "guy_lines": [
+    {
+      "id": "Guy_A1.0",
+      "tower_id": "A",
+      "attachment_id": "highline_pos_x",
+      "anchor_id": "A1.0",
+      "status": "confirmed",
+      "description": "Individual guy shown in the revised line plan. Shared CAD offset is provisional."
+    },
+    {
+      "id": "Guy_A1.1",
+      "tower_id": "A",
+      "attachment_id": "highline_pos_x",
+      "anchor_id": "A1.1",
+      "status": "confirmed",
+      "description": "Individual guy shown in the revised line plan. Shared CAD offset is provisional."
+    },
+    {
+      "id": "Guy_A2",
+      "tower_id": "A",
+      "attachment_id": "highline_pos_x",
+      "anchor_id": "A2",
+      "status": "confirmed",
+      "description": "Legacy placeholder. Line count and assignment unverified."
+    },
+    {
+      "id": "Guy_A3",
+      "tower_id": "A",
+      "attachment_id": "highline_pos_x",
+      "anchor_id": "A3",
+      "status": "confirmed",
+      "description": "Legacy placeholder. Line count and assignment unverified."
+    },
+    {
+      "id": "Guy_A4.0",
+      "tower_id": "A",
+      "attachment_id": "highline_pos_x",
+      "anchor_id": "A4.0",
+      "status": "confirmed",
+      "description": "Individual guy shown in the revised line plan. Shared CAD offset is provisional."
+    },
+    {
+      "id": "Guy_A4.1",
+      "tower_id": "A",
+      "attachment_id": "highline_pos_x",
+      "anchor_id": "A4.1",
+      "status": "confirmed",
+      "description": "Individual guy shown in the revised line plan. Shared CAD offset is provisional."
+    },
+    {
+      "id": "Guy_B1",
+      "tower_id": "B",
+      "attachment_id": "highline_pos_x",
+      "anchor_id": "B1",
+      "status": "confirmed",
+      "description": "Legacy placeholder. Line count and assignment unverified."
+    },
+    {
+      "id": "Guy_B2",
+      "tower_id": "B",
+      "attachment_id": "highline_pos_x",
+      "anchor_id": "B2",
+      "status": "confirmed",
+      "description": "Legacy placeholder. Line count and assignment unverified."
+    },
+    {
+      "id": "Guy_B3",
+      "tower_id": "B",
+      "attachment_id": "highline_pos_x",
+      "anchor_id": "B3",
+      "status": "confirmed",
+      "description": "Legacy placeholder. Line count and assignment unverified."
+    },
+    {
+      "id": "Guy_B4",
+      "tower_id": "B",
+      "attachment_id": "highline_pos_x",
+      "anchor_id": "B4",
+      "status": "confirmed",
+      "description": "Legacy placeholder. Line count and assignment unverified."
+    },
+    {
+      "id": "Guy_B5",
+      "tower_id": "B",
+      "attachment_id": "highline_pos_x",
+      "anchor_id": "B5",
+      "status": "confirmed",
+      "description": "Legacy placeholder. Line count and assignment unverified."
+    },
+    {
+      "id": "Guy_B6",
+      "tower_id": "B",
+      "attachment_id": "highline_pos_x",
+      "anchor_id": "B6",
+      "status": "confirmed",
+      "description": "Legacy placeholder. Line count and assignment unverified."
+    }
+  ],
+  "notes": "All placements and orientations await identification. The revised plan defines six guys per tower. Top-plate attachment coordinates remain provisional. Check possible additional polyester lines in the field."
+}

@@ -1,0 +1,149 @@
+{
+  "phase": 1,
+  "parcel": {
+    "kg": "81111",
+    "name": "Hötting",
+    "gnr": "1824",
+    "epsg": 31254,
+    "area_m2": 1808.3138166828721,
+    "centroid_e": 77765.92445535598,
+    "centroid_n": 235922.4469715132,
+    "west": 77742.1800005642,
+    "south": 235874.99999585375,
+    "east": 77789.8399987191,
+    "north": 235969.26000406407,
+    "rstatus": "E",
+    "mst": 1,
+    "path": "raw/kataster/81111/81111GST_V2.shp",
+    "fid": 899,
+    "dgm_pct": 100.0,
+    "dgm_shd_pct": 100.0,
+    "dom_pct": 100.0,
+    "dom_shd_pct": 100.0,
+    "dop_pct": 100.0,
+    "wkt": "POLYGON ((77789.8399987191 235964.429996163,77760.5300039082 235874.999995854,77742.1800005642 235881.02000496,77771.0299952328 235969.260004064,77789.8399987191 235964.429996163))"
+  },
+  "search": {
+    "layer_count": 3150,
+    "parcel_features": 731986,
+    "exact_matches": 68,
+    "number_labels": 68,
+    "labels_agree": true,
+    "subdivisions": 65,
+    "kg_with_dop_overlap": [
+      "81111",
+      "81136"
+    ]
+  },
+  "paths_relative_to": "geodata/",
+  "rasters": {
+    "dgm": {
+      "path": "raw/dgm_50cm_2324-39_2020.tif",
+      "epsg": 31254
+    },
+    "dgm_shd": {
+      "path": "raw/dgm_50cm_shd_2324-39_2020.tif",
+      "epsg": 31254
+    },
+    "dom": {
+      "path": "raw/dom_50cm_2324-39_2020.tif",
+      "epsg": 31254
+    },
+    "dom_shd": {
+      "path": "raw/dom_50cm_shd_2324-39_2020.tif",
+      "epsg": 31254
+    },
+    "dop": {
+      "path": "raw/dop_2324-39_2025.tif",
+      "epsg": 31254
+    }
+  },
+  "vector_inventory": "processed/vector_inventory.csv",
+  "raster_inventory": "processed/raster_inventory.json",
+  "vector_source_epsg": [
+    31254,
+    31255
+  ],
+  "snapshot_dates": [
+    "2025-04-01"
+  ],
+  "matches": "processed/parcel_matches.csv",
+  "kg_names": "scripts/kg_names.csv",
+  "common_projected_epsg": 31254,
+  "shared_bounds_m": [
+    77500.0,
+    235000.0,
+    78750.0,
+    236000.0
+  ],
+  "proposed_processing_bounds_m": [
+    77717.0,
+    235849.0,
+    77815.0,
+    235995.0
+  ],
+  "requested_margin_m": 25,
+  "bounds_order": [
+    "west",
+    "south",
+    "east",
+    "north"
+  ],
+  "axes": [
+    "easting_m",
+    "northing_m",
+    "up_m"
+  ],
+  "cad_mm_per_m": 1000,
+  "elevation_reference": {
+    "embedded_vertical_epsg": null,
+    "catalogue_epsg": 5778,
+    "status": "confirm tile provenance before vertical registration"
+  },
+  "survey_control": false,
+  "local_origin": null,
+  "tower_coordinates": null,
+  "cad_transform": null,
+  "tile_difference": {
+    "min": -0.91046142578125,
+    "max": 37.93670654296875,
+    "negative_pixels": 116935,
+    "invalid_pixels": 0
+  },
+  "parcel_samples": {
+    "dgm": {
+      "pixel_centres": 7236,
+      "valid": 7236,
+      "min": 576.9149169921875,
+      "median": 577.3309326171875,
+      "max": 577.8017578125
+    },
+    "dgm_shd": {
+      "pixel_centres": 7238,
+      "valid": 7238
+    },
+    "dom": {
+      "pixel_centres": 7236,
+      "valid": 7236,
+      "min": 577.0947265625,
+      "median": 577.5232543945312,
+      "max": 589.322998046875
+    },
+    "dom_shd": {
+      "pixel_centres": 7238,
+      "valid": 7238
+    },
+    "dop": {
+      "pixel_centres": 45205,
+      "valid": 45205
+    },
+    "dom_minus_dgm": {
+      "pixel_centres": 7236,
+      "valid": 7236,
+      "min": -0.052734375,
+      "median": 0.11236572265625,
+      "max": 11.906494140625,
+      "negative_pixels": 75
+    }
+  }
+}

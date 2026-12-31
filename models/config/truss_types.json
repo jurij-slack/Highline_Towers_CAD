@@ -1,0 +1,24 @@
+{
+  "H34V": {
+    "chord_od_mm": 48.3,
+    "chord_wall_mm": 3,
+    "brace_od_mm": 16,
+    "brace_wall_mm": 2,
+    "chord_spacing_mm": 240,
+    "nominal_external_mm": 290,
+    "pitch_mm": 500,
+    "end_inset_mm": 100,
+    "alloy": "EN AW-6082 T6"
+  },
+  "X34V": {
+    "chord_od_mm": 51,
+    "chord_wall_mm": 2,
+    "brace_od_mm": 16,
+    "brace_wall_mm": 2,
+    "chord_spacing_mm": 240,
+    "nominal_external_mm": 290,
+    "pitch_mm": 500,
+    "end_inset_mm": 100,
+    "alloy": "EN AW-6082 T6"
+  }
+}
