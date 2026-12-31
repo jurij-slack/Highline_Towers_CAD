@@ -1,0 +1,10 @@
+{
+  "installation": "installations/exports/fem21_permarig",
+  "bases": {"A": "recessed", "B": "recessed"},
+  "intermediate": {"enabled": true, "preload_N": 600},
+  "foundation": {
+    "cells": 24, "depth_cells": 8, "gap_m": 0.010, "angle_deg": 70,
+    "normal_N_m3": 150000000, "tangent_N_m3": 50000000,
+    "lateral_N_m3": 30000000, "mu": 0.40, "effective_width_m": 0.0483
+  }
+}

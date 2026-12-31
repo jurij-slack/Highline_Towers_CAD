@@ -260,16 +260,16 @@ def summaries(out, names):
         w.writerows(rows)
 
 
-def main():
+def main(catalogue=configurations, out=OUT, default="g600_400"):
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--case", default="g600_400")
-    parser.add_argument("--config", type=Path, help="Custom FEM 2 overrides of fem/config.json")
+    parser.add_argument("--case", default=default)
+    parser.add_argument("--config", type=Path, help="Custom overrides of fem/config.json")
     parser.add_argument("--jobs", default=4, type=int)
     parser.add_argument("--force", action="store_true")
-    parser.add_argument("--output", type=Path, default=OUT)
+    parser.add_argument("--output", type=Path, default=out)
     args = parser.parse_args()
     args.output.mkdir(parents=True, exist_ok=True)
-    cases = configurations()
+    cases = catalogue()
     if args.config:
         cases = {"custom": (read("fem/config.json") | read(args.config.resolve()), "normal")}
     elif args.case != "all":

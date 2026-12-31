@@ -1,0 +1,26 @@
+{
+  "states": 365,
+  "runs": 71,
+  "max_absolute_difference": {
+    "head_u_m": 1.607375812312517e-10,
+    "rotation_rad": 2.944431525854496e-11,
+    "base_force_N": 2.067754931500687e-06,
+    "base_moment_Nm": 1.2041025314601939e-06,
+    "vm_Pa": 0.0073587484657764435,
+    "axial_N": 3.893546818289906e-09,
+    "sag_m": 3.844036200462142e-12,
+    "cut_m": 2.0108359422010835e-12,
+    "pressure_Pa": 0.0002665419888217002
+  },
+  "tolerances": {
+    "head_u_m": 1e-08,
+    "rotation_rad": 1e-08,
+    "base_force_N": 0.0001,
+    "base_moment_Nm": 0.0001,
+    "vm_Pa": 1,
+    "axial_N": 1e-05,
+    "sag_m": 1e-08,
+    "cut_m": 1e-08,
+    "pressure_Pa": 0.1
+  }
+}

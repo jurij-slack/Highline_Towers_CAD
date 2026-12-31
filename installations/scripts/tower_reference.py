@@ -84,7 +84,7 @@ def structure(plan, representations, issues, associations):
         side = structural_source(plan, uid)
         if side not in graphs:
             graphs[side] = local_graph(side)
-        local, edges, labels = graphs[side]
+        local, edges, labels = split_loops(plan, uid, graphs[side])
         common = dict(tower_id=uid, tower_type=t["tower_type"], legacy_side=side)
         for key, point in local.items():
             xyz = tower_to_site(point, plan.positions[uid], t["rotation_deg"])
@@ -105,6 +105,9 @@ def structure(plan, representations, issues, associations):
             point = spec.get("xyz_mm")
             coincident = [uid+"/"+k for k,p in local.items() if point and math.dist(point,p) < 1e-5]
             associations[uid][key] = dict(coincident_node_ids=coincident, mechanical_association=None)
+            if "brace_limits_mm" in spec:
+                require(len(coincident) == 1, "Expected one chord node per loop")
+                associations[uid][key]["mechanical_association"] = coincident[0]
             if key in used and point and not coincident:
                 issues.append(("warning", uid, f"{key} has no node in legacy {side} graph. "
                                "Mechanical association unresolved. No link added."))
@@ -120,3 +123,62 @@ def write_structure(folder, tables):
             writer = csv.DictWriter(file, ["tower_id", "tower_type", "legacy_side", "local_id", *fields])
             writer.writeheader()
             writer.writerows(records)
+
+
+def loop_spec(line, side):
+    """Lower X34V panel. Clear all secondary tubes emerging at the first joint."""
+    loop = line["loop"]
+    corner = loop["chord"]
+    require(type(corner) is int and 1 <= corner <= 4, "Invalid loop chord")
+    web = next((w for w in read(ROOT.parent/"materials/webbings.json")
+                if w["id"] == loop["webbing_id"]), None)
+    require(web and web.get("width") and web.get("thickness"), "Missing webbing dimensions")
+    local, edges, _ = local_graph(side)
+    diam = {s["section_id"]: float(s["outside_diameter_mm"]) for s in rows("cross_sections")}
+    chords = [e for e in edges if e["cross_section_id"] == "X34V_chord"
+              and e["member_id"].endswith("_Chord_"+str(corner))]
+    first = min(chords, key=lambda e: local[e["start_node"]][2])
+    joint = first["end_node"]
+    x, y, z = local[joint]
+    r = diam[first["cross_section_id"]]/2
+    outer = r + web["thickness"]
+    limits = {}
+    for e in edges:
+        if e["cross_section_id"] != "X34V_brace":
+            continue
+        nodes = [e["start_node"], e["end_node"]]
+        if joint in nodes:
+            other = local[nodes[1-nodes.index(joint)]]
+            slope = (other[2]-z)/math.dist(other[:2], (x,y))
+            # Vertical envelope of the inclined cylinder at the band outer radius.
+            limits[e["element_id"]] = z + outer*slope + diam[e["cross_section_id"]]/2*math.hypot(1, slope)
+    gap = loop["clearance_mm"]
+    require(isinstance(gap, (int,float)) and math.isfinite(gap) and gap >= 0 and limits, "Check loop clearance and joint")
+    height = max(limits.values()) + gap + web["width"]/2
+    edge = next(e for e in chords if e["start_node"] == joint)
+    require(height+web["width"]/2 < local[edge["end_node"]][2], "Loop beyond lower panel")
+    return dict(xyz_mm=[x,y,height], role="guy", status="provisional", label=line["id"],
+                source=edge["element_id"], brace_limits_mm=limits, chord_radius_mm=r,
+                width_mm=web["width"], thickness_mm=web["thickness"], webbing_id=web["id"])
+
+
+def split_loops(plan, uid, graph):
+    local, edges, labels = graph
+    local, edges, labels = local.copy(), list(edges), labels.copy()
+    for name, spec in plan.attachment_specs[uid].items():
+        if "brace_limits_mm" not in spec:
+            continue
+        i = next((i for i,e in enumerate(edges) if e["element_id"] == spec["source"]), None)
+        require(i is not None, "Duplicate or unresolved loop chord")
+        edge = edges[i]
+        key = "Seat_" + name
+        p = local[key] = tuple(spec["xyz_mm"])
+        labels[p] = [name]
+        a, b = local[edge["start_node"]], local[edge["end_node"]]
+        require(abs(math.dist(a,p)+math.dist(p,b)-math.dist(a,b)) < 1e-6, "Loop off chord")
+        edges[i:i+1] = [
+            dict(edge, element_id=edge["element_id"]+"_below", end_node=key,
+                 geometric_length_mm=math.dist(a,p)),
+            dict(edge, element_id=edge["element_id"]+"_above", start_node=key,
+                 geometric_length_mm=math.dist(p,b))]
+    return local, edges, labels

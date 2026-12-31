@@ -143,7 +143,7 @@ def towers(doc, data, tables, parts):
                 require(bores(shape, obj.Placement.inverse()) == holes, uid+" changed plate bores")
                 result[uid]["plate_bores_local_xyz_radius_mm"] = holes
                 result[uid]["marker_distance_to_plate_mm"] = {
-                    k:shape.distToShape(m.Shape)[0] for k,m in markers.items()}
+                    k:shape.distToShape(m.Shape)[0] for k,m in markers.items() if m.MechanicalAssociation == "Unresolved"}
             if section:
                 require(len(obj.MemberIds) == len(names), "Member count mismatch")
                 for member in obj.MemberIds:
@@ -197,7 +197,7 @@ def connections(doc, data):
                 close(start, data["attachments_mm"][obj.TowerId][obj.AttachmentId], key+" attachment")
                 close(end, data["positions_mm"][obj.AnchorId], key+" ground")
                 segment(obj.Shape.Edges[0], start, end, length, key)
-                require(len(obj.Shape.Solids)==int(data["guy_solids"]), "Wrong guy display")
+                require(len(obj.Shape.Solids)==int(data["guy_solids"] and "loop" not in record), "Wrong guy display")
             else:
                 require(json.loads(obj.StartReference) == record["start"] and
                         json.loads(obj.EndReference) == record["end"], "Wrong span "+key)
@@ -233,7 +233,48 @@ def validate(doc, data, tables, parts, tree, site):
         close(obj.Shape.Vertexes[0].Point, expected[key], key+" reference")
         close(obj.Shape.Solids[0].CenterOfMass, expected[key], key+" marker")
     connections(doc, data)
+    loops = [g for g in data["configuration"]["guy_lines"] if "loop" in g]
+    if loops:
+        require(len(doc.Bowlines.Group) == len(loops), "Loop count")
+        require(len(doc.Outgoing_Webbing.Group) == len(loops), "Outgoing ribbon count")
+        for obj, line, strip in zip(doc.Bowlines.Group, loops, doc.Outgoing_Webbing.Group):
+            uid, key = line["tower_id"], line["attachment_id"]
+            spec = data["attachment_definitions"][uid][key]
+            node = data["structural_associations"][uid][key]["mechanical_association"]
+            shape = obj.Shape
+            require(obj.NodeId == node and obj.WebbingId == spec["webbing_id"] and
+                    shape.isValid() and len(shape.Solids) == 1, "Loop identity")
+            close(shape.CenterOfMass, data["attachments_mm"][uid][key], key)
+            r, w = spec["chord_radius_mm"], spec["width_mm"]
+            close(shape.Volume/(math.pi*w*((r+spec["thickness_mm"])**2-r**2)), 1., key)
+            require(strip.Shape.isValid() and len(strip.Shape.Solids) == 1, "Invalid outgoing strip")
+            close(strip.Shape.distToShape(shape)[0], 0., "Strip seat")
+            close(strip.Shape.distToShape(Part.Vertex(V(*data["positions_mm"][line["anchor_id"]])))[0],
+                  0., "Strip ground")
+            tower = next(t for t in doc.Towers.Group if t.TowerId == uid)
+            for part in tower.Group:
+                if part.Component.startswith("X34V") and "Braces" in part.Component:
+                    for solid in part.Shape.Solids:
+                        if shape.BoundBox.intersect(solid.BoundBox):
+                            require(shape.common(solid).Volume < 1e-4, "Loop interference "+key)
+    if "excavation" in data["configuration"]:
+        spec = data["configuration"]["excavation"]
+        plate = data["configuration"]["bottom_plate"]
+        require(len(doc.Excavations.Group) == len(tables), "Opening count")
+        require(not doc.Foundation_Sections.Visibility and
+                all(o.Shape.isValid() for o in doc.Foundation_Sections.Group), "Pit sections")
+        for pit in doc.Excavations.Group:
+            uid = pit.TowerId
+            local = pit.Shape.copy()
+            local.Placement = App.Placement()
+            depth = data["terrain_z_mm"][uid]-data["positions_mm"][uid][2]+plate["plate_mm"]
+            close(local.BoundBox.ZLength, depth, "Excavation depth")
+            for v in local.Vertexes:
+                z = v.Point.z + plate["plate_mm"]
+                b = plate["width_mm"]/2 + spec["bottom_gap_mm"] + z/math.tan(math.radians(spec["angle_deg"]))
+                close([abs(v.Point.x), abs(v.Point.y)], [b,b], "Wall position")
     return dict(site=site, towers=summary, tolerance_mm=TOL,
+                bowlines_checked=len(loops), openings_checked=len(tables) if "excavation" in data["configuration"] else 0,
                 passed_checks=["self-contained reopen", "tree and styles", "site meshes, boundary and embedded scenes",
                                "placement, solid dimensions and member references", "structural nodes and edges",
                                "attachment and anchor markers", "directed edges and schematic continuity"],

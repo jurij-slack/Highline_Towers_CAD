@@ -66,7 +66,7 @@ def plate_view(buffer, camera, tower, points, mode, path):
 
     labels = []
     for marker in points:
-        if not hasattr(marker, "AttachmentId"):
+        if not hasattr(marker, "AttachmentId") or marker.MechanicalAssociation != "Unresolved":
             continue
         x,y = project(marker.Shape.Vertexes[0].Point)
         lx,ly,lz = marker.LocalMm
@@ -129,7 +129,9 @@ def screenshots(doc, folder):
     def render(name, center, size, tilt=1.03, turn=1., overlay=None):
         start = time.perf_counter()
         vec = coin.SbVec3f
-        camera.orientation.setValue(coin.SbRotation(vec(1,0,0), tilt) * coin.SbRotation(vec(0,0,1), turn))
+        rx = coin.SbRotation(vec(1,0,0), tilt)
+        rz = coin.SbRotation(vec(0,0,1), turn)
+        camera.orientation.setValue(rx*rz)
         direction = camera.orientation.getValue().multVec(vec(0,0,1))
         camera.position.setValue(vec(*center)+direction*(size*2))
         camera.height = size
@@ -206,11 +208,28 @@ def screenshots(doc, folder):
             if feet:
                 doc.Installation.Visibility = True
                 doc.Attachment_Points.Visibility = False
+                if doc.getObject("Bowlines"):
+                    for t in detailed:
+                        render("loops_"+t.TowerId, np.array(list(t.BaseMm))+[0,0,7140],
+                               620, 1.18, math.radians(t.YawDeg)-.51)
+                    doc.Guy_Lines.Visibility = False
+                    for loop in doc.Bowlines.Group:
+                        if loop.TowerId == tower.TowerId:
+                            x,y,_ = np.array(list(loop.Shape.CenterOfMass))-base
+                            render(loop.Name, list(loop.Shape.CenterOfMass), 222, 1.14,
+                                   math.atan2(y,x)+math.pi/2+.79)
+                    doc.Guy_Lines.Visibility = True
                 render("recess", base+[0,0,110], 630, 1.22, .58)
+                if doc.getObject("Excavations"):
+                    doc.Excavations.Visibility = False
                 for obj in tower.Group:
                     obj.Visibility = obj in feet
                 render("bottom_plate", base+[0,0,15], 405, .8, .57)
                 doc.Installation.Visibility = False
+            if doc.getObject("Foundation_Sections"):
+                doc.Foundation_Sections.Visibility = True
+                render("section", base+[0,0,165], 510, math.pi/2, math.radians(tower.YawDeg))
+                doc.Foundation_Sections.Visibility = False
             doc.Structural_Reference.Visibility = True
             render("structure", base+[0,0,6000], 14200, 1.42, .5)
             render("interface", base+[0,0,7000], 2250, 1.25, .5)

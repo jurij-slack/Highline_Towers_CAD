@@ -1,0 +1,69 @@
+{
+  "maxima_and_counts": {
+    "runs": 56,
+    "states": 336,
+    "global_force_N": 1.8685894247028045e-05,
+    "global_moment_Nm": 0.001512743765488267,
+    "updates": 6.0,
+    "free_component": 9.796256904337497e-06,
+    "reintegrated_force_N": 0,
+    "reintegrated_moment_Nm": 1.787014980436652e-12,
+    "reintegrated_law_Pa": 9.313225746154785e-10,
+    "local_force_N": 2.1822672238158702e-06,
+    "local_moment_Nm": 1.840548531362174e-07,
+    "contact_Pa": 9.094947017729282e-13,
+    "guy_closure_m": 9.363624433301208e-12,
+    "aggregation_N": 0,
+    "line_force_N": 8.078568924929641e-09,
+    "line_closure_m": 1.4210854715202004e-14,
+    "target_error_N": 9.094947017729282e-13,
+    "signed_difference_Pa": 0,
+    "webbing_error_N": 5.445599526865408e-09,
+    "below_1kN_elements": 6712,
+    "webbing_elements": 14848
+  },
+  "grid_effects": {
+    "peak_MPa": {
+      "lower_than_upper_only": 0,
+      "upper_share": 0.037470354872794626,
+      "intermediate_share": 0.9444208395279998,
+      "interaction_share": 0.01810880559920558
+    },
+    "increment_sum_mm": {
+      "lower_than_upper_only": 42,
+      "upper_share": 0.05131654360720356,
+      "intermediate_share": 0.9395386801326915,
+      "interaction_share": 0.009144776260104903
+    },
+    "bending_Nm": {
+      "lower_than_upper_only": 8,
+      "upper_share": 0.8376376346743061,
+      "intermediate_share": 0.012325200890848945,
+      "interaction_share": 0.150037164434845
+    },
+    "chord_compression_N": {
+      "lower_than_upper_only": 1,
+      "upper_share": 0.6324559748256345,
+      "intermediate_share": 0.22124299382331156,
+      "interaction_share": 0.1463010313510539
+    },
+    "compression_N": {
+      "lower_than_upper_only": 0,
+      "upper_share": 0.7408958048913564,
+      "intermediate_share": 0.2590997291583511,
+      "interaction_share": 4.465950292464882e-06
+    },
+    "member_bending_Nm": {
+      "lower_than_upper_only": 0,
+      "upper_share": 0.00037760427426056155,
+      "intermediate_share": 0.9981334375306177,
+      "interaction_share": 0.0014889581951217368
+    },
+    "max_abs_delta_MPa": {
+      "lower_than_upper_only": 0,
+      "upper_share": 0.008149240089104295,
+      "intermediate_share": 0.9706769614003448,
+      "interaction_share": 0.0211737985105509
+    }
+  }
+}

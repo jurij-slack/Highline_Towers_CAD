@@ -2,17 +2,36 @@
 
 import numpy as np
 
-from .materials import Guy
+from .materials import Guy, Library
 from .rig import UP
 
 
 class Guys:
-    def __init__(self, cfg, records, initial):
+    def __init__(self, cfg, records, initial, loops=None):
         self.n = cfg["mesh"]["guy"]
         self.records = records
         self.anchor = np.array([a for _, _, a in records])
-        self.options = [cfg["guy"] | cfg["guy_overrides"].get(k, {}) for k, _, _ in records]
-        self.laws = [Guy(o["EA_N"], o["kg_m"]) for o in self.options]
+        loops = loops or {}
+        self.options = []
+        self.laws = []
+        self.curves = {}
+        lib = Library() if loops else None
+        for key, _, _ in records:
+            defaults = cfg["guy"]
+            if key in loops:
+                defaults = {"webbing_id": loops[key], "anchor_N_m": None} | cfg["intermediate"]
+            o = defaults | cfg["guy_overrides"].get(key, {})
+            if key in loops:
+                wid = o["webbing_id"]
+                if wid not in self.curves:
+                    self.curves[wid] = (lib.webbing(wid), [])
+                law, indices = self.curves[wid]
+                indices.append(len(self.laws))
+                o["kg_m"] = law.kg_m
+            else:
+                law = Guy(o["EA_N"], o["kg_m"])
+            self.options.append(o)
+            self.laws.append(law)
         if self.n < 2 or any(
             o["preload_N"] < 0 or (o["anchor_N_m"] is not None and o["anchor_N_m"] <= 0)
             for o in self.options
@@ -21,15 +40,30 @@ class Guys:
         self.flex = np.array(
             [0 if o["anchor_N_m"] is None else 1 / o["anchor_N_m"] for o in self.options]
         )
-        self.EA = np.array([m.EA_N for m in self.laws])
+        self.linear_compliance = np.array([1/m.EA_N if isinstance(m, Guy) else 0
+                                           for m in self.laws])[:, None]
         lengths = np.linalg.norm(self.anchor - initial, axis=1)
-        self.rest = lengths / (
-            1 + np.array([m.strain(o["preload_N"]) for m, o in zip(self.laws, self.options)])
-        )
+        nominal = np.array([o["preload_N"] for o in self.options], float)
+        strain, _ = self.extension(nominal[:, None])
+        self.rest = lengths / (1 + strain[:, 0])
+        for i, o in enumerate(self.options):
+            if "rest_m" in o:
+                self.rest[i] = o["rest_m"]
+        if not np.all(np.isfinite(self.rest) & (self.rest > 0)):
+            raise ValueError("Invalid guy rest length")
         self.mass = self.rest * np.array([m.kg_m for m in self.laws])
         self.weight = self.mass[:, None] * cfg["gravity_m_s2"] * UP
         self.t = (np.arange(self.n) + 0.5) / self.n - 0.5
         self.seed = None
+
+    def extension(self, tension):
+        """Engineering strain and inverse tangent, grouped by material."""
+        e = tension * self.linear_compliance
+        de = np.broadcast_to(self.linear_compliance, e.shape).copy()
+        for law, rows in self.curves.values():
+            e[rows], _ = law.strain(tension[rows])
+            de[rows] = 1 / law.pchip(e[rows], 1)
+        return e, de
 
     def evaluate(self, heads):
         # p = force at middle material coordinate, oriented head to ground.
@@ -45,7 +79,7 @@ class Guys:
         # With no distributed load a slack strand has indeterminate shape.
         # Use a straight zero-force representative and zero endpoint stiffness.
         length = np.linalg.norm(dx, axis=1)
-        slack = (self.mass == 0) & (length <= self.rest)
+        slack = (self.weight[:, 2] == 0) & (length <= self.rest)
         p[slack] = dx[slack]
         eye = np.eye(3)
 
@@ -53,18 +87,18 @@ class Guys:
             F = p[:, None, :] + self.t[None, :, None] * self.weight[:, None, :]
             T = np.linalg.norm(F, axis=2)
             n = F / T[:, :, None]
-            increments = (n + F / self.EA[:, None, None]) * self.rest[:, None, None] / self.n
+            e, de = self.extension(T)
+            increments = n * (1 + e[:, :, None]) * self.rest[:, None, None] / self.n
             anchor_u = -(p + 0.5 * self.weight) * self.flex[:, None]
             error = increments.sum(1) - dx - anchor_u
             error[slack] = 0
-            return error, n, T, increments, anchor_u
+            return error, n, T, increments, anchor_u, e, de
 
         for iteration in range(60):
-            err, n, T, inc, ua = response(p)
-            D = (eye - n[:, :, :, None] * n[:, :, None, :]) / T[:, :, None, None]
-            flexibility = (D.mean(1) + eye / self.EA[:, None, None]) * self.rest[
-                :, None, None
-            ] + self.flex[:, None, None] * eye
+            err, n, T, inc, ua, e, de = response(p)
+            axial = n[:, :, :, None] * n[:, :, None, :]
+            D = (eye - axial) * ((1+e)/T)[:, :, None, None] + axial * de[:, :, None, None]
+            flexibility = D.mean(1) * self.rest[:, None, None] + self.flex[:, None, None] * eye
             K = np.linalg.inv(flexibility)
             norm = np.linalg.norm(err, axis=1)
             if max(norm) < 1e-11:
@@ -101,4 +135,7 @@ class Guys:
                 "iterations": iteration + 1,
                 "slack": bool(slack[i]),
             }
+        for law, rows in self.curves.values():
+            for i in rows:
+                reports[self.records[i][0]]["regime"] = law.regime(np.zeros(self.n) if slack[i] else e[i]).tolist()
         return p - 0.5 * self.weight, K, reports

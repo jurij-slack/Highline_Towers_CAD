@@ -5,6 +5,7 @@ FreeCADGui.showMainWindow()
 
 import csv
 import json
+import math
 from pathlib import Path
 import re
 import shutil
@@ -25,6 +26,7 @@ from validate_cad_installation import validate, site_signature, tree_signature
 V = App.Vector
 GROUP = "App::DocumentObjectGroup"
 SILVER = (.78, .85, .92)
+MID = (1., .49, .03)
 GUY = (.1, 1., .89)
 BUNGEE = (1., .34, .03)
 WEBBING = (1., .12, .48)
@@ -182,9 +184,11 @@ def positions(doc, data, parts, tables):
             local = V(*point["xyz_mm"])
             marker = feature(refs, uid+" "+point.get("label", name), Part.Vertex(local),
                              WEBBING if point.get("role") == "highline" else GUY, placement=placement)
+            association = data["structural_associations"].get(uid, {}).get(name, {})
             properties(marker, AttachmentId=name, LocalMm=local, Evidence=point["status"],
                        AttachmentRole=point.get("role") or "unspecified", PointSource=point.get("source",""),
-                       AttachmentLayout=group.AttachmentLayout, MechanicalAssociation="Unresolved",
+                       AttachmentLayout=group.AttachmentLayout,
+                       MechanicalAssociation=association.get("mechanical_association") or "Unresolved",
                        CatalogueType=t["tower_type"])
     for a in config["ground_anchors"]:
         uid = a["id"]
@@ -200,6 +204,77 @@ def positions(doc, data, parts, tables):
     points.Visibility = graphs.Visibility = False
 
 
+def details(doc, data):
+    config = data["configuration"]
+    if "excavation" in config:
+        pits = add(doc.Installation, "Excavations")
+        sections = add(doc, "Foundation Sections")
+        spec, plate = config["excavation"], config["bottom_plate"]
+        for tower in doc.Towers.Group:
+            foot = next(p for p in tower.Group if p.Component == "Bottom_Plate")
+            bottom = -plate["plate_mm"]
+            top = data["terrain_z_mm"][tower.TowerId] - tower.BaseMm.z
+            slope = 1/math.tan(math.radians(spec["angle_deg"]))
+            half = plate["width_mm"]/2 + spec["bottom_gap_mm"]
+            def square(z):
+                a = half + (z-bottom)*slope
+                return Part.makePolygon([V(i*a,j*a,z) for i,j in
+                                         [(-1,-1),(1,-1),(1,1),(-1,1),(-1,-1)]])
+            shape = Part.makeLoft([square(bottom),square(top)], True, True)
+            pit = feature(pits, "Opening "+tower.TowerId, shape, (.65,.39,.17),
+                          placement=foot.Placement)
+            # Actual section through the two near leg axes. Keep it separate
+            # from the assembly and the unmodified site mesh.
+            y = min(foot.Placement.inverse().multVec(s.CenterOfMass).y
+                    for s in foot.Shape.Solids[1:])
+            cut = Part.makePlane(1000, 500, V(-500,y,420), V(0,1,0), V(1,0,0))
+            plane = foot.Placement
+            cut.Placement = plane.multiply(cut.Placement)
+            profile = shape.copy()
+            profile.Placement = plane
+            feature(sections, "Pit section "+tower.TowerId, profile.section(cut), (.55,.27,.12), 5)
+            for part in tower.Group:
+                if part.Component == "Bottom_Plate" or part.Component.startswith("H34V_3000"):
+                    section = part.Shape.common(cut)
+                    if section.Faces:
+                        feature(sections, "Section "+part.Label, section, (.15,.36,.48))
+            pit.ViewObject.Transparency = 78
+            pit.ViewObject.DisplayMode = "Flat Lines"
+            properties(pit, TowerId=tower.TowerId, WallAngleDeg=float(spec["angle_deg"]),
+                       BottomGapMm=float(spec["bottom_gap_mm"]))
+        sections.Visibility = False
+    loops = [g for g in config["guy_lines"] if "loop" in g]
+    if loops:
+        parent = add(doc.Installation, "Bowlines")
+        strips = add(doc.Installation, "Outgoing Webbing")
+        for line in loops:
+            uid, key = line["tower_id"], line["attachment_id"]
+            spec = data["attachment_definitions"][uid][key]
+            centre = V(*data["attachments_mm"][uid][key])
+            r, w = spec["chord_radius_mm"], spec["width_mm"]
+            p = centre-V(0,0,w/2)
+            band = Part.makeCylinder(r+spec["thickness_mm"], w, p).cut(Part.makeCylinder(r,w,p)).Solids[0]
+            obj = feature(parent, "Bowline "+line["anchor_id"], band, MID)
+            # Display ribbon leaves the outside of the band. The analytical
+            # reference edge retains the centreline endpoint.
+            anchor = V(*data["positions_mm"][line["anchor_id"]])
+            radial = anchor-centre
+            radial.z = 0.
+            radial.normalize()
+            start = centre + radial*(r+spec["thickness_mm"]*.5)
+            tangent = anchor-start
+            span = tangent.Length
+            tangent.normalize()
+            transverse = V(0,0,1).cross(radial)
+            normal = tangent.cross(transverse)
+            ribbon = Part.makeBox(span,w,spec["thickness_mm"])
+            ribbon.Placement = App.Placement(start-transverse*(w/2)-normal*(spec["thickness_mm"]/2),
+                                             App.Rotation(tangent,transverse,normal,"XYZ"))
+            feature(strips, "Webbing "+line["anchor_id"], ribbon, MID)
+            properties(obj, TowerId=uid, AttachmentId=key, WebbingId=spec["webbing_id"],
+                       NodeId=data["structural_associations"][uid][key]["mechanical_association"])
+
+
 def connections(doc, data):
     for kind, label in (("highlines", "Highlines"), ("guy_lines", "Guy Lines")):
         parent = add(doc.Installation, label)
@@ -213,15 +288,19 @@ def connections(doc, data):
             if kind == "guy_lines":
                 display = data["guy_display"][uid]
                 shape = Part.makeLine(start, end)
-                if data["guy_solids"]:
+                if data["guy_solids"] and "loop" not in line:
                     cylinder = Part.makeCylinder(display["diameter_mm"]/2, geo["straight_mm"], start, axis)
                     shape = Part.makeCompound([shape, cylinder])
-                obj = feature(parent, uid if uid.startswith("Guy_") else "Guy "+uid, shape, GUY, 3)
-                if data["guy_solids"]:
+                obj = feature(parent, uid if uid.startswith("Guy_") else "Guy "+uid, shape, MID if "loop" in line else GUY, 3)
+                if data["guy_solids"] and "loop" not in line:
                     obj.ViewObject.DisplayMode = "Flat Lines"
                 properties(obj, TowerId=line["tower_id"], AttachmentId=line["attachment_id"],
-                           AnchorId=line["anchor_id"], InclinationDeg=float(geo["inclination_deg"]),
-                           DisplayDiameterMm=float(display["diameter_mm"]), DiameterSource=display["source"])
+                           AnchorId=line["anchor_id"], InclinationDeg=float(geo["inclination_deg"]))
+                if "loop" in line:
+                    properties(obj, WidthMm=float(display["width_mm"]), ThicknessMm=float(display["thickness_mm"]),
+                               WebbingId=display["webbing_id"])
+                else:
+                    properties(obj, DisplayDiameterMm=float(display["diameter_mm"]), DiameterSource=display["source"])
             else:
                 obj = add(parent, "Highline "+uid)
                 comp = data["components"][uid]
@@ -286,6 +365,7 @@ def main(folder, cad, capture):
                Issues=[json.dumps(issue) for issue in data["issues"]],
                Scope="Planning geometry only. Straight schematic rigging. No structural verification.")
     positions(doc, data, parts, tables)
+    details(doc, data)
     connections(doc, data)
     doc.recompute()
     tree = tree_signature(doc)

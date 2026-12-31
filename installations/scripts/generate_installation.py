@@ -1,5 +1,6 @@
 """Resolve a saved editor installation, then build and check a native document in freecad_env."""
 import argparse
+import csv
 import fcntl
 import hashlib
 import os
@@ -68,6 +69,10 @@ def resolve(plan, strict=False, bungees=None, guy_diameter=8., solids=False):
         if plan.kinds[uid] == "highlines":
             spans[uid] = components(line, length, defaults)
         else:
+            if "loop" in line:
+                point = plan.attachment_specs[line["tower_id"]][line["attachment_id"]]
+                guys[uid] = {k:point[k] for k in ("webbing_id", "width_mm", "thickness_mm")}
+                continue
             anchor = line["anchor_id"]
             # Only the four explicitly split legacy IDs share an old record.
             legacy_id = anchor[:-2] if anchor in ("A1.0", "A1.1", "A4.0", "A4.1") else anchor
@@ -125,6 +130,25 @@ def check_owner(target, folder, uid, source):
                 "Exports belong to another configuration")
 
 
+def write_guys(folder, data, nodes):
+    """Separate cable incidence table. The tower table remains beam/rigid only."""
+    heads = {n["tower_id"]:n["node_id"] for n in nodes
+             if n["legacy_references"].endswith("_Plate_Reference")}
+    with (folder/"structural_guys.csv").open("w", newline="") as stream:
+        writer = csv.writer(stream, lineterminator="\n")
+        writer.writerow(["guy_id","tower_id","anchor_id","attachment_id","node_id","transfer",
+                         "webbing_id","start_x_mm","start_y_mm","start_z_mm","end_x_mm","end_y_mm","end_z_mm"])
+        for g in data["configuration"]["guy_lines"]:
+            uid, k, key = g["id"], g["tower_id"], g["attachment_id"]
+            if uid not in data["guy_display"]:
+                continue
+            line = data["lines"][uid]
+            node = data["structural_associations"][k][key]["mechanical_association"]
+            writer.writerow([uid,k,g["anchor_id"],key,node or heads[k],
+                             "translation" if node else "rotating_plate_offset",
+                             g.get("loop",{}).get("webbing_id"), *line["start_mm"], *line["end_mm"]])
+
+
 def generate(args):
     source = args.path.resolve()
     ref = str(source.relative_to(ROOT.parent)) if source.is_relative_to(ROOT.parent) else str(source)
@@ -147,6 +171,8 @@ def generate(args):
         cad = tmp / target.name
         site.write(exports/"resolved_geometry.json", data)
         write_structure(exports, tables)
+        if any("loop" in g for g in plan.data["guy_lines"]):
+            write_guys(exports, data, tables[0])
         command = [os.environ.get("CONDA_EXE") or "conda", "run", "-n", "freecad_env",
                    "--no-capture-output", "python", "-Bu", ROOT/"scripts/build_cad.py", exports, cad]
         if args.screenshots:

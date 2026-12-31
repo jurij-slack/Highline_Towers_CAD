@@ -167,6 +167,16 @@ class Installation:
                     self._place(item, group == "towers")
                 else:
                     self._connect(item, group)
+        if "excavation" in data:
+            pit = data["excavation"]
+            require(number(pit.get("angle_deg")) and 0 < pit["angle_deg"] <= 90
+                    and number(pit.get("bottom_gap_mm")) and pit["bottom_gap_mm"] >= 0
+                    and "bottom_plate" in data, "Invalid excavation")
+        for line in data["guy_lines"]:
+            if "loop" in line:
+                require(any("loop" not in g and g["tower_id"] == line["tower_id"]
+                            and g["anchor_id"] == line["anchor_id"] for g in data["guy_lines"]),
+                        "Loop needs a shared upper anchor")
         if not data["towers"]:
             self.issues.append(("incomplete", "", "No towers"))
         json.dumps(data, allow_nan=False)
@@ -222,6 +232,14 @@ class Installation:
             tower, name = ref.get("tower_id"), ref.get("attachment_id")
             require(identifier(tower) and tower in self.attachments, f"{uid} unknown tower {tower}")
             require(name is None or identifier(name), f"{uid} invalid attachment ID")
+            if group == "guy_lines" and "loop" in line:
+                from tower_reference import loop_spec, structural_source
+                require(name and name not in self.attachment_specs[tower], "Duplicate loop attachment")
+                spec = loop_spec(line, structural_source(self, tower))
+                self.attachment_specs[tower] = {**self.attachment_specs[tower], name: spec}
+                base = self.positions[tower]
+                self.attachments[tower][name] = tower_to_site(
+                    spec["xyz_mm"], base, self.objects[tower]["rotation_deg"]) if base else None
             point = self.attachment_specs[tower].get(name)
             if point and group == "guy_lines" and point.get("role") == "highline":
                 self.issues.append(("warning", uid, f"Guy uses highline-only attachment {tower} / {name}"))

@@ -162,16 +162,36 @@ class Installation:
         self.ends = endpoints(geo["lines"]["AB"])
         self.line_arm = self.ends - self.X[self.head]
         gs = geo["configuration"]["guy_lines"]
-        if len(gs) != 12 or len({s["anchor_id"] for s in gs}) != 12:
-            raise ValueError("Expected the twelve independent guys of existing_permarig")
-        records = [(s["id"], s["tower_id"], *endpoints(geo["lines"][s["id"]])) for s in gs]
-        if set(cfg["guy_overrides"]) - {r[0] for r in records}:
+        upper = [s for s in gs if "loop" not in s]
+        if len(upper) != 12 or len({s["anchor_id"] for s in upper}) != 12:
+            raise ValueError("Expected twelve upper guys")
+        if not cfg.get("intermediate", {}).get("enabled", True):
+            gs = upper
+        self.connections = {s["id"]: s for s in gs}
+        if set(cfg["guy_overrides"]) - self.connections.keys():
             raise ValueError("Unknown guy override")
-        self.gh = np.array([self.head["AB".index(k)] for _, k, _, _ in records])
-        self.guy_arm = np.array([p for _, _, p, _ in records]) - self.X[self.gh]
-        self.guys = Guys(
-            cfg, [(key, k, a) for key, k, _, a in records], self.X[self.gh] + self.guy_arm
-        )
+        loops, records, nodes, arms = {}, [], [], []
+        for s in gs:
+            key, k = s["id"], s["tower_id"]
+            start, end = endpoints(geo["lines"][key])
+            if "loop" in s:
+                assoc = geo["structural_associations"][k][s["attachment_id"]]
+                node = self.ids[assoc["mechanical_association"]]
+                if not np.allclose(self.X[node], start, rtol=0, atol=1e-9):
+                    raise ValueError("Loop must act directly at a chord node")
+                loops[key] = s["loop"]["webbing_id"]
+            else:
+                node = self.head["AB".index(k)]
+            nodes.append(node)
+            arms.append(start - self.X[node] if key not in loops else np.zeros(3))
+            records.append((key, k, end))
+        self.gh = np.array(nodes)
+        self.guy_arm = np.array(arms)
+        self.guys = Guys(cfg, records, self.X[self.gh] + self.guy_arm, loops)
+        shared = {s["anchor_id"] for s in gs if "loop" in s}
+        for s, o in zip(gs, self.guys.options):
+            if s["anchor_id"] in shared and o["anchor_N_m"] is not None:
+                raise ValueError("Shared anchors require fixed ground positions")
         self.cut = None
         self.last_line = None
 
@@ -287,7 +307,15 @@ class Installation:
                     np.full(2, self.bottom_mass),
                 )
             )
-        for guy in guys.values():
+        anchors = {}
+        for i, (key, guy) in enumerate(guys.items()):
+            spec = self.connections[key]
+            aid = spec["anchor_id"]
+            guy["attachment_u_m"] = self.u[self.gh[i]] + ga[i] - self.guy_arm[i]
+            guy["anchor_id"] = aid
+            guy["level"] = "intermediate" if "loop" in spec else "upper"
+            anchors.setdefault(aid, np.zeros(3))
+            anchors[aid] += guy["anchor_reaction_N"]
             nodes = guy["nodes_m"]
             weights.append(
                 (
@@ -330,6 +358,7 @@ class Installation:
             "applied": applied,
             "towers": towers,
             "guys": guys,
+            "anchor_reactions_N": anchors,
             "line": line,
             "balance": check,
             "free_residual_history": history,

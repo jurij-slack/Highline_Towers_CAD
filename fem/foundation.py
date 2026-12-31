@@ -116,13 +116,19 @@ class Foot:
 
 
 class Walls:
-    """Normal forces at depth samples along the four actual chord centrelines."""
+    """FEM 2 effective chord gaps or planar pit faces around the plate underside."""
 
     def __init__(self, model, key, foot, depth):
         s = foot.soil
-        self.gap = s["gap_m"]
+        planar = "angle_deg" in s
+        angle = s.get("angle_deg", 90)
+        if not 0 < angle <= 90 or depth <= 0:
+            raise ValueError("Check excavation angle and depth")
+        sin_a = np.sin(np.deg2rad(angle))
+        cos_a = 0. if angle == 90 else np.cos(np.deg2rad(angle))
+        half = foot.width/2 + s["gap_m"]
         n = s["depth_cells"]
-        self.scale = s["lateral_N_m3"] * s["effective_width_m"] * depth / n
+        areas, gaps = [], []
         self.origin = model.base[key]
         # Map each sample to the two adjacent chord nodes, one of which
         # may be a slave of the foot master. Force interpolation is adjoint.
@@ -149,8 +155,42 @@ class Walls:
                 for j in (0, 1):
                     pairs.append(model.pair[i])
                     factors.append([1 - t, t])
-                    offsets.append(model.offset[i])
-                    normals.append(np.sign(xy[j]) * foot.Q[:, j])
+                    face = np.sign(xy[j]) * foot.Q[:, j]
+                    radius = model.beams.radius[i]
+                    offsets.append(model.offset[i] + (radius*face if planar else 0))
+                    normals.append(sin_a*face - np.array([0, 0, cos_a]))
+                    if planar:
+                        gaps.append((half-abs(xy[j])-radius)*sin_a + (h+foot.thickness)*cos_a)
+                        areas.append(2*radius*depth/n)
+                    else:
+                        gaps.append(s["gap_m"])
+                        areas.append(s["effective_width_m"]*depth/n)
+        self.n_chord = len(areas)
+        if planar:
+            # Integrate projected edge strips including the rounded corners.
+            # Trapezoidal heights include the first contact at the underside.
+            master = model.legs[key][0]
+            w = foot.width/2
+            fillet = model.plate["estimated"]["corner_radius_mm"]/1000
+            count = s["cells"]
+            for j in (0, 1):
+                for sign in (-1, 1):
+                    face = sign*foot.Q[:, j]
+                    for y in foot.width*((np.arange(count)+.5)/count-.5):
+                        excess = max(0, abs(y)-w+fillet)
+                        x = w-fillet+np.sqrt(fillet**2-excess**2)
+                        for iz in range(n+1):
+                            z = foot.thickness*iz/n
+                            point = x*face + y*foot.Q[:, 1-j] + [0, 0, z-foot.thickness]
+                            pairs.append([master,master])
+                            factors.append([1.,0.])
+                            offsets.append([point,point])
+                            normals.append(sin_a*face - np.array([0,0,cos_a]))
+                            gaps.append((half-x)*sin_a + z*cos_a)
+                            areas.append(foot.width*foot.thickness/(count*n) *
+                                         (.5 if iz in (0,n) else 1.))
+        self.gap = np.array(gaps)
+        self.scale = s["lateral_N_m3"] * np.array(areas)
         self.pair = np.array(pairs)
         self.weights = np.array(factors)
         self.offset = np.array(offsets)
@@ -164,7 +204,7 @@ class Walls:
         dx = np.einsum("ne,nej->nj", self.weights, displacement)
         closure = (dx * self.normal).sum(1) - self.gap
         active = closure > 0
-        f = self.scale * np.maximum(closure, 0)[:, None] * self.normal
+        f = (self.scale * np.maximum(closure, 0))[:, None] * self.normal
         pos = dx + np.einsum("ne,nej->nj", self.weights, self.reference)
         forces = f[:, None, :] * self.weights[:, :, None]
         np.add.at(resid[:, :3], self.pair, forces)
@@ -175,12 +215,15 @@ class Walls:
         ids = self.dofs[active]
         ii, jj = np.broadcast_arrays(ids[:, :, None], ids[:, None, :])
         K = coo_matrix(
-            ((self.scale * B[:, :, None] * B[:, None, :]).ravel(), (ii.ravel(), jj.ravel())),
+            ((self.scale[active, None, None] * B[:, :, None] * B[:, None, :]).ravel(), (ii.ravel(), jj.ravel())),
             shape=(resid.size,) * 2,
         )
         data = {
             "side_force_N": -f.sum(0),
             "side_moment_Nm": -np.cross(pos - self.origin, f).sum(0),
+            "edge_force_N": -f[self.n_chord:].sum(0),
+            "chord_side_force_N": -f[:self.n_chord].sum(0),
+            "min_normal_gap_m": -closure.max(),
             "side_active": int(active.sum()),
             "side_max_closure_m": max(0.0, closure.max()),
             "side_samples_N": -f,
