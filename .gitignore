@@ -78,3 +78,7 @@ Thumbs.db
 # FEM 3.1b runs, measurement exports, figures and films
 /fem/results31b/runs/
 /fem/results31b/figures/
+
+# FEM 3.2 raw loads, matrices, trajectories, CAD views and media
+/fem/results32/runs/
+/fem/results32/figures/
