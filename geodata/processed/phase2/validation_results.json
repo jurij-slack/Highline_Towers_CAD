@@ -1,0 +1,128 @@
+{
+  "terrain": {
+    "vertices": 57721,
+    "triangles": 114464,
+    "sample_max_error_mm": 0.0,
+    "min_normal_z": 0.7228831053137713,
+    "dimensions_m": [
+      98.0,
+      146.0,
+      2.43267822265625
+    ],
+    "elevation_m": [
+      576.5228881835938,
+      578.95556640625
+    ],
+    "interpolation_max_error_mm": 8.881215762812644e-09,
+    "round_trip_max_error_mm": 1.0477378964424133e-08
+  },
+  "surface": {
+    "vertices": 57721,
+    "triangles": 114464,
+    "sample_max_error_mm": 0.0,
+    "min_normal_z": 0.02616017114739851,
+    "dimensions_m": [
+      98.0,
+      146.0,
+      19.55389404296875
+    ],
+    "elevation_m": [
+      576.5531005859375,
+      596.1069946289062
+    ]
+  },
+  "boundary": {
+    "segments": 1096,
+    "area_m2": 1808.3138166831982,
+    "max_xy_error_m": 1.381569586379264e-11,
+    "max_z_error_mm": 9.29389898374211e-09,
+    "neighbour_parts": 15
+  },
+  "orthophoto": {
+    "width": 490,
+    "height": 730,
+    "max_uv_registration_m": 0.0
+  },
+  "difference": {
+    "negative_cells": 1219,
+    "range_m": [
+      -0.08843994140625,
+      19.05340576171875
+    ]
+  },
+  "cad": {
+    "terrain": {
+      "max_error_mm": 0.0,
+      "dimensions_mm": [
+        98000.0,
+        146000.0,
+        2432.67822265625
+      ],
+      "vertices": 57721,
+      "triangles": 114464
+    },
+    "surface": {
+      "max_error_mm": 0.0009765625,
+      "dimensions_mm": [
+        98000.0,
+        146000.0,
+        19553.8935546875
+      ],
+      "vertices": 57721,
+      "triangles": 114464
+    },
+    "freecad": [
+      "26",
+      "3",
+      "0"
+    ],
+    "reopened": true,
+    "objects": 20,
+    "embedded_buffers": {
+      "Orthophoto_Visualization": "bf53b943124622d13ca7789717f259d982dc9e853172a4db80b6ceda3849ac75",
+      "Above_Ground_Height_Reference": "63b1ca25d22c42e1d63a8600cf6491ae5d0ea0428e7d254cde8a3431bb09cac9",
+      "Boundary_Highlight": "8bb0b3b7e4fcebb7578355b48ef9d704b147323e16ae916dad4311bbb1208838",
+      "Surrounding_Parcel_Boundaries": "739a08c30efc16f2bc85ab2e966ed5112b7383600140bf0e6793bc08548bf358"
+    },
+    "bytes": 5986025,
+    "generation_s": 3.935328262999974,
+    "reopen_s": 0.733629447999192,
+    "views": {
+      "view": "FreeCADGui Coin scene / EGL",
+      "top_mae": 1.5303485229708322,
+      "best_mirrored_mae": 40.853060292610195,
+      "top_render_and_save_s": 0.5919369429993822
+    }
+  },
+  "preservation": {
+    "before": {
+      "legacy": {
+        "files": 66,
+        "sha256": "12271d004653a9a4d81fd5006e1eb75414a40b378291ebaf8db40b35286281aa"
+      },
+      "raw": {
+        "files": 22057,
+        "sha256": "345a9c795c3b724f3f012817e13607e69c4b0525fbd9f43c852552f0256016f2"
+      },
+      "phase1": {
+        "files": 35,
+        "sha256": "61cd55052d37a4ff907a39be8e9fd326768aa343b6b2532010047bfb9de786a9"
+      }
+    },
+    "after": {
+      "legacy": {
+        "files": 66,
+        "sha256": "12271d004653a9a4d81fd5006e1eb75414a40b378291ebaf8db40b35286281aa"
+      },
+      "raw": {
+        "files": 22057,
+        "sha256": "345a9c795c3b724f3f012817e13607e69c4b0525fbd9f43c852552f0256016f2"
+      },
+      "phase1": {
+        "files": 35,
+        "sha256": "61cd55052d37a4ff907a39be8e9fd326768aa343b6b2532010047bfb9de786a9"
+      }
+    },
+    "identical": true
+  }
+}

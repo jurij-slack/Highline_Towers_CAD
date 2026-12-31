@@ -1,0 +1,495 @@
+{
+  "byte_identical_installation_shapes": [
+    "Planar_Outline.Shape.brp",
+    "Local_Origin.Shape.brp",
+    "Site_Coordinate_System.Shape.brp",
+    "A_H34V_3000_1_Main_Chords.Shape.brp",
+    "A_H34V_3000_1_Diagonal_Braces.Shape.brp",
+    "A_H34V_3000_1_Transverse_Braces.Shape.brp",
+    "A_H34V_4000_2_Main_Chords.Shape.brp",
+    "A_H34V_4000_2_Diagonal_Braces.Shape.brp",
+    "A_H34V_4000_2_Transverse_Braces.Shape.brp",
+    "A_X34V_5000_3_Main_Chords.Shape.brp",
+    "A_X34V_5000_3_Diagonal_Braces.Shape.brp",
+    "A_X34V_5000_3_Transverse_Braces.Shape.brp",
+    "A_Top_Plate.Shape.brp",
+    "Elements_A.Shape.brp",
+    "Nodes_A.Shape.brp",
+    "Local_axes_A.Shape.brp",
+    "A_A1_0_Upper_left_corner.Shape.brp",
+    "A_A1_1_Top_edge.Shape.brp",
+    "A_A2_Upper_right_corner.Shape.brp",
+    "A_A3_Lower_right_corner.Shape.brp",
+    "A_A4_0_Bottom_edge.Shape.brp",
+    "A_A4_1_Lower_left_corner.Shape.brp",
+    "A_Highline_Right_edge_centre.Shape.brp",
+    "B_H34V_3000_1_Main_Chords.Shape.brp",
+    "B_H34V_3000_1_Diagonal_Braces.Shape.brp",
+    "B_H34V_3000_1_Transverse_Braces.Shape.brp",
+    "B_H34V_4000_2_Main_Chords.Shape.brp",
+    "B_H34V_4000_2_Diagonal_Braces.Shape.brp",
+    "B_H34V_4000_2_Transverse_Braces.Shape.brp",
+    "B_X34V_5000_3_Main_Chords.Shape.brp",
+    "B_X34V_5000_3_Diagonal_Braces.Shape.brp",
+    "B_X34V_5000_3_Transverse_Braces.Shape.brp",
+    "B_Top_Plate.Shape.brp",
+    "Elements_B.Shape.brp",
+    "Nodes_B.Shape.brp",
+    "Local_axes_B.Shape.brp",
+    "B_B1_Upper_left_corner.Shape.brp",
+    "B_B2_Upper_right_corner.Shape.brp",
+    "B_B3_Right_edge_upper.Shape.brp",
+    "B_B4_Right_edge_near_centre.Shape.brp",
+    "B_B5_Lower_right_corner.Shape.brp",
+    "B_B6_Lower_left_corner.Shape.brp",
+    "B_Highline_Left_edge_centre.Shape.brp",
+    "Anchor_A1_0.Shape.brp",
+    "Anchor_A1_1.Shape.brp",
+    "Anchor_A2.Shape.brp",
+    "Anchor_A3.Shape.brp",
+    "Anchor_A4_0.Shape.brp",
+    "Anchor_A4_1.Shape.brp",
+    "Anchor_B1.Shape.brp",
+    "Anchor_B2.Shape.brp",
+    "Anchor_B3.Shape.brp",
+    "Anchor_B4.Shape.brp",
+    "Anchor_B5.Shape.brp",
+    "Anchor_B6.Shape.brp",
+    "Start_bungee_AB.Shape.brp",
+    "Webbing_AB.Shape.brp",
+    "End_bungee_AB.Shape.brp",
+    "Guy_A1_0.Shape.brp",
+    "Guy_A1_1.Shape.brp",
+    "Guy_A2.Shape.brp",
+    "Guy_A3.Shape.brp",
+    "Guy_A4_0.Shape.brp",
+    "Guy_A4_1.Shape.brp",
+    "Guy_B1.Shape.brp",
+    "Guy_B2.Shape.brp",
+    "Guy_B3.Shape.brp",
+    "Guy_B4.Shape.brp",
+    "Guy_B5.Shape.brp",
+    "Guy_B6.Shape.brp"
+  ],
+  "identical_structure_sha256": {
+    "structural_elements.csv": "ceb70735827933d709cb5ba06ae6a216c7419adde5da773c028e2105e02342fc",
+    "structural_nodes.csv": "31ff306407519a65b4ed954dc9831cedf528a1b30b42a270af73ff2842a66457"
+  },
+  "differing_plan_fields": [
+    "sources"
+  ],
+  "context": {
+    "objects": 154,
+    "counts": {
+      "building": 9,
+      "margin": 57,
+      "fence": 20,
+      "wall": 35,
+      "pole": 8,
+      "tree": 6,
+      "canopy": 19
+    },
+    "validated_snapshot": "faee3a025bca67f576667904db775f67cdd77334a4331df7e8a30d3c60079e27"
+  },
+  "method": "Points and straight segments sampled at <=0.25 m against axis-aligned boxes. List within 5 m for review only. Unknown walls use base lines. Fence and pole display heights are assumptions. Excludes unresolved objects and surface edges. No physical clearance or safety inference.",
+  "nearby": {
+    "A": [],
+    "B": [
+      {
+        "id": "canopy_court_south",
+        "box_distance_m": 4.451,
+        "height_source": "raster_estimate"
+      }
+    ],
+    "A1.0": [
+      {
+        "id": "lin_2364",
+        "box_distance_m": 1.51,
+        "height_source": "unresolved"
+      },
+      {
+        "id": "lin_397",
+        "box_distance_m": 1.781,
+        "height_source": "unresolved"
+      },
+      {
+        "id": "canopy_edge_south",
+        "box_distance_m": 3.188,
+        "height_source": "raster_estimate"
+      }
+    ],
+    "A1.1": [
+      {
+        "id": "lin_2364",
+        "box_distance_m": 1.043,
+        "height_source": "unresolved"
+      },
+      {
+        "id": "lin_397",
+        "box_distance_m": 1.315,
+        "height_source": "unresolved"
+      },
+      {
+        "id": "canopy_edge_south",
+        "box_distance_m": 1.625,
+        "height_source": "raster_estimate"
+      }
+    ],
+    "A2": [
+      {
+        "id": "canopy_edge_mid",
+        "box_distance_m": 0.434,
+        "height_source": "raster_estimate"
+      },
+      {
+        "id": "lin_2364",
+        "box_distance_m": 4.002,
+        "height_source": "unresolved"
+      },
+      {
+        "id": "lin_397",
+        "box_distance_m": 4.24,
+        "height_source": "unresolved"
+      }
+    ],
+    "A3": [
+      {
+        "id": "canopy_road_south",
+        "box_distance_m": 0.036,
+        "height_source": "raster_estimate"
+      },
+      {
+        "id": "lin_1729",
+        "box_distance_m": 2.319,
+        "height_source": "unresolved"
+      },
+      {
+        "id": "canopy_road_mid",
+        "box_distance_m": 4.29,
+        "height_source": "raster_estimate"
+      }
+    ],
+    "A4.0": [
+      {
+        "id": "lin_1731",
+        "box_distance_m": 2.089,
+        "height_source": "unresolved"
+      }
+    ],
+    "A4.1": [
+      {
+        "id": "lin_1731",
+        "box_distance_m": 2.514,
+        "height_source": "unresolved"
+      }
+    ],
+    "B1": [
+      {
+        "id": "canopy_court_south",
+        "box_distance_m": 0.0,
+        "height_source": "raster_estimate"
+      },
+      {
+        "id": "lin_2364",
+        "box_distance_m": 1.205,
+        "height_source": "unresolved"
+      },
+      {
+        "id": "lin_1398",
+        "box_distance_m": 1.476,
+        "height_source": "unresolved"
+      },
+      {
+        "id": "lin_397",
+        "box_distance_m": 1.561,
+        "height_source": "unresolved"
+      },
+      {
+        "id": "canopy_court_corner",
+        "box_distance_m": 2.993,
+        "height_source": "raster_estimate"
+      }
+    ],
+    "B2": [
+      {
+        "id": "canopy_garden",
+        "box_distance_m": 0.0,
+        "height_source": "raster_estimate"
+      },
+      {
+        "id": "lin_2364",
+        "box_distance_m": 1.139,
+        "height_source": "unresolved"
+      },
+      {
+        "id": "lin_1398",
+        "box_distance_m": 1.395,
+        "height_source": "unresolved"
+      },
+      {
+        "id": "lin_1780",
+        "box_distance_m": 1.597,
+        "height_source": "unresolved"
+      },
+      {
+        "id": "lin_2365",
+        "box_distance_m": 2.107,
+        "height_source": "unresolved"
+      }
+    ],
+    "B3": [
+      {
+        "id": "canopy_garden",
+        "box_distance_m": 1.043,
+        "height_source": "raster_estimate"
+      },
+      {
+        "id": "lin_1780",
+        "box_distance_m": 1.966,
+        "height_source": "unresolved"
+      }
+    ],
+    "B4": [
+      {
+        "id": "lin_1780",
+        "box_distance_m": 1.886,
+        "height_source": "unresolved"
+      },
+      {
+        "id": "canopy_garden",
+        "box_distance_m": 3.693,
+        "height_source": "raster_estimate"
+      }
+    ],
+    "B5": [
+      {
+        "id": "lin_1780",
+        "box_distance_m": 1.865,
+        "height_source": "unresolved"
+      },
+      {
+        "id": "lin_1729",
+        "box_distance_m": 2.388,
+        "height_source": "unresolved"
+      },
+      {
+        "id": "lin_394",
+        "box_distance_m": 3.324,
+        "height_source": "unresolved"
+      }
+    ],
+    "B6": [
+      {
+        "id": "lin_1729",
+        "box_distance_m": 2.397,
+        "height_source": "unresolved"
+      }
+    ],
+    "AB": [
+      {
+        "id": "canopy_court_corner",
+        "box_distance_m": 4.553,
+        "height_source": "raster_estimate"
+      }
+    ],
+    "Guy_A1.0": [
+      {
+        "id": "lin_2364",
+        "box_distance_m": 1.51,
+        "height_source": "unresolved"
+      },
+      {
+        "id": "lin_397",
+        "box_distance_m": 1.781,
+        "height_source": "unresolved"
+      },
+      {
+        "id": "canopy_edge_south",
+        "box_distance_m": 3.188,
+        "height_source": "raster_estimate"
+      },
+      {
+        "id": "canopy_edge_centre",
+        "box_distance_m": 3.419,
+        "height_source": "raster_estimate"
+      }
+    ],
+    "Guy_A1.1": [
+      {
+        "id": "lin_2364",
+        "box_distance_m": 1.043,
+        "height_source": "unresolved"
+      },
+      {
+        "id": "lin_397",
+        "box_distance_m": 1.315,
+        "height_source": "unresolved"
+      },
+      {
+        "id": "canopy_edge_south",
+        "box_distance_m": 1.625,
+        "height_source": "raster_estimate"
+      },
+      {
+        "id": "canopy_edge_centre",
+        "box_distance_m": 3.703,
+        "height_source": "raster_estimate"
+      }
+    ],
+    "Guy_A2": [
+      {
+        "id": "canopy_edge_mid",
+        "box_distance_m": 0.434,
+        "height_source": "raster_estimate"
+      },
+      {
+        "id": "lin_2364",
+        "box_distance_m": 4.002,
+        "height_source": "unresolved"
+      },
+      {
+        "id": "lin_397",
+        "box_distance_m": 4.24,
+        "height_source": "unresolved"
+      }
+    ],
+    "Guy_A3": [
+      {
+        "id": "canopy_road_south",
+        "box_distance_m": 0.0,
+        "height_source": "raster_estimate"
+      },
+      {
+        "id": "lin_1729",
+        "box_distance_m": 2.319,
+        "height_source": "unresolved"
+      },
+      {
+        "id": "canopy_road_mid",
+        "box_distance_m": 4.29,
+        "height_source": "raster_estimate"
+      }
+    ],
+    "Guy_A4.0": [
+      {
+        "id": "lin_1731",
+        "box_distance_m": 2.089,
+        "height_source": "unresolved"
+      }
+    ],
+    "Guy_A4.1": [
+      {
+        "id": "lin_1731",
+        "box_distance_m": 2.514,
+        "height_source": "unresolved"
+      }
+    ],
+    "Guy_B1": [
+      {
+        "id": "canopy_court_south",
+        "box_distance_m": 0.0,
+        "height_source": "raster_estimate"
+      },
+      {
+        "id": "lin_2364",
+        "box_distance_m": 1.205,
+        "height_source": "unresolved"
+      },
+      {
+        "id": "lin_1398",
+        "box_distance_m": 1.476,
+        "height_source": "unresolved"
+      },
+      {
+        "id": "lin_397",
+        "box_distance_m": 1.561,
+        "height_source": "unresolved"
+      },
+      {
+        "id": "canopy_court_corner",
+        "box_distance_m": 2.993,
+        "height_source": "raster_estimate"
+      }
+    ],
+    "Guy_B2": [
+      {
+        "id": "canopy_garden",
+        "box_distance_m": 0.0,
+        "height_source": "raster_estimate"
+      },
+      {
+        "id": "lin_2364",
+        "box_distance_m": 1.139,
+        "height_source": "unresolved"
+      },
+      {
+        "id": "lin_1398",
+        "box_distance_m": 1.395,
+        "height_source": "unresolved"
+      },
+      {
+        "id": "lin_1780",
+        "box_distance_m": 1.597,
+        "height_source": "unresolved"
+      },
+      {
+        "id": "lin_2365",
+        "box_distance_m": 2.107,
+        "height_source": "unresolved"
+      },
+      {
+        "id": "canopy_court_south",
+        "box_distance_m": 4.818,
+        "height_source": "raster_estimate"
+      }
+    ],
+    "Guy_B3": [
+      {
+        "id": "canopy_garden",
+        "box_distance_m": 1.043,
+        "height_source": "raster_estimate"
+      },
+      {
+        "id": "lin_1780",
+        "box_distance_m": 1.966,
+        "height_source": "unresolved"
+      }
+    ],
+    "Guy_B4": [
+      {
+        "id": "lin_1780",
+        "box_distance_m": 1.886,
+        "height_source": "unresolved"
+      },
+      {
+        "id": "canopy_garden",
+        "box_distance_m": 3.693,
+        "height_source": "raster_estimate"
+      }
+    ],
+    "Guy_B5": [
+      {
+        "id": "lin_1780",
+        "box_distance_m": 1.865,
+        "height_source": "unresolved"
+      },
+      {
+        "id": "lin_1729",
+        "box_distance_m": 2.388,
+        "height_source": "unresolved"
+      },
+      {
+        "id": "lin_394",
+        "box_distance_m": 3.324,
+        "height_source": "unresolved"
+      }
+    ],
+    "Guy_B6": [
+      {
+        "id": "lin_1729",
+        "box_distance_m": 2.397,
+        "height_source": "unresolved"
+      }
+    ]
+  }
+}

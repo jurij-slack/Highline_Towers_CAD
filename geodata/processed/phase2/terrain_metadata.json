@@ -1,0 +1,222 @@
+{
+  "terrain": {
+    "source": "raw/dgm_50cm_2324-39_2020.tif",
+    "vertices": 57721,
+    "triangles": 114464,
+    "height_range_m": [
+      576.5228881835938,
+      578.95556640625
+    ],
+    "invalid_cells": 0,
+    "requested_m": [
+      77717.0,
+      235849.0,
+      77815.0,
+      235995.0
+    ],
+    "bounds_m": [
+      77717.0,
+      235849.0,
+      77815.0,
+      235995.0
+    ],
+    "window_xywh": [
+      434,
+      10,
+      197,
+      293
+    ],
+    "halo_centres_m": [
+      77716.5,
+      235848.5,
+      77815.5,
+      235995.5
+    ],
+    "halo_cells": 1,
+    "spacing_m": 0.5,
+    "epsg": 31254,
+    "diagonal": "NW-SE",
+    "origin_m": [
+      77700.0,
+      235850.0,
+      577.0
+    ],
+    "mm_per_m": 1000,
+    "axes": [
+      "east",
+      "north",
+      "up"
+    ],
+    "source_transform": [
+      77499.75,
+      0.5,
+      0.0,
+      236000.25,
+      0.0,
+      -0.5
+    ]
+  },
+  "surface": {
+    "source": "raw/dom_50cm_2324-39_2020.tif",
+    "vertices": 57721,
+    "triangles": 114464,
+    "height_range_m": [
+      576.5531005859375,
+      596.1069946289062
+    ],
+    "invalid_cells": 0,
+    "requested_m": [
+      77717.0,
+      235849.0,
+      77815.0,
+      235995.0
+    ],
+    "bounds_m": [
+      77717.0,
+      235849.0,
+      77815.0,
+      235995.0
+    ],
+    "window_xywh": [
+      434,
+      10,
+      197,
+      293
+    ],
+    "halo_centres_m": [
+      77716.5,
+      235848.5,
+      77815.5,
+      235995.5
+    ],
+    "halo_cells": 1,
+    "spacing_m": 0.5,
+    "epsg": 31254,
+    "diagonal": "NW-SE",
+    "origin_m": [
+      77700.0,
+      235850.0,
+      577.0
+    ],
+    "mm_per_m": 1000,
+    "axes": [
+      "east",
+      "north",
+      "up"
+    ],
+    "source_transform": [
+      77499.75,
+      0.5,
+      0.0,
+      236000.25,
+      0.0,
+      -0.5
+    ]
+  },
+  "photo": {
+    "width": 490,
+    "height": 730,
+    "window_xywh": [
+      1085,
+      25,
+      490,
+      730
+    ],
+    "bounds_m": [
+      77717.0,
+      235849.0,
+      77815.0,
+      235995.0
+    ],
+    "transform": [
+      77717.0,
+      0.2,
+      0.0,
+      235995.0,
+      0.0,
+      -0.2
+    ],
+    "epsg": 31254,
+    "uv_origin": "southwest pixel edge",
+    "source": "raw/dop_2324-39_2025.tif"
+  },
+  "model": {
+    "schema_version": 1,
+    "origin": {
+      "easting_m": 77700.0,
+      "northing_m": 235850.0,
+      "elevation_m": 577.0
+    },
+    "extent": {
+      "mode": "explicit",
+      "west_m": 77717.0,
+      "south_m": 235849.0,
+      "east_m": 77815.0,
+      "north_m": 235995.0,
+      "automatic_margin_m": 25
+    },
+    "mesh": {
+      "spacing_m": 0.5,
+      "diagonal": "NW-SE",
+      "halo_cells": 1
+    },
+    "boundary": {
+      "drape": "triangle_intersections",
+      "include_neighbours": true,
+      "highlight_lift_mm": 35
+    },
+    "orthophoto": {
+      "method": "embedded_inventor_uv",
+      "display_lift_mm": 5
+    },
+    "visibility": {
+      "ground": true,
+      "photo": true,
+      "parcel": true,
+      "neighbours": false,
+      "surface": false,
+      "difference": false,
+      "frame": false,
+      "plan": false
+    },
+    "outputs": {
+      "processed": "processed/phase2",
+      "document": "cad/Property_1824.FCStd"
+    }
+  },
+  "vertical": {
+    "embedded_vertical_epsg": null,
+    "catalogue_epsg": 5778,
+    "status": "confirm tile provenance before vertical registration"
+  },
+  "parcel": {
+    "kg": "81111",
+    "name": "Hötting",
+    "gnr": "1824",
+    "epsg": 31254,
+    "area_m2": 1808.3138166828721,
+    "centroid_e": 77765.92445535598,
+    "centroid_n": 235922.4469715132,
+    "west": 77742.1800005642,
+    "south": 235874.99999585375,
+    "east": 77789.8399987191,
+    "north": 235969.26000406407,
+    "rstatus": "E",
+    "mst": 1,
+    "path": "raw/kataster/81111/81111GST_V2.shp",
+    "fid": 899,
+    "dgm_pct": 100.0,
+    "dgm_shd_pct": 100.0,
+    "dom_pct": 100.0,
+    "dom_shd_pct": 100.0,
+    "dop_pct": 100.0,
+    "wkt": "POLYGON ((77789.8399987191 235964.429996163,77760.5300039082 235874.999995854,77742.1800005642 235881.02000496,77771.0299952328 235969.260004064,77789.8399987191 235964.429996163))"
+  },
+  "years": {
+    "dgm": "2020",
+    "dgm_shd": "2020",
+    "dom": "2020",
+    "dom_shd": "2020",
+    "dop": "2025"
+  }
+}

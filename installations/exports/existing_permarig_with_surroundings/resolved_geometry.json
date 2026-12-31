@@ -1,0 +1,1446 @@
+{
+  "configuration": {
+    "schema_version": 1,
+    "id": "existing_permarig",
+    "name": "Existing Permarig",
+    "description": "Topology from models/digital_twin/drawings/Lineplan.svg awaiting registration on the property.",
+    "site_id": "KG81111_GNR1824",
+    "coordinate_system": {
+      "frame": "geodata/model_config.json",
+      "epsg": 31254,
+      "origin_m": [
+        77700,
+        235850,
+        577
+      ],
+      "units": "mm",
+      "rotation_units": "deg"
+    },
+    "towers": [
+      {
+        "id": "A",
+        "position": {
+          "x_mm": 60789.158215843665,
+          "y_mm": 56666.26906236384
+        },
+        "elevation_mode": "terrain",
+        "manual_z_mm": null,
+        "elevation_offset_mm": 0.0,
+        "position_source": "user_defined",
+        "position_uncertainty_mm": null,
+        "notes": "",
+        "tower_type": "legacy_12m",
+        "rotation_deg": 70.0,
+        "attachment_layout": "lineplan_A"
+      },
+      {
+        "id": "B",
+        "position": {
+          "x_mm": 76046.95338732141,
+          "y_mm": 105372.68779153826
+        },
+        "elevation_mode": "terrain",
+        "manual_z_mm": null,
+        "elevation_offset_mm": 0.0,
+        "position_source": "user_defined",
+        "position_uncertainty_mm": null,
+        "notes": "",
+        "tower_type": "legacy_12m",
+        "rotation_deg": 70.0,
+        "attachment_layout": "lineplan_B"
+      }
+    ],
+    "ground_anchors": [
+      {
+        "id": "A1.0",
+        "position": {
+          "x_mm": 50018.0619015602,
+          "y_mm": 49377.01000829701
+        },
+        "elevation_mode": "terrain",
+        "manual_z_mm": null,
+        "elevation_offset_mm": 0.0,
+        "position_source": "user_defined",
+        "position_uncertainty_mm": null,
+        "notes": ""
+      },
+      {
+        "id": "A1.1",
+        "position": {
+          "x_mm": 49065.582768844906,
+          "y_mm": 48001.20681659712
+        },
+        "elevation_mode": "terrain",
+        "manual_z_mm": null,
+        "elevation_offset_mm": 0,
+        "position_source": "orthophoto_estimate",
+        "position_uncertainty_mm": null,
+        "notes": ""
+      },
+      {
+        "id": "A2",
+        "position": {
+          "x_mm": 58033.49448146845,
+          "y_mm": 65928.64773055312
+        },
+        "elevation_mode": "terrain",
+        "manual_z_mm": null,
+        "elevation_offset_mm": 0,
+        "position_source": "orthophoto_estimate",
+        "position_uncertainty_mm": null,
+        "notes": ""
+      },
+      {
+        "id": "A3",
+        "position": {
+          "x_mm": 70860.03973789723,
+          "y_mm": 63209.977812070916
+        },
+        "elevation_mode": "terrain",
+        "manual_z_mm": null,
+        "elevation_offset_mm": 0,
+        "position_source": "orthophoto_estimate",
+        "position_uncertainty_mm": null,
+        "notes": ""
+      },
+      {
+        "id": "A4.0",
+        "position": {
+          "x_mm": 64655.8955649507,
+          "y_mm": 43482.19353180275
+        },
+        "elevation_mode": "terrain",
+        "manual_z_mm": null,
+        "elevation_offset_mm": 0,
+        "position_source": "orthophoto_estimate",
+        "position_uncertainty_mm": null,
+        "notes": ""
+      },
+      {
+        "id": "A4.1",
+        "position": {
+          "x_mm": 64167.92916932569,
+          "y_mm": 43342.774561624174
+        },
+        "elevation_mode": "terrain",
+        "manual_z_mm": null,
+        "elevation_offset_mm": 0,
+        "position_source": "orthophoto_estimate",
+        "position_uncertainty_mm": null,
+        "notes": ""
+      },
+      {
+        "id": "B1",
+        "position": {
+          "x_mm": 66460.52711276604,
+          "y_mm": 100993.01547915733
+        },
+        "elevation_mode": "terrain",
+        "manual_z_mm": null,
+        "elevation_offset_mm": 0,
+        "position_source": "orthophoto_estimate",
+        "position_uncertainty_mm": null,
+        "notes": ""
+      },
+      {
+        "id": "B2",
+        "position": {
+          "x_mm": 71760.91800067706,
+          "y_mm": 117251.51786567087
+        },
+        "elevation_mode": "terrain",
+        "manual_z_mm": null,
+        "elevation_offset_mm": 0,
+        "position_source": "orthophoto_estimate",
+        "position_uncertainty_mm": null,
+        "notes": ""
+      },
+      {
+        "id": "B3",
+        "position": {
+          "x_mm": 77299.52870377508,
+          "y_mm": 115226.64943658128
+        },
+        "elevation_mode": "terrain",
+        "manual_z_mm": null,
+        "elevation_offset_mm": 0,
+        "position_source": "orthophoto_estimate",
+        "position_uncertainty_mm": null,
+        "notes": ""
+      },
+      {
+        "id": "B4",
+        "position": {
+          "x_mm": 79979.50162462896,
+          "y_mm": 114511.98999102024
+        },
+        "elevation_mode": "terrain",
+        "manual_z_mm": null,
+        "elevation_offset_mm": 0.0,
+        "position_source": "user_defined",
+        "position_uncertainty_mm": null,
+        "notes": ""
+      },
+      {
+        "id": "B5",
+        "position": {
+          "x_mm": 87006.9861726458,
+          "y_mm": 112487.12156193065
+        },
+        "elevation_mode": "terrain",
+        "manual_z_mm": null,
+        "elevation_offset_mm": 0,
+        "position_source": "orthophoto_estimate",
+        "position_uncertainty_mm": null,
+        "notes": ""
+      },
+      {
+        "id": "B6",
+        "position": {
+          "x_mm": 80991.93583917376,
+          "y_mm": 94203.7507463275
+        },
+        "elevation_mode": "terrain",
+        "manual_z_mm": null,
+        "elevation_offset_mm": 0,
+        "position_source": "orthophoto_estimate",
+        "position_uncertainty_mm": null,
+        "notes": ""
+      }
+    ],
+    "highlines": [
+      {
+        "id": "AB",
+        "start": {
+          "tower_id": "A",
+          "attachment_id": "highline_pos_x"
+        },
+        "end": {
+          "tower_id": "B",
+          "attachment_id": "highline_neg_x"
+        },
+        "installed_webbing_mm": null,
+        "nominal_base_mm": 50000,
+        "description": "Legacy nominal spacing for comparison only.",
+        "status": "confirmed"
+      }
+    ],
+    "guy_lines": [
+      {
+        "id": "Guy_A1.0",
+        "tower_id": "A",
+        "attachment_id": "guy_A1.0",
+        "anchor_id": "A1.0",
+        "status": "confirmed",
+        "description": "Individual guy shown in the revised line plan. Shared CAD offset is provisional."
+      },
+      {
+        "id": "Guy_A1.1",
+        "tower_id": "A",
+        "attachment_id": "guy_A1.1",
+        "anchor_id": "A1.1",
+        "status": "confirmed",
+        "description": "Individual guy shown in the revised line plan. Shared CAD offset is provisional."
+      },
+      {
+        "id": "Guy_A2",
+        "tower_id": "A",
+        "attachment_id": "guy_A2",
+        "anchor_id": "A2",
+        "status": "confirmed",
+        "description": "Legacy placeholder. Line count and assignment unverified."
+      },
+      {
+        "id": "Guy_A3",
+        "tower_id": "A",
+        "attachment_id": "guy_A3",
+        "anchor_id": "A3",
+        "status": "confirmed",
+        "description": "Legacy placeholder. Line count and assignment unverified."
+      },
+      {
+        "id": "Guy_A4.0",
+        "tower_id": "A",
+        "attachment_id": "guy_A4.0",
+        "anchor_id": "A4.0",
+        "status": "confirmed",
+        "description": "Individual guy shown in the revised line plan. Shared CAD offset is provisional."
+      },
+      {
+        "id": "Guy_A4.1",
+        "tower_id": "A",
+        "attachment_id": "guy_A4.1",
+        "anchor_id": "A4.1",
+        "status": "confirmed",
+        "description": "Individual guy shown in the revised line plan. Shared CAD offset is provisional."
+      },
+      {
+        "id": "Guy_B1",
+        "tower_id": "B",
+        "attachment_id": "guy_B1",
+        "anchor_id": "B1",
+        "status": "confirmed",
+        "description": "Legacy placeholder. Line count and assignment unverified."
+      },
+      {
+        "id": "Guy_B2",
+        "tower_id": "B",
+        "attachment_id": "guy_B2",
+        "anchor_id": "B2",
+        "status": "confirmed",
+        "description": "Legacy placeholder. Line count and assignment unverified."
+      },
+      {
+        "id": "Guy_B3",
+        "tower_id": "B",
+        "attachment_id": "guy_B3",
+        "anchor_id": "B3",
+        "status": "confirmed",
+        "description": "Legacy placeholder. Line count and assignment unverified."
+      },
+      {
+        "id": "Guy_B4",
+        "tower_id": "B",
+        "attachment_id": "guy_B4",
+        "anchor_id": "B4",
+        "status": "confirmed",
+        "description": "Legacy placeholder. Line count and assignment unverified."
+      },
+      {
+        "id": "Guy_B5",
+        "tower_id": "B",
+        "attachment_id": "guy_B5",
+        "anchor_id": "B5",
+        "status": "confirmed",
+        "description": "Legacy placeholder. Line count and assignment unverified."
+      },
+      {
+        "id": "Guy_B6",
+        "tower_id": "B",
+        "attachment_id": "guy_B6",
+        "anchor_id": "B6",
+        "status": "confirmed",
+        "description": "Legacy placeholder. Line count and assignment unverified."
+      }
+    ],
+    "notes": "All placements and orientations await identification. The revised plan defines six guys per tower. Top-plate attachment coordinates remain provisional. Check possible additional polyester lines in the field."
+  },
+  "tower_types": {
+    "legacy_12m": {
+      "name": "Legacy 12 m truss",
+      "geometry_status": "legacy_cad",
+      "height_mm": 12020,
+      "footprint_mm": [
+        290,
+        290
+      ],
+      "cad_reference": "models/config/geometry.json",
+      "plate_size_mm": [
+        350,
+        350,
+        20
+      ],
+      "attachments": {
+        "highline_pos_x": {
+          "xyz_mm": [
+            175,
+            0,
+            12020
+          ],
+          "status": "legacy_cad",
+          "role": "highline"
+        },
+        "highline_neg_x": {
+          "xyz_mm": [
+            -175,
+            0,
+            12020
+          ],
+          "status": "legacy_cad",
+          "role": "highline"
+        },
+        "guy_neg_x_pos_y": {
+          "xyz_mm": [
+            -175,
+            149,
+            12020
+          ],
+          "status": "provisional"
+        },
+        "guy_pos_x_pos_y": {
+          "xyz_mm": [
+            175,
+            149,
+            12020
+          ],
+          "status": "provisional"
+        },
+        "guy_pos_x_neg_y": {
+          "xyz_mm": [
+            175,
+            -149,
+            12020
+          ],
+          "status": "provisional"
+        },
+        "guy_neg_x_neg_y": {
+          "xyz_mm": [
+            -175,
+            -149,
+            12020
+          ],
+          "status": "provisional"
+        }
+      },
+      "attachment_layouts": {
+        "lineplan_A": {
+          "name": "Lineplan A",
+          "attachments": {
+            "guy_A1.0": {
+              "label": "A1.0 · Upper left corner",
+              "role": "guy",
+              "xyz_mm": [
+                -175,
+                175,
+                12020
+              ],
+              "status": "provisional",
+              "source": "models/digital_twin/drawings/Lineplan.svg#path3"
+            },
+            "guy_A1.1": {
+              "label": "A1.1 · Top edge",
+              "role": "guy",
+              "xyz_mm": [
+                -19.99,
+                175,
+                12020
+              ],
+              "status": "provisional",
+              "source": "models/digital_twin/drawings/Lineplan.svg#path3-6"
+            },
+            "guy_A2": {
+              "label": "A2 · Upper right corner",
+              "role": "guy",
+              "xyz_mm": [
+                175,
+                175,
+                12020
+              ],
+              "status": "provisional",
+              "source": "models/digital_twin/drawings/Lineplan.svg#path6"
+            },
+            "guy_A3": {
+              "label": "A3 · Lower right corner",
+              "role": "guy",
+              "xyz_mm": [
+                175,
+                -175,
+                12020
+              ],
+              "status": "provisional",
+              "source": "models/digital_twin/drawings/Lineplan.svg#path7"
+            },
+            "guy_A4.0": {
+              "label": "A4.0 · Bottom edge",
+              "role": "guy",
+              "xyz_mm": [
+                -19.56,
+                -175,
+                12020
+              ],
+              "status": "provisional",
+              "source": "models/digital_twin/drawings/Lineplan.svg#path4-5"
+            },
+            "guy_A4.1": {
+              "label": "A4.1 · Lower left corner",
+              "role": "guy",
+              "xyz_mm": [
+                -175,
+                -175,
+                12020
+              ],
+              "status": "provisional",
+              "source": "models/digital_twin/drawings/Lineplan.svg#path4"
+            },
+            "highline_pos_x": {
+              "label": "Highline · Right edge centre",
+              "xyz_mm": [
+                175,
+                0,
+                12020
+              ],
+              "status": "legacy_cad",
+              "role": "highline",
+              "source": "models/config/geometry.json#highline_attachment_local_mm/A"
+            }
+          }
+        },
+        "lineplan_B": {
+          "name": "Lineplan B",
+          "attachments": {
+            "guy_B1": {
+              "label": "B1 · Upper left corner",
+              "role": "guy",
+              "xyz_mm": [
+                -175,
+                175,
+                12020
+              ],
+              "status": "provisional",
+              "source": "models/digital_twin/drawings/Lineplan.svg#path8"
+            },
+            "guy_B2": {
+              "label": "B2 · Upper right corner",
+              "role": "guy",
+              "xyz_mm": [
+                175,
+                175,
+                12020
+              ],
+              "status": "provisional",
+              "source": "models/digital_twin/drawings/Lineplan.svg#path10"
+            },
+            "guy_B3": {
+              "label": "B3 · Right edge, upper",
+              "role": "guy",
+              "xyz_mm": [
+                175,
+                32.62,
+                12020
+              ],
+              "status": "provisional",
+              "source": "models/digital_twin/drawings/Lineplan.svg#path11"
+            },
+            "guy_B4": {
+              "label": "B4 · Right edge, near centre",
+              "role": "guy",
+              "xyz_mm": [
+                175,
+                6.22,
+                12020
+              ],
+              "status": "provisional",
+              "source": "models/digital_twin/drawings/Lineplan.svg#path12"
+            },
+            "guy_B5": {
+              "label": "B5 · Lower right corner",
+              "role": "guy",
+              "xyz_mm": [
+                175,
+                -175,
+                12020
+              ],
+              "status": "provisional",
+              "source": "models/digital_twin/drawings/Lineplan.svg#path13"
+            },
+            "guy_B6": {
+              "label": "B6 · Lower left corner",
+              "role": "guy",
+              "xyz_mm": [
+                -175,
+                -175,
+                12020
+              ],
+              "status": "provisional",
+              "source": "models/digital_twin/drawings/Lineplan.svg#path9"
+            },
+            "highline_neg_x": {
+              "label": "Highline · Left edge centre",
+              "xyz_mm": [
+                -175,
+                0,
+                12020
+              ],
+              "status": "legacy_cad",
+              "role": "highline",
+              "source": "models/config/geometry.json#highline_attachment_local_mm/B"
+            }
+          }
+        }
+      },
+      "notes": "H34V 3000 + 4000, X34V 5000 and top plate 350 × 350 × 20 mm. Nominal base envelope from models/config/truss_types.json. The two highline offsets are the A and B alternatives in the CAD configuration. Guy offsets from models/config/ground_anchors.json are placeholders. No as-built verification."
+    },
+    "planning": {
+      "name": "Planning only · unspecified",
+      "geometry_status": "planning",
+      "height_mm": null,
+      "footprint_mm": null,
+      "cad_reference": null,
+      "attachments": {},
+      "notes": "Location study only. Copy under a new ID to define a planning type."
+    }
+  },
+  "positions_mm": {
+    "A": [
+      60789.158215843665,
+      56666.26906236384,
+      366.14922432136154
+    ],
+    "B": [
+      76046.95338732141,
+      105372.68779153826,
+      229.2412327293505
+    ],
+    "A1.0": [
+      50018.0619015602,
+      49377.01000829701,
+      588.33206981069
+    ],
+    "A1.1": [
+      49065.582768844906,
+      48001.20681659712,
+      666.9697007907871
+    ],
+    "A2": [
+      58033.49448146845,
+      65928.64773055312,
+      437.7920427166373
+    ],
+    "A3": [
+      70860.03973789723,
+      63209.977812070916,
+      374.7395534426232
+    ],
+    "A4.0": [
+      64655.8955649507,
+      43482.19353180275,
+      483.60104240077817
+    ],
+    "A4.1": [
+      64167.92916932569,
+      43342.774561624174,
+      443.84138803798123
+    ],
+    "B1": [
+      66460.52711276604,
+      100993.01547915733,
+      548.5198395150519
+    ],
+    "B2": [
+      71760.91800067706,
+      117251.51786567087,
+      281.8317792398375
+    ],
+    "B3": [
+      77299.52870377508,
+      115226.64943658128,
+      268.90577084304823
+    ],
+    "B4": [
+      79979.50162462896,
+      114511.98999102024,
+      196.065899770133
+    ],
+    "B5": [
+      87006.9861726458,
+      112487.12156193065,
+      292.6833665923141
+    ],
+    "B6": [
+      80991.93583917376,
+      94203.7507463275,
+      223.37509554870394
+    ]
+  },
+  "terrain_z_mm": {
+    "A": 366.14922432136154,
+    "B": 229.2412327293505,
+    "A1.0": 588.33206981069,
+    "A1.1": 666.9697007907871,
+    "A2": 437.7920427166373,
+    "A3": 374.7395534426232,
+    "A4.0": 483.60104240077817,
+    "A4.1": 443.84138803798123,
+    "B1": 548.5198395150519,
+    "B2": 281.8317792398375,
+    "B3": 268.90577084304823,
+    "B4": 196.065899770133,
+    "B5": 292.6833665923141,
+    "B6": 223.37509554870394
+  },
+  "attachment_definitions": {
+    "A": {
+      "guy_A1.0": {
+        "label": "A1.0 · Upper left corner",
+        "role": "guy",
+        "xyz_mm": [
+          -175,
+          175,
+          12020
+        ],
+        "status": "provisional",
+        "source": "models/digital_twin/drawings/Lineplan.svg#path3"
+      },
+      "guy_A1.1": {
+        "label": "A1.1 · Top edge",
+        "role": "guy",
+        "xyz_mm": [
+          -19.99,
+          175,
+          12020
+        ],
+        "status": "provisional",
+        "source": "models/digital_twin/drawings/Lineplan.svg#path3-6"
+      },
+      "guy_A2": {
+        "label": "A2 · Upper right corner",
+        "role": "guy",
+        "xyz_mm": [
+          175,
+          175,
+          12020
+        ],
+        "status": "provisional",
+        "source": "models/digital_twin/drawings/Lineplan.svg#path6"
+      },
+      "guy_A3": {
+        "label": "A3 · Lower right corner",
+        "role": "guy",
+        "xyz_mm": [
+          175,
+          -175,
+          12020
+        ],
+        "status": "provisional",
+        "source": "models/digital_twin/drawings/Lineplan.svg#path7"
+      },
+      "guy_A4.0": {
+        "label": "A4.0 · Bottom edge",
+        "role": "guy",
+        "xyz_mm": [
+          -19.56,
+          -175,
+          12020
+        ],
+        "status": "provisional",
+        "source": "models/digital_twin/drawings/Lineplan.svg#path4-5"
+      },
+      "guy_A4.1": {
+        "label": "A4.1 · Lower left corner",
+        "role": "guy",
+        "xyz_mm": [
+          -175,
+          -175,
+          12020
+        ],
+        "status": "provisional",
+        "source": "models/digital_twin/drawings/Lineplan.svg#path4"
+      },
+      "highline_pos_x": {
+        "label": "Highline · Right edge centre",
+        "xyz_mm": [
+          175,
+          0,
+          12020
+        ],
+        "status": "legacy_cad",
+        "role": "highline",
+        "source": "models/config/geometry.json#highline_attachment_local_mm/A"
+      }
+    },
+    "B": {
+      "guy_B1": {
+        "label": "B1 · Upper left corner",
+        "role": "guy",
+        "xyz_mm": [
+          -175,
+          175,
+          12020
+        ],
+        "status": "provisional",
+        "source": "models/digital_twin/drawings/Lineplan.svg#path8"
+      },
+      "guy_B2": {
+        "label": "B2 · Upper right corner",
+        "role": "guy",
+        "xyz_mm": [
+          175,
+          175,
+          12020
+        ],
+        "status": "provisional",
+        "source": "models/digital_twin/drawings/Lineplan.svg#path10"
+      },
+      "guy_B3": {
+        "label": "B3 · Right edge, upper",
+        "role": "guy",
+        "xyz_mm": [
+          175,
+          32.62,
+          12020
+        ],
+        "status": "provisional",
+        "source": "models/digital_twin/drawings/Lineplan.svg#path11"
+      },
+      "guy_B4": {
+        "label": "B4 · Right edge, near centre",
+        "role": "guy",
+        "xyz_mm": [
+          175,
+          6.22,
+          12020
+        ],
+        "status": "provisional",
+        "source": "models/digital_twin/drawings/Lineplan.svg#path12"
+      },
+      "guy_B5": {
+        "label": "B5 · Lower right corner",
+        "role": "guy",
+        "xyz_mm": [
+          175,
+          -175,
+          12020
+        ],
+        "status": "provisional",
+        "source": "models/digital_twin/drawings/Lineplan.svg#path13"
+      },
+      "guy_B6": {
+        "label": "B6 · Lower left corner",
+        "role": "guy",
+        "xyz_mm": [
+          -175,
+          -175,
+          12020
+        ],
+        "status": "provisional",
+        "source": "models/digital_twin/drawings/Lineplan.svg#path9"
+      },
+      "highline_neg_x": {
+        "label": "Highline · Left edge centre",
+        "xyz_mm": [
+          -175,
+          0,
+          12020
+        ],
+        "status": "legacy_cad",
+        "role": "highline",
+        "source": "models/config/geometry.json#highline_attachment_local_mm/B"
+      }
+    }
+  },
+  "attachments_mm": {
+    "A": {
+      "guy_A1.0": [
+        60564.85848212414,
+        56561.6763788083,
+        12386.149224321362
+      ],
+      "guy_A1.1": [
+        60617.87502454105,
+        56707.33813195632,
+        12386.149224321362
+      ],
+      "guy_A2": [
+        60684.56553228812,
+        56890.56879608337,
+        12386.149224321362
+      ],
+      "guy_A3": [
+        61013.45794956319,
+        56770.861745919385,
+        12386.149224321362
+      ],
+      "guy_A4.0": [
+        60946.91451047775,
+        56588.035149619274,
+        12386.149224321362
+      ],
+      "guy_A4.1": [
+        60893.75089939921,
+        56441.969328644314,
+        12386.149224321362
+      ],
+      "highline_pos_x": [
+        60849.011740925656,
+        56830.715271001376,
+        12386.149224321362
+      ]
+    },
+    "B": {
+      "guy_B1": [
+        75822.65365360188,
+        105268.09510798272,
+        12249.24123272935
+      ],
+      "guy_B2": [
+        75942.36070376587,
+        105596.98752525779,
+        12249.24123272935
+      ],
+      "guy_B3": [
+        76076.15413911337,
+        105548.29069725108,
+        12249.24123272935
+      ],
+      "guy_B4": [
+        76100.96202430212,
+        105539.26136546729,
+        12249.24123272935
+      ],
+      "guy_B5": [
+        76271.25312104094,
+        105477.28047509381,
+        12249.24123272935
+      ],
+      "guy_B6": [
+        76151.54607087695,
+        105148.38805781874,
+        12249.24123272935
+      ],
+      "highline_neg_x": [
+        75987.09986223941,
+        105208.24158290074,
+        12249.24123272935
+      ]
+    }
+  },
+  "lines": {
+    "AB": {
+      "start_mm": [
+        60849.011740925656,
+        56830.715271001376,
+        12386.149224321362
+      ],
+      "end_mm": [
+        75987.09986223941,
+        105208.24158290074,
+        12249.24123272935
+      ],
+      "horizontal_mm": 50690.69701658457,
+      "straight_mm": 50690.88190025241,
+      "dz_mm": -136.90799159201197,
+      "azimuth_deg": 17.375721556017673,
+      "inclination_deg": -0.15474695532030847,
+      "attachment_status": [
+        "legacy_cad",
+        "legacy_cad"
+      ],
+      "bases": {
+        "start_mm": [
+          60789.158215843665,
+          56666.26906236384,
+          366.14922432136154
+        ],
+        "end_mm": [
+          76046.95338732141,
+          105372.68779153826,
+          229.2412327293505
+        ],
+        "horizontal_mm": 51040.332472628375,
+        "straight_mm": 51040.51608981442,
+        "dz_mm": -136.90799159201106,
+        "azimuth_deg": 17.39371078756469,
+        "inclination_deg": -0.15368691595032913
+      },
+      "base_delta_mm": 1040.3324726283754,
+      "installed_webbing_mm": null
+    },
+    "Guy_A1.0": {
+      "start_mm": [
+        60564.85848212414,
+        56561.6763788083,
+        12386.149224321362
+      ],
+      "end_mm": [
+        50018.0619015602,
+        49377.01000829701,
+        588.33206981069
+      ],
+      "horizontal_mm": 12761.439925312154,
+      "straight_mm": 17379.379694874537,
+      "dz_mm": -11797.81715451067,
+      "azimuth_deg": 235.73660935969903,
+      "inclination_deg": -42.75305862047282,
+      "attachment_status": [
+        "provisional"
+      ]
+    },
+    "Guy_A1.1": {
+      "start_mm": [
+        60617.87502454105,
+        56707.33813195632,
+        12386.149224321362
+      ],
+      "end_mm": [
+        49065.582768844906,
+        48001.20681659712,
+        666.9697007907871
+      ],
+      "horizontal_mm": 14465.551453065837,
+      "straight_mm": 18616.96397230315,
+      "dz_mm": -11719.179523530574,
+      "azimuth_deg": 232.9972963591644,
+      "inclination_deg": -39.012453680910326,
+      "attachment_status": [
+        "provisional"
+      ]
+    },
+    "Guy_A2": {
+      "start_mm": [
+        60684.56553228812,
+        56890.56879608337,
+        12386.149224321362
+      ],
+      "end_mm": [
+        58033.49448146845,
+        65928.64773055312,
+        437.7920427166373
+      ],
+      "horizontal_mm": 9418.866627264659,
+      "straight_mm": 15214.410533484534,
+      "dz_mm": -11948.357181604724,
+      "azimuth_deg": 343.65240498682334,
+      "inclination_deg": -51.75135648532371,
+      "attachment_status": [
+        "provisional"
+      ]
+    },
+    "Guy_A3": {
+      "start_mm": [
+        61013.45794956319,
+        56770.861745919385,
+        12386.149224321362
+      ],
+      "end_mm": [
+        70860.03973789723,
+        63209.977812070916,
+        374.7395534426232
+      ],
+      "horizontal_mm": 11765.091951520068,
+      "straight_mm": 16813.427696618008,
+      "dz_mm": -12011.409670878738,
+      "azimuth_deg": 56.81754912464738,
+      "inclination_deg": -45.59354656585792,
+      "attachment_status": [
+        "provisional"
+      ]
+    },
+    "Guy_A4.0": {
+      "start_mm": [
+        60946.91451047775,
+        56588.035149619274,
+        12386.149224321362
+      ],
+      "end_mm": [
+        64655.8955649507,
+        43482.19353180275,
+        483.60104240077817
+      ],
+      "horizontal_mm": 13620.558908272847,
+      "straight_mm": 18088.40175904637,
+      "dz_mm": -11902.548181920583,
+      "azimuth_deg": 164.19837409957955,
+      "inclination_deg": -41.14911694735476,
+      "attachment_status": [
+        "provisional"
+      ]
+    },
+    "Guy_A4.1": {
+      "start_mm": [
+        60893.75089939921,
+        56441.969328644314,
+        12386.149224321362
+      ],
+      "end_mm": [
+        64167.92916932569,
+        43342.774561624174,
+        443.84138803798123
+      ],
+      "horizontal_mm": 13502.190447760193,
+      "straight_mm": 18025.755555430736,
+      "dz_mm": -11942.30783628338,
+      "azimuth_deg": 165.96631065034057,
+      "inclination_deg": -41.49185556081331,
+      "attachment_status": [
+        "provisional"
+      ]
+    },
+    "Guy_B1": {
+      "start_mm": [
+        75822.65365360188,
+        105268.09510798272,
+        12249.24123272935
+      ],
+      "end_mm": [
+        66460.52711276604,
+        100993.01547915733,
+        548.5198395150519
+      ],
+      "horizontal_mm": 10292.022114211608,
+      "straight_mm": 15583.086995876123,
+      "dz_mm": -11700.721393214299,
+      "azimuth_deg": 245.4568763924848,
+      "inclination_deg": -48.66495487027791,
+      "attachment_status": [
+        "provisional"
+      ]
+    },
+    "Guy_B2": {
+      "start_mm": [
+        75942.36070376587,
+        105596.98752525779,
+        12249.24123272935
+      ],
+      "end_mm": [
+        71760.91800067706,
+        117251.51786567087,
+        281.8317792398375
+      ],
+      "horizontal_mm": 12381.944133892048,
+      "straight_mm": 17220.087966160158,
+      "dz_mm": -11967.409453489512,
+      "azimuth_deg": 340.2628967505313,
+      "inclination_deg": -44.02466431598024,
+      "attachment_status": [
+        "provisional"
+      ]
+    },
+    "Guy_B3": {
+      "start_mm": [
+        76076.15413911337,
+        105548.29069725108,
+        12249.24123272935
+      ],
+      "end_mm": [
+        77299.52870377508,
+        115226.64943658128,
+        268.90577084304823
+      ],
+      "horizontal_mm": 9755.371505618354,
+      "straight_mm": 15449.780289439748,
+      "dz_mm": -11980.335461886301,
+      "azimuth_deg": 7.204157644082542,
+      "inclination_deg": -50.84469388519126,
+      "attachment_status": [
+        "provisional"
+      ]
+    },
+    "Guy_B4": {
+      "start_mm": [
+        76100.96202430212,
+        105539.26136546729,
+        12249.24123272935
+      ],
+      "end_mm": [
+        79979.50162462896,
+        114511.98999102024,
+        196.065899770133
+      ],
+      "horizontal_mm": 9775.117821239843,
+      "straight_mm": 15518.761678245379,
+      "dz_mm": -12053.175332959217,
+      "azimuth_deg": 23.376832340217362,
+      "inclination_deg": -50.95796869830004,
+      "attachment_status": [
+        "provisional"
+      ]
+    },
+    "Guy_B5": {
+      "start_mm": [
+        76271.25312104094,
+        105477.28047509381,
+        12249.24123272935
+      ],
+      "end_mm": [
+        87006.9861726458,
+        112487.12156193065,
+        292.6833665923141
+      ],
+      "horizontal_mm": 12821.615975298395,
+      "straight_mm": 17531.489161628866,
+      "dz_mm": -11956.557866137035,
+      "azimuth_deg": 56.857680613900655,
+      "inclination_deg": -43.00049605994795,
+      "attachment_status": [
+        "provisional"
+      ]
+    },
+    "Guy_B6": {
+      "start_mm": [
+        76151.54607087695,
+        105148.38805781874,
+        12249.24123272935
+      ],
+      "end_mm": [
+        80991.93583917376,
+        94203.7507463275,
+        223.37509554870394
+      ],
+      "horizontal_mm": 11967.224364451378,
+      "straight_mm": 16965.727668995125,
+      "dz_mm": -12025.866137180645,
+      "azimuth_deg": 156.14204693751915,
+      "inclination_deg": -45.14003695730552,
+      "attachment_status": [
+        "provisional"
+      ]
+    }
+  },
+  "issues": [
+    [
+      "warning",
+      "Guy_A1.0",
+      "Provisional attachment A / guy_A1.0"
+    ],
+    [
+      "warning",
+      "Guy_A1.1",
+      "Provisional attachment A / guy_A1.1"
+    ],
+    [
+      "warning",
+      "Guy_A2",
+      "Provisional attachment A / guy_A2"
+    ],
+    [
+      "warning",
+      "Guy_A3",
+      "Provisional attachment A / guy_A3"
+    ],
+    [
+      "warning",
+      "Guy_A4.0",
+      "Provisional attachment A / guy_A4.0"
+    ],
+    [
+      "warning",
+      "Guy_A4.1",
+      "Provisional attachment A / guy_A4.1"
+    ],
+    [
+      "warning",
+      "Guy_B1",
+      "Provisional attachment B / guy_B1"
+    ],
+    [
+      "warning",
+      "Guy_B2",
+      "Provisional attachment B / guy_B2"
+    ],
+    [
+      "warning",
+      "Guy_B3",
+      "Provisional attachment B / guy_B3"
+    ],
+    [
+      "warning",
+      "Guy_B4",
+      "Provisional attachment B / guy_B4"
+    ],
+    [
+      "warning",
+      "Guy_B5",
+      "Provisional attachment B / guy_B5"
+    ],
+    [
+      "warning",
+      "Guy_B6",
+      "Provisional attachment B / guy_B6"
+    ],
+    [
+      "warning",
+      "A",
+      "guy_A1.0 has no node in legacy A graph. Mechanical association unresolved. No link added."
+    ],
+    [
+      "warning",
+      "A",
+      "guy_A1.1 has no node in legacy A graph. Mechanical association unresolved. No link added."
+    ],
+    [
+      "warning",
+      "A",
+      "guy_A2 has no node in legacy A graph. Mechanical association unresolved. No link added."
+    ],
+    [
+      "warning",
+      "A",
+      "guy_A3 has no node in legacy A graph. Mechanical association unresolved. No link added."
+    ],
+    [
+      "warning",
+      "A",
+      "guy_A4.0 has no node in legacy A graph. Mechanical association unresolved. No link added."
+    ],
+    [
+      "warning",
+      "A",
+      "guy_A4.1 has no node in legacy A graph. Mechanical association unresolved. No link added."
+    ],
+    [
+      "warning",
+      "B",
+      "guy_B1 has no node in legacy B graph. Mechanical association unresolved. No link added."
+    ],
+    [
+      "warning",
+      "B",
+      "guy_B2 has no node in legacy B graph. Mechanical association unresolved. No link added."
+    ],
+    [
+      "warning",
+      "B",
+      "guy_B3 has no node in legacy B graph. Mechanical association unresolved. No link added."
+    ],
+    [
+      "warning",
+      "B",
+      "guy_B4 has no node in legacy B graph. Mechanical association unresolved. No link added."
+    ],
+    [
+      "warning",
+      "B",
+      "guy_B5 has no node in legacy B graph. Mechanical association unresolved. No link added."
+    ],
+    [
+      "warning",
+      "B",
+      "guy_B6 has no node in legacy B graph. Mechanical association unresolved. No link added."
+    ]
+  ],
+  "structural_associations": {
+    "A": {
+      "guy_A1.0": {
+        "coincident_node_ids": [],
+        "mechanical_association": null
+      },
+      "guy_A1.1": {
+        "coincident_node_ids": [],
+        "mechanical_association": null
+      },
+      "guy_A2": {
+        "coincident_node_ids": [],
+        "mechanical_association": null
+      },
+      "guy_A3": {
+        "coincident_node_ids": [],
+        "mechanical_association": null
+      },
+      "guy_A4.0": {
+        "coincident_node_ids": [],
+        "mechanical_association": null
+      },
+      "guy_A4.1": {
+        "coincident_node_ids": [],
+        "mechanical_association": null
+      },
+      "highline_pos_x": {
+        "coincident_node_ids": [
+          "A/N00127"
+        ],
+        "mechanical_association": null
+      }
+    },
+    "B": {
+      "guy_B1": {
+        "coincident_node_ids": [],
+        "mechanical_association": null
+      },
+      "guy_B2": {
+        "coincident_node_ids": [],
+        "mechanical_association": null
+      },
+      "guy_B3": {
+        "coincident_node_ids": [],
+        "mechanical_association": null
+      },
+      "guy_B4": {
+        "coincident_node_ids": [],
+        "mechanical_association": null
+      },
+      "guy_B5": {
+        "coincident_node_ids": [],
+        "mechanical_association": null
+      },
+      "guy_B6": {
+        "coincident_node_ids": [],
+        "mechanical_association": null
+      },
+      "highline_neg_x": {
+        "coincident_node_ids": [
+          "B/N00258"
+        ],
+        "mechanical_association": null
+      }
+    }
+  },
+  "representations": {
+    "A": "legacy_12m",
+    "B": "legacy_12m"
+  },
+  "components": {
+    "AB": {
+      "start_bungee_mm": 2500,
+      "webbing_mm": 45690.88190025241,
+      "end_bungee_mm": 2500
+    }
+  },
+  "guy_display": {
+    "Guy_A1.0": {
+      "diameter_mm": 8.0,
+      "source": "display only"
+    },
+    "Guy_A1.1": {
+      "diameter_mm": 8.0,
+      "source": "display only"
+    },
+    "Guy_A2": {
+      "diameter_mm": 8.0,
+      "source": "display only"
+    },
+    "Guy_A3": {
+      "diameter_mm": 8.0,
+      "source": "display only"
+    },
+    "Guy_A4.0": {
+      "diameter_mm": 8.0,
+      "source": "display only"
+    },
+    "Guy_A4.1": {
+      "diameter_mm": 8.0,
+      "source": "display only"
+    },
+    "Guy_B1": {
+      "diameter_mm": 8.0,
+      "source": "display only"
+    },
+    "Guy_B2": {
+      "diameter_mm": 8,
+      "source": "legacy nominal"
+    },
+    "Guy_B3": {
+      "diameter_mm": 6,
+      "source": "legacy nominal"
+    },
+    "Guy_B4": {
+      "diameter_mm": 6,
+      "source": "legacy nominal"
+    },
+    "Guy_B5": {
+      "diameter_mm": 8,
+      "source": "legacy nominal"
+    },
+    "Guy_B6": {
+      "diameter_mm": 8.0,
+      "source": "display only"
+    }
+  },
+  "guy_solids": false,
+  "bungee": {
+    "unstretched_length_mm": 1800,
+    "maximum_length_mm": 4000,
+    "current_length_mm": 2500,
+    "constitutive_model": null
+  },
+  "webbing_material": "dyneema_highline",
+  "webbing_rest_mm": null,
+  "sources": {
+    "native": "models/models/Highline_Permarig.FCStd",
+    "geometry": "models/config/geometry.json",
+    "structural": "models/exports/",
+    "materials": "models/config/materials.json",
+    "site": "geodata/cad/Property_1824_with_surroundings.FCStd"
+  },
+  "source": "installations/configurations/existing_permarig.json",
+  "configuration_sha256": "054cb8c36fd1b3ff359d3e780a388514a1450bb4f516e0b645a28b0b4c9e440d"
+}

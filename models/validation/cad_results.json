@@ -1,0 +1,18 @@
+{
+  "status": "pass",
+  "checks": [
+    "hollow tube, FCStd save/open, STEP export/reimport",
+    "graph: 274 nodes, 511 unique elements, all elements connected",
+    "264 individual hollow tubes valid; cross-sections and solid/centreline lengths consistent (max relative volume error 5e-13)",
+    "tower stack, chord endpoints, interface points, plate holes, configured attachments and anchors",
+    "highline/bungee topology and independent rest, geometric and maximum lengths",
+    "STEP reimport: each truss section, both towers, full truss assembly, plate and structural centrelines"
+  ],
+  "tube_solids": 264,
+  "nodes": 274,
+  "elements": 511,
+  "warnings": [
+    "Bracing layout, attachment offsets, line assignments and anchor positions are provisional.",
+    "CAD validation does not establish as-built geometry or structural safety."
+  ]
+}

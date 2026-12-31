@@ -1,0 +1,4 @@
+import os
+# Set this path to the repository root if the macro is copied elsewhere.
+root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+exec(compile(open(os.path.join(root,'src','generate_model.py')).read(), os.path.join(root,'src','generate_model.py'), 'exec'))

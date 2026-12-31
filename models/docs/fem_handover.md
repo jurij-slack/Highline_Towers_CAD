@@ -1,0 +1,9 @@
+# FEM handover — preliminary
+
+The CAD and exchange checks in [validation_report.md](validation_report.md) pass, but the physical geometry and structural behavior have not been verified. Survey the bracing, anchors, attachments and connection details before relying on the model for analysis.
+
+The exported CSV graph uses one shared node per coincident position and splits each chord at brace levels and section ends. `member_id` groups chord segments into physical members. `rigid_link` denotes intended six-degree-of-freedom coupling and must be implemented in the target solver as an appropriate rigid constraint; it is not a physical beam. Welded nodes have no intended moment releases. The plate itself is not meshed, so rigid links are a global idealisation and cannot predict plate stresses. Cables are tension-only; the bungees require an externally defined nonlinear axial law. No pretension equilibrium, sag or mechanical extension limiter is calculated. Distinguish geometric length, rest length and pretension.
+
+STEP does not preserve connectivity, releases, material assignments, pretension or supports. Assign materials and appropriate weld/HAZ properties, connection formulations, and independently selected base conditions. Avoid combining equivalent applied highline/guy forces with explicit cable forces in the same load case. Reference loading is preliminary and not a verified design maximum.
+
+The graph is geometrically connected, but this is not proof of structural validity. Brace centrelines idealize welded joints at chord centrelines, with no explicit eccentric weld offsets; actual tube ends overlap. Investigate connection stiffness, plate flexibility, local stresses and support behavior separately as needed. A1/A4 paired lines and other installation details must be resolved from site data.

@@ -1,0 +1,76 @@
+# Highline_Towers_CAD
+# Local source datasets and photo collections at any depth
+[Rr]aw/
+[Rr]aw[_ -][Dd]ata/
+[Pp]hotos/
+[Rr]eference[_ -][Pp]hotos/
+[Rr]eference[_ -][Ii]mages/
+[Rr]eference[_ -][Pp]ictures/
+
+# Large derived geodata. Keep configuration, scripts and small summaries.
+/geodata/processed/**/*.tif
+/geodata/processed/**/*.tiff
+/geodata/processed/**/*.gpkg
+/geodata/processed/**/*.las
+/geodata/processed/**/*.laz
+/geodata/processed/**/*.npy
+/geodata/processed/**/*.npz
+/geodata/processed/**/*.vrt
+/geodata/processed/**/*.tif.*
+
+# Generated installation assemblies and custom export bundles
+/installations/cad/*.FCStd
+*.exports/
+
+# FEM histories and solver scratch. Keep CSV summaries and report figures.
+/fem/results*/**/*.npz
+/fem/results*/**/*.json.gz
+/fem/results*/**/*.h5
+/fem/results*/**/*.frd
+/fem/results*/**/*.vtk
+/fem/results*/**/*.vtu
+/fem/results*/**/*.msh
+
+# FreeCAD backups and locks
+*.FCStd[0-9]*
+*.FCStd.bak
+*.FCBak
+*.FCStd.lock
+*.FCStd~
+
+# Python and local environment
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+.env
+.env.local
+.ipynb_checkpoints/
+
+# Local desktop and editor files
+.DS_Store
+Thumbs.db
+*.swp
+*~
+
+# Git repository backups
+*.bundle
+
+# Generated FreeCAD assemblies
+/geodata/cad/*.FCStd
+/installations/cad/*.FCStd
+
+# FEM simulation outputs
+/fem/results*/**/*.npz
+/fem/results*/**/*.json.gz
+/fem/results*/**/*.mp4
+/fem/results*/**/*.h5
+
+# Generated geodata diagnostics
+/geodata/processed/**/diagnostics/
+
+# Generated installation renderings
+/installations/exports/**/*.png

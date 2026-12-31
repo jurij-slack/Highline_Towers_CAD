@@ -1,0 +1,67 @@
+{
+  "phase2": {
+    "terrain": {
+      "vertices": 57721,
+      "triangles": 114464,
+      "sample_max_error_mm": 0.0,
+      "min_normal_z": 0.7228831053137713,
+      "dimensions_m": [
+        98.0,
+        146.0,
+        2.43267822265625
+      ],
+      "elevation_m": [
+        576.5228881835938,
+        578.95556640625
+      ],
+      "interpolation_max_error_mm": 8.881215762812644e-09,
+      "round_trip_max_error_mm": 1.0477378964424133e-08
+    },
+    "surface": {
+      "vertices": 57721,
+      "triangles": 114464,
+      "sample_max_error_mm": 0.0,
+      "min_normal_z": 0.02616017114739851,
+      "dimensions_m": [
+        98.0,
+        146.0,
+        19.55389404296875
+      ],
+      "elevation_m": [
+        576.5531005859375,
+        596.1069946289062
+      ]
+    },
+    "boundary": {
+      "segments": 1096,
+      "area_m2": 1808.3138166831982,
+      "max_xy_error_m": 1.381569586379264e-11,
+      "max_z_error_mm": 9.29389898374211e-09,
+      "neighbour_parts": 15
+    },
+    "orthophoto": {
+      "width": 490,
+      "height": 730,
+      "max_uv_registration_m": 0.0
+    },
+    "difference": {
+      "negative_cells": 1219,
+      "range_m": [
+        -0.08843994140625,
+        19.05340576171875
+      ]
+    }
+  },
+  "vertices_checked": 10017,
+  "roundtrip_m": 0.0,
+  "positive_ATT2_minus_ground_m": {
+    "n": 269,
+    "min": -0.06319992672729313,
+    "p10": 0.02914240234715635,
+    "median": 0.07847065441421819,
+    "p75": 0.10736746828376909,
+    "p90": 0.1364556176699807,
+    "p95": 0.19196744626335657,
+    "max": 2.7748528808543824
+  }
+}

@@ -1,0 +1,6408 @@
+{
+  "type": "FeatureCollection",
+  "crs": {
+    "type": "name",
+    "properties": {
+      "name": "EPSG:31254"
+    }
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "id": "lin_63",
+      "geometry": {
+        "type": "MultiLineString",
+        "coordinates": [
+          [
+            [
+              77810.7050999999,
+              236000.00009999983
+            ],
+            [
+              77808.27670000028,
+              235992.59229999967
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "lin_63",
+        "layer": "lin_2324391_20261201",
+        "fid": 63,
+        "attributes": {
+          "LAYER": "L-LEI",
+          "TYPE": "AUSGEZOGEN",
+          "SYMB": "SIT"
+        },
+        "kind": "margin",
+        "group": "Roads_and_Paths",
+        "status": "provisional",
+        "confidence": "low",
+        "visible": true,
+        "geometry_source": "municipal_survey",
+        "height_source": "unresolved",
+        "decision": {},
+        "clipped": true
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "lin_64",
+      "geometry": {
+        "type": "MultiLineString",
+        "coordinates": [
+          [
+            [
+              77808.27670000028,
+              235992.59229999967
+            ],
+            [
+              77806.87370000035,
+              235988.31269999966
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "lin_64",
+        "layer": "lin_2324391_20261201",
+        "fid": 64,
+        "attributes": {
+          "LAYER": "L-LEI",
+          "TYPE": "AUSGEZOGEN",
+          "SYMB": "SIT"
+        },
+        "kind": "margin",
+        "group": "Roads_and_Paths",
+        "status": "provisional",
+        "confidence": "low",
+        "visible": true,
+        "geometry_source": "municipal_survey",
+        "height_source": "unresolved",
+        "decision": {},
+        "clipped": false
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "lin_65",
+      "geometry": {
+        "type": "MultiLineString",
+        "coordinates": [
+          [
+            [
+              77806.87370000035,
+              235988.31269999966
+            ],
+            [
+              77805.24309999961,
+              235983.3180999998
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "lin_65",
+        "layer": "lin_2324391_20261201",
+        "fid": 65,
+        "attributes": {
+          "LAYER": "L-LEI",
+          "TYPE": "AUSGEZOGEN",
+          "SYMB": "SIT"
+        },
+        "kind": "margin",
+        "group": "Roads_and_Paths",
+        "status": "provisional",
+        "confidence": "low",
+        "visible": true,
+        "geometry_source": "municipal_survey",
+        "height_source": "unresolved",
+        "decision": {},
+        "clipped": false
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "lin_66",
+      "geometry": {
+        "type": "MultiLineString",
+        "coordinates": [
+          [
+            [
+              77785.73610000033,
+              235923.7720999997
+            ],
+            [
+              77782.06489999965,
+              235912.63749999925
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "lin_66",
+        "layer": "lin_2324391_20261201",
+        "fid": 66,
+        "attributes": {
+          "LAYER": "L-LEI",
+          "TYPE": "AUSGEZOGEN",
+          "SYMB": "SIT"
+        },
+        "kind": "margin",
+        "group": "Roads_and_Paths",
+        "status": "provisional",
+        "confidence": "low",
+        "visible": true,
+        "geometry_source": "municipal_survey",
+        "height_source": "unresolved",
+        "decision": {},
+        "clipped": false
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "lin_67",
+      "geometry": {
+        "type": "MultiLineString",
+        "coordinates": [
+          [
+            [
+              77782.06489999965,
+              235912.63749999925
+            ],
+            [
+              77780.66590000037,
+              235908.36989999935
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "lin_67",
+        "layer": "lin_2324391_20261201",
+        "fid": 67,
+        "attributes": {
+          "LAYER": "L-LEI",
+          "TYPE": "AUSGEZOGEN",
+          "SYMB": "SIT"
+        },
+        "kind": "margin",
+        "group": "Roads_and_Paths",
+        "status": "provisional",
+        "confidence": "low",
+        "visible": true,
+        "geometry_source": "municipal_survey",
+        "height_source": "unresolved",
+        "decision": {},
+        "clipped": false
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "lin_68",
+      "geometry": {
+        "type": "MultiLineString",
+        "coordinates": [
+          [
+            [
+              77780.66590000037,
+              235908.36989999935
+            ],
+            [
+              77775.05829999968,
+              235891.26469999924
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "lin_68",
+        "layer": "lin_2324391_20261201",
+        "fid": 68,
+        "attributes": {
+          "LAYER": "L-LEI",
+          "TYPE": "AUSGEZOGEN",
+          "SYMB": "SIT"
+        },
+        "kind": "margin",
+        "group": "Roads_and_Paths",
+        "status": "provisional",
+        "confidence": "low",
+        "visible": true,
+        "geometry_source": "municipal_survey",
+        "height_source": "unresolved",
+        "decision": {},
+        "clipped": false
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "lin_69",
+      "geometry": {
+        "type": "MultiLineString",
+        "coordinates": [
+          [
+            [
+              77775.05829999968,
+              235891.26469999924
+            ],
+            [
+              77773.65809999965,
+              235886.9941000007
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "lin_69",
+        "layer": "lin_2324391_20261201",
+        "fid": 69,
+        "attributes": {
+          "LAYER": "L-LEI",
+          "TYPE": "AUSGEZOGEN",
+          "SYMB": "SIT"
+        },
+        "kind": "margin",
+        "group": "Roads_and_Paths",
+        "status": "provisional",
+        "confidence": "low",
+        "visible": true,
+        "geometry_source": "municipal_survey",
+        "height_source": "unresolved",
+        "decision": {},
+        "clipped": false
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "lin_70",
+      "geometry": {
+        "type": "MultiLineString",
+        "coordinates": [
+          [
+            [
+              77773.65809999965,
+              235886.9941000007
+            ],
+            [
+              77768.08270000014,
+              235869.98729999922
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "lin_70",
+        "layer": "lin_2324391_20261201",
+        "fid": 70,
+        "attributes": {
+          "LAYER": "L-LEI",
+          "TYPE": "AUSGEZOGEN",
+          "SYMB": "SIT"
+        },
+        "kind": "margin",
+        "group": "Roads_and_Paths",
+        "status": "provisional",
+        "confidence": "low",
+        "visible": true,
+        "geometry_source": "municipal_survey",
+        "height_source": "unresolved",
+        "decision": {},
+        "clipped": false
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "lin_71",
+      "geometry": {
+        "type": "MultiLineString",
+        "coordinates": [
+          [
+            [
+              77768.08270000014,
+              235869.98729999922
+            ],
+            [
+              77766.64049999975,
+              235865.58809999935
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "lin_71",
+        "layer": "lin_2324391_20261201",
+        "fid": 71,
+        "attributes": {
+          "LAYER": "L-LEI",
+          "TYPE": "AUSGEZOGEN",
+          "SYMB": "SIT"
+        },
+        "kind": "margin",
+        "group": "Roads_and_Paths",
+        "status": "provisional",
+        "confidence": "low",
+        "visible": true,
+        "geometry_source": "municipal_survey",
+        "height_source": "unresolved",
+        "decision": {},
+        "clipped": false
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "lin_394",
+      "geometry": {
+        "type": "MultiLineString",
+        "coordinates": [
+          [
+            [
+              77790.14109999966,
+              235963.59310000017
+            ],
+            [
+              77793.20550000016,
+              235972.94490000047
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "lin_394",
+        "layer": "lin_2324391_20261201",
+        "fid": 394,
+        "attributes": {
+          "LAYER": "L-ZAU",
+          "TYPE": "ZAUN",
+          "SYMB": "ZAU"
+        },
+        "kind": "fence",
+        "group": "Fences_and_Walls",
+        "status": "provisional",
+        "confidence": "low",
+        "visible": true,
+        "geometry_source": "municipal_survey",
+        "height_source": "unresolved",
+        "decision": {},
+        "clipped": false,
+        "display_height_m": 1.6
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "lin_395",
+      "geometry": {
+        "type": "MultiLineString",
+        "coordinates": [
+          [
+            [
+              77793.20550000016,
+              235972.94490000047
+            ],
+            [
+              77796.19170000032,
+              235982.0577000007
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "lin_395",
+        "layer": "lin_2324391_20261201",
+        "fid": 395,
+        "attributes": {
+          "LAYER": "L-ZAU",
+          "TYPE": "ZAUN",
+          "SYMB": "ZAU"
+        },
+        "kind": "fence",
+        "group": "Fences_and_Walls",
+        "status": "provisional",
+        "confidence": "low",
+        "visible": true,
+        "geometry_source": "municipal_survey",
+        "height_source": "unresolved",
+        "decision": {},
+        "clipped": false,
+        "display_height_m": 1.6
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "lin_396",
+      "geometry": {
+        "type": "MultiLineString",
+        "coordinates": [
+          [
+            [
+              77796.19170000032,
+              235982.0577000007
+            ],
+            [
+              77799.4467000002,
+              235991.9907000009
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "lin_396",
+        "layer": "lin_2324391_20261201",
+        "fid": 396,
+        "attributes": {
+          "LAYER": "L-ZAU",
+          "TYPE": "ZAUN",
+          "SYMB": "ZAU"
+        },
+        "kind": "fence",
+        "group": "Fences_and_Walls",
+        "status": "provisional",
+        "confidence": "low",
+        "visible": true,
+        "geometry_source": "municipal_survey",
+        "height_source": "unresolved",
+        "decision": {},
+        "clipped": false,
+        "display_height_m": 1.6
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "lin_397",
+      "geometry": {
+        "type": "MultiLineString",
+        "coordinates": [
+          [
+            [
+              77705.9609000003,
+              235769.96649999917
+            ],
+            [
+              77705.71910000034,
+              235770.04649999924
+            ],
+            [
+              77716.6322999997,
+              235803.02749999985
+            ],
+            [
+              77765.04090000037,
+              235951.43050000072
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "lin_397",
+        "layer": "lin_2324391_20261201",
+        "fid": 397,
+        "attributes": {
+          "LAYER": "L-MAU2",
+          "TYPE": "AUSGEZOGEN",
+          "SYMB": "SIT"
+        },
+        "kind": "wall",
+        "group": "Fences_and_Walls",
+        "status": "provisional",
+        "confidence": "low",
+        "visible": true,
+        "geometry_source": "municipal_survey",
+        "height_source": "unresolved",
+        "decision": {},
+        "clipped": true
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "lin_398",
+      "geometry": {
+        "type": "MultiLineString",
+        "coordinates": [
+          [
+            [
+              77790.14109999966,
+              235963.59310000017
+            ],
+            [
+              77750.41009999998,
+              235842.42909999937
+            ],
+            [
+              77749.11479999963,
+              235838.99579999968
+            ],
+            [
+              77747.56269999966,
+              235835.6707000006
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "lin_398",
+        "layer": "lin_2324391_20261201",
+        "fid": 398,
+        "attributes": {
+          "LAYER": "L-LEI",
+          "TYPE": "AUSGEZOGEN",
+          "SYMB": "SIT"
+        },
+        "kind": "margin",
+        "group": "Roads_and_Paths",
+        "status": "provisional",
+        "confidence": "low",
+        "visible": true,
+        "geometry_source": "municipal_survey",
+        "height_source": "unresolved",
+        "decision": {},
+        "clipped": true
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "lin_512",
+      "geometry": {
+        "type": "MultiLineString",
+        "coordinates": [
+          [
+            [
+              77768.08270000014,
+              235869.98729999922
+            ],
+            [
+              77766.6091,
+              235870.47609999962
+            ],
+            [
+              77765.95409999974,
+              235870.13409999944
+            ],
+            [
+              77764.83910000045,
+              235866.72609999962
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "lin_512",
+        "layer": "lin_2324391_20261201",
+        "fid": 512,
+        "attributes": {
+          "LAYER": "L-LEI",
+          "TYPE": "AUSGEZOGEN",
+          "SYMB": "SIT"
+        },
+        "kind": "margin",
+        "group": "Roads_and_Paths",
+        "status": "provisional",
+        "confidence": "low",
+        "visible": true,
+        "geometry_source": "municipal_survey",
+        "height_source": "unresolved",
+        "decision": {},
+        "clipped": false
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "lin_529",
+      "geometry": {
+        "type": "MultiLineString",
+        "coordinates": [
+          [
+            [
+              77782.06489999965,
+              235912.63749999925
+            ],
+            [
+              77780.5828999998,
+              235913.12329999916
+            ],
+            [
+              77779.92310000025,
+              235912.79209999926
+            ],
+            [
+              77778.83210000023,
+              235909.45710000023
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "lin_529",
+        "layer": "lin_2324391_20261201",
+        "fid": 529,
+        "attributes": {
+          "LAYER": "L-LEI",
+          "TYPE": "AUSGEZOGEN",
+          "SYMB": "SIT"
+        },
+        "kind": "margin",
+        "group": "Roads_and_Paths",
+        "status": "provisional",
+        "confidence": "low",
+        "visible": true,
+        "geometry_source": "municipal_survey",
+        "height_source": "unresolved",
+        "decision": {},
+        "clipped": false
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "lin_530",
+      "geometry": {
+        "type": "MultiLineString",
+        "coordinates": [
+          [
+            [
+              77775.05829999968,
+              235891.26469999924
+            ],
+            [
+              77773.5661000004,
+              235891.74110000022
+            ],
+            [
+              77772.94409999996,
+              235891.4271000009
+            ],
+            [
+              77771.84009999968,
+              235888.0951000005
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "lin_530",
+        "layer": "lin_2324391_20261201",
+        "fid": 530,
+        "attributes": {
+          "LAYER": "L-LEI",
+          "TYPE": "AUSGEZOGEN",
+          "SYMB": "SIT"
+        },
+        "kind": "margin",
+        "group": "Roads_and_Paths",
+        "status": "provisional",
+        "confidence": "low",
+        "visible": true,
+        "geometry_source": "municipal_survey",
+        "height_source": "unresolved",
+        "decision": {},
+        "clipped": false
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "lin_887",
+      "geometry": {
+        "type": "MultiLineString",
+        "coordinates": [
+          [
+            [
+              77840.44730000012,
+              235909.99990000017
+            ],
+            [
+              77842.99909999967,
+              235910.80810000002
+            ],
+            [
+              77843.73209999967,
+              235913.55509999953
+            ],
+            [
+              77844.10360000003,
+              235916.08850000054
+            ],
+            [
+              77844.1464999998,
+              235918.64870000072
+            ],
+            [
+              77843.86010000017,
+              235921.1930999998
+            ],
+            [
+              77842.71210000012,
+              235925.19810000062
+            ],
+            [
+              77842.38750000019,
+              235926.1690999996
+            ],
+            [
+              77841.9458999997,
+              235927.09270000085
+            ],
+            [
+              77841.39410000015,
+              235927.9550999999
+            ],
+            [
+              77839.22609999962,
+              235930.23010000028
+            ],
+            [
+              77838.56560000032,
+              235930.8554999996
+            ],
+            [
+              77837.81539999973,
+              235931.3696999997
+            ],
+            [
+              77836.99380000029,
+              235931.7600999996
+            ],
+            [
+              77836.12129999977,
+              235932.01710000075
+            ],
+            [
+              77835.2193,
+              235932.13419999927
+            ],
+            [
+              77834.31010000035,
+              235932.10869999975
+            ],
+            [
+              77833.41610000003,
+              235931.94109999947
+            ],
+            [
+              77829.6810999997,
+              235930.85209999979
+            ],
+            [
+              77816.72709999979,
+              235926.3331000004
+            ],
+            [
+              77814.50710000005,
+              235925.47309999913
+            ],
+            [
+              77814.26559999958,
+              235925.3716000002
+            ],
+            [
+              77814.04470000044,
+              235925.23069999926
+            ],
+            [
+              77813.85080000013,
+              235925.05450000055
+            ],
+            [
+              77813.68939999957,
+              235924.84809999913
+            ],
+            [
+              77813.5652999999,
+              235924.61739999987
+            ],
+            [
+              77813.48199999984,
+              235924.36900000088
+            ],
+            [
+              77813.44189999998,
+              235924.11009999923
+            ],
+            [
+              77813.44610000029,
+              235923.84809999913
+            ],
+            [
+              77814.63109999988,
+              235919.39609999955
+            ],
+            [
+              77815.5251000002,
+              235914.82509999909
+            ],
+            [
+              77815.62509999983,
+              235912.88910000026
+            ],
+            [
+              77815.9140999997,
+              235907.39310000092
+            ],
+            [
+              77816.57529999968,
+              235902.9450000003
+            ],
+            [
+              77817.8350999998,
+              235898.62810000032
+            ],
+            [
+              77818.82139999978,
+              235897.85569999926
+            ],
+            [
+              77819.67779999971,
+              235896.94150000066
+            ],
+            [
+              77820.38430000003,
+              235895.90699999966
+            ],
+            [
+              77820.92410000041,
+              235894.77659999952
+            ],
+            [
+              77821.28450000007,
+              235893.57689999975
+            ],
+            [
+              77821.45710000023,
+              235892.3361000009
+            ],
+            [
+              77823.82660000026,
+              235888.3730999995
+            ],
+            [
+              77825.69770000037,
+              235884.15190000087
+            ],
+            [
+              77829.54009999987,
+              235871.27610000037
+            ],
+            [
+              77831.71710000001,
+              235865.43009999953
+            ],
+            [
+              77833.2424999997,
+              235860.87429999933
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "lin_887",
+        "layer": "lin_2324391_20261201",
+        "fid": 887,
+        "attributes": {
+          "LAYER": "L-RAK",
+          "TYPE": "AUSGEZOGEN",
+          "SYMB": "SIT"
+        },
+        "kind": "margin",
+        "group": "Roads_and_Paths",
+        "status": "provisional",
+        "confidence": "low",
+        "visible": true,
+        "geometry_source": "municipal_survey",
+        "height_source": "unresolved",
+        "decision": {},
+        "clipped": true
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "lin_929",
+      "geometry": {
+        "type": "MultiLineString",
+        "coordinates": [
+          [
+            [
+              77766.64049999975,
+              235865.58809999935
+            ],
+            [
+              77760.85010000039,
+              235847.8030999992
+            ]
+          ],
+          [
+            [
+              77760.85010000039,
+              235847.8030999992
+            ],
+            [
+              77758.65710000042,
+              235841.27309999987
+            ],
+            [
+              77758.55069999956,
+              235840.95329999924
+            ],
+            [
+              77758.39829999954,
+              235840.6526999995
+            ],
+            [
+              77758.20309999958,
+              235840.37790000066
+            ],
+            [
+              77757.96949999966,
+              235840.13489999995
+            ],
+            [
+              77757.70249999966,
+              235839.9291999992
+            ],
+            [
+              77757.40809999965,
+              235839.76510000043
+            ],
+            [
+              77757.02209999971,
+              235841.37010000087
+            ],
+            [
+              77756.93790000025,
+              235842.34530000016
+            ]
+          ],
+          [
+            [
+              77756.93790000025,
+              235842.34530000016
+            ],
+            [
+              77756.98840000015,
+              235843.10190000013
+            ],
+            [
+              77757.13910000026,
+              235843.8451000005
+            ],
+            [
+              77757.31450000033,
+              235844.46639999934
+            ],
+            [
+              77757.57739999983,
+              235845.05599999987
+            ],
+            [
+              77757.92229999974,
+              235845.60170000046
+            ],
+            [
+              77758.34210000001,
+              235846.0921
+            ],
+            [
+              77758.82809999958,
+              235846.51710000075
+            ],
+            [
+              77760.85010000039,
+              235847.8030999992
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "lin_929",
+        "layer": "lin_2324391_20261201",
+        "fid": 929,
+        "attributes": {
+          "LAYER": "L-LEI",
+          "TYPE": "AUSGEZOGEN",
+          "SYMB": "SIT"
+        },
+        "kind": "margin",
+        "group": "Roads_and_Paths",
+        "status": "provisional",
+        "confidence": "low",
+        "visible": true,
+        "geometry_source": "municipal_survey",
+        "height_source": "unresolved",
+        "decision": {},
+        "clipped": true
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "lin_951",
+      "geometry": {
+        "type": "MultiLineString",
+        "coordinates": [
+          [
+            [
+              77771.84009999968,
+              235888.0951000005
+            ],
+            [
+              77772.14309999999,
+              235887.48010000028
+            ],
+            [
+              77773.65809999965,
+              235886.9941000007
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "lin_951",
+        "layer": "lin_2324391_20261201",
+        "fid": 951,
+        "attributes": {
+          "LAYER": "L-LEI",
+          "TYPE": "AUSGEZOGEN",
+          "SYMB": "SIT"
+        },
+        "kind": "margin",
+        "group": "Roads_and_Paths",
+        "status": "provisional",
+        "confidence": "low",
+        "visible": true,
+        "geometry_source": "municipal_survey",
+        "height_source": "unresolved",
+        "decision": {},
+        "clipped": false
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "lin_952",
+      "geometry": {
+        "type": "MultiLineString",
+        "coordinates": [
+          [
+            [
+              77764.83910000045,
+              235866.72609999962
+            ],
+            [
+              77765.15809999965,
+              235866.11309999973
+            ],
+            [
+              77766.64049999975,
+              235865.58809999935
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "lin_952",
+        "layer": "lin_2324391_20261201",
+        "fid": 952,
+        "attributes": {
+          "LAYER": "L-LEI",
+          "TYPE": "AUSGEZOGEN",
+          "SYMB": "SIT"
+        },
+        "kind": "margin",
+        "group": "Roads_and_Paths",
+        "status": "provisional",
+        "confidence": "low",
+        "visible": true,
+        "geometry_source": "municipal_survey",
+        "height_source": "unresolved",
+        "decision": {},
+        "clipped": false
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "lin_953",
+      "geometry": {
+        "type": "MultiLineString",
+        "coordinates": [
+          [
+            [
+              77778.83210000023,
+              235909.45710000023
+            ],
+            [
+              77779.18310000002,
+              235908.84410000034
+            ],
+            [
+              77780.66590000037,
+              235908.36989999935
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "lin_953",
+        "layer": "lin_2324391_20261201",
+        "fid": 953,
+        "attributes": {
+          "LAYER": "L-LEI",
+          "TYPE": "AUSGEZOGEN",
+          "SYMB": "SIT"
+        },
+        "kind": "margin",
+        "group": "Roads_and_Paths",
+        "status": "provisional",
+        "confidence": "low",
+        "visible": true,
+        "geometry_source": "municipal_survey",
+        "height_source": "unresolved",
+        "decision": {},
+        "clipped": false
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "lin_957",
+      "geometry": {
+        "type": "MultiLineString",
+        "coordinates": [
+          [
+            [
+              77810.72229999956,
+              235991.80790000036
+            ],
+            [
+              77810.76900000032,
+              235991.95229999907
+            ],
+            [
+              77810.79119999986,
+              235992.10239999928
+            ],
+            [
+              77810.7882000003,
+              235992.2541000005
+            ],
+            [
+              77810.7603000002,
+              235992.40330000035
+            ],
+            [
+              77810.7081000004,
+              235992.54580000043
+            ],
+            [
+              77810.63310000021,
+              235992.67769999988
+            ],
+            [
+              77810.53729999997,
+              235992.79539999925
+            ],
+            [
+              77810.42339999974,
+              235992.89570000023
+            ],
+            [
+              77810.29440000001,
+              235992.9757000003
+            ],
+            [
+              77810.15409999993,
+              235993.03339999914
+            ],
+            [
+              77810.00609999988,
+              235993.06709999964
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "lin_957",
+        "layer": "lin_2324391_20261201",
+        "fid": 957,
+        "attributes": {
+          "LAYER": "L-LEI",
+          "TYPE": "AUSGEZOGEN",
+          "SYMB": "SIT"
+        },
+        "kind": "margin",
+        "group": "Roads_and_Paths",
+        "status": "provisional",
+        "confidence": "low",
+        "visible": true,
+        "geometry_source": "municipal_survey",
+        "height_source": "unresolved",
+        "decision": {},
+        "clipped": false
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "lin_958",
+      "geometry": {
+        "type": "MultiLineString",
+        "coordinates": [
+          [
+            [
+              77805.06010000035,
+              235989.41809999943
+            ],
+            [
+              77805.39609999955,
+              235988.79710000008
+            ],
+            [
+              77806.87370000035,
+              235988.31269999966
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "lin_958",
+        "layer": "lin_2324391_20261201",
+        "fid": 958,
+        "attributes": {
+          "LAYER": "L-LEI",
+          "TYPE": "AUSGEZOGEN",
+          "SYMB": "SIT"
+        },
+        "kind": "margin",
+        "group": "Roads_and_Paths",
+        "status": "provisional",
+        "confidence": "low",
+        "visible": true,
+        "geometry_source": "municipal_survey",
+        "height_source": "unresolved",
+        "decision": {},
+        "clipped": false
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "lin_984",
+      "geometry": {
+        "type": "MultiLineString",
+        "coordinates": [
+          [
+            [
+              77808.27670000028,
+              235992.59229999967
+            ],
+            [
+              77806.76109999977,
+              235993.08909999952
+            ],
+            [
+              77806.14609999955,
+              235992.77410000004
+            ],
+            [
+              77805.06010000035,
+              235989.41809999943
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "lin_984",
+        "layer": "lin_2324391_20261201",
+        "fid": 984,
+        "attributes": {
+          "LAYER": "L-LEI",
+          "TYPE": "AUSGEZOGEN",
+          "SYMB": "SIT"
+        },
+        "kind": "margin",
+        "group": "Roads_and_Paths",
+        "status": "provisional",
+        "confidence": "low",
+        "visible": true,
+        "geometry_source": "municipal_survey",
+        "height_source": "unresolved",
+        "decision": {},
+        "clipped": false
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "lin_1277",
+      "geometry": {
+        "type": "MultiLineString",
+        "coordinates": [
+          [
+            [
+              77771.09410000034,
+              235837.67310000025
+            ],
+            [
+              77811.6381000001,
+              235850.88209999911
+            ]
+          ],
+          [
+            [
+              77811.6381000001,
+              235850.88209999911
+            ],
+            [
+              77816.96609999985,
+              235852.7820999995
+            ],
+            [
+              77815.54669999983,
+              235849.96770000085
+            ],
+            [
+              77815.46779999975,
+              235849.82520000078
+            ],
+            [
+              77815.36679999996,
+              235849.69739999995
+            ],
+            [
+              77815.24629999977,
+              235849.58770000003
+            ],
+            [
+              77815.10969999991,
+              235849.49899999984
+            ],
+            [
+              77814.96050000004,
+              235849.43370000087
+            ]
+          ],
+          [
+            [
+              77814.96050000004,
+              235849.43370000087
+            ],
+            [
+              77813.13210000005,
+              235848.80509999953
+            ],
+            [
+              77812.40710000042,
+              235849.00009999983
+            ],
+            [
+              77811.6381000001,
+              235850.88209999911
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "lin_1277",
+        "layer": "lin_2324391_20261201",
+        "fid": 1277,
+        "attributes": {
+          "LAYER": "L-LEI",
+          "TYPE": "AUSGEZOGEN",
+          "SYMB": "SIT"
+        },
+        "kind": "margin",
+        "group": "Roads_and_Paths",
+        "status": "provisional",
+        "confidence": "low",
+        "visible": true,
+        "geometry_source": "municipal_survey",
+        "height_source": "unresolved",
+        "decision": {},
+        "clipped": true
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "lin_1328",
+      "geometry": {
+        "type": "MultiLineString",
+        "coordinates": [
+          [
+            [
+              77785.85209999979,
+              235918.6411000006
+            ],
+            [
+              77812.63410000037,
+              235926.52009999938
+            ],
+            [
+              77817.68010000046,
+              235928.11710000038
+            ],
+            [
+              77829.55310000014,
+              235931.9890999999
+            ],
+            [
+              77832.91810000036,
+              235933.0061000008
+            ],
+            [
+              77834.0047000004,
+              235933.2134000007
+            ],
+            [
+              77835.1102,
+              235933.24960000068
+            ],
+            [
+              77836.20799999963,
+              235933.1138000004
+            ],
+            [
+              77837.2714999998,
+              235932.80939999968
+            ],
+            [
+              77838.27479999978,
+              235932.34369999915
+            ],
+            [
+              77839.19379999954,
+              235931.7279000003
+            ],
+            [
+              77840.00609999988,
+              235930.97709999979
+            ],
+            [
+              77841.97910000011,
+              235928.8730999995
+            ],
+            [
+              77842.66229999997,
+              235927.88719999976
+            ],
+            [
+              77843.21789999958,
+              235926.8239999991
+            ],
+            [
+              77843.63709999993,
+              235925.70009999909
+            ],
+            [
+              77845.15519999992,
+              235919.63869999908
+            ],
+            [
+              77846.24110000022,
+              235913.48509999923
+            ],
+            [
+              77847.50210000016,
+              235907.36510000005
+            ],
+            [
+              77848.86809999961,
+              235901.5281000007
+            ],
+            [
+              77849.64910000004,
+              235898.93810000084
+            ],
+            [
+              77850.80109999981,
+              235895.02009999938
+            ],
+            [
+              77852.07610000018,
+              235891.6140999999
+            ],
+            [
+              77853.84810000006,
+              235887.15110000037
+            ],
+            [
+              77855.30310000014,
+              235883.43909999914
+            ],
+            [
+              77856.71810000017,
+              235880.44189999998
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "lin_1328",
+        "layer": "lin_2324391_20261201",
+        "fid": 1328,
+        "attributes": {
+          "LAYER": "L-RAK",
+          "TYPE": "AUSGEZOGEN",
+          "SYMB": "SIT"
+        },
+        "kind": "margin",
+        "group": "Roads_and_Paths",
+        "status": "provisional",
+        "confidence": "low",
+        "visible": true,
+        "geometry_source": "municipal_survey",
+        "height_source": "unresolved",
+        "decision": {},
+        "clipped": true
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "lin_1398",
+      "geometry": {
+        "type": "MultiLineString",
+        "coordinates": [
+          [
+            [
+              77765.04090000037,
+              235951.43050000072
+            ],
+            [
+              77770.87249999959,
+              235969.3077000007
+            ],
+            [
+              77780.89489999972,
+              236000.00009999983
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "lin_1398",
+        "layer": "lin_2324391_20261201",
+        "fid": 1398,
+        "attributes": {
+          "LAYER": "L-MAU2",
+          "TYPE": "AUSGEZOGEN",
+          "SYMB": "SIT"
+        },
+        "kind": "wall",
+        "group": "Fences_and_Walls",
+        "status": "provisional",
+        "confidence": "low",
+        "visible": true,
+        "geometry_source": "municipal_survey",
+        "height_source": "unresolved",
+        "decision": {},
+        "clipped": true
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "lin_1729",
+      "geometry": {
+        "type": "MultiLineString",
+        "coordinates": [
+          [
+            [
+              77772.12770000007,
+              235909.2901000008
+            ],
+            [
+              77789.95150000043,
+              235963.5019000005
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "lin_1729",
+        "layer": "lin_2324391_20261201",
+        "fid": 1729,
+        "attributes": {
+          "LAYER": "L-ZAU",
+          "TYPE": "ZAUN",
+          "SYMB": "ZAU"
+        },
+        "kind": "fence",
+        "group": "Fences_and_Walls",
+        "status": "provisional",
+        "confidence": "low",
+        "visible": true,
+        "geometry_source": "municipal_survey",
+        "height_source": "unresolved",
+        "decision": {
+          "reference_photos": [
+            "Steinbockweg_road_0.png",
+            "Steinbockweg_road_3.png",
+            "Steincbockweg_road_4.png"
+          ],
+          "notes": "Roadside screening and mesh plausible along this corridor. Breaks and gate details unknown."
+        },
+        "reference_photos": [
+          "Steinbockweg_road_0.png",
+          "Steinbockweg_road_3.png",
+          "Steincbockweg_road_4.png"
+        ],
+        "notes": "Roadside screening and mesh plausible along this corridor. Breaks and gate details unknown.",
+        "clipped": false,
+        "display_height_m": 1.6
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "lin_1730",
+      "geometry": {
+        "type": "MultiLineString",
+        "coordinates": [
+          [
+            [
+              77757.6838999996,
+              235866.11849999987
+            ],
+            [
+              77760.49409999978,
+              235874.61510000005
+            ],
+            [
+              77760.85610000044,
+              235874.87409999967
+            ],
+            [
+              77762.7659,
+              235880.62370000035
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "lin_1730",
+        "layer": "lin_2324391_20261201",
+        "fid": 1730,
+        "attributes": {
+          "LAYER": "L-ZAU",
+          "TYPE": "ZAUN",
+          "SYMB": "ZAU"
+        },
+        "kind": "fence",
+        "group": "Fences_and_Walls",
+        "status": "provisional",
+        "confidence": "low",
+        "visible": true,
+        "geometry_source": "municipal_survey",
+        "height_source": "unresolved",
+        "decision": {
+          "reference_photos": [
+            "Steinbockweg_road_0.png",
+            "Steinbockweg_road_3.png",
+            "Steincbockweg_road_4.png"
+          ],
+          "notes": "Roadside screening and mesh plausible along this corridor. Breaks and gate details unknown."
+        },
+        "reference_photos": [
+          "Steinbockweg_road_0.png",
+          "Steinbockweg_road_3.png",
+          "Steincbockweg_road_4.png"
+        ],
+        "notes": "Roadside screening and mesh plausible along this corridor. Breaks and gate details unknown.",
+        "clipped": false,
+        "display_height_m": 1.6
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "lin_1731",
+      "geometry": {
+        "type": "MultiLineString",
+        "coordinates": [
+          [
+            [
+              77765.23110000044,
+              235888.2291000001
+            ],
+            [
+              77770.23309999984,
+              235903.56350000016
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "lin_1731",
+        "layer": "lin_2324391_20261201",
+        "fid": 1731,
+        "attributes": {
+          "LAYER": "L-ZAU",
+          "TYPE": "ZAUN",
+          "SYMB": "ZAU"
+        },
+        "kind": "fence",
+        "group": "Fences_and_Walls",
+        "status": "provisional",
+        "confidence": "low",
+        "visible": true,
+        "geometry_source": "municipal_survey",
+        "height_source": "unresolved",
+        "decision": {
+          "reference_photos": [
+            "Steinbockweg_road_0.png",
+            "Steinbockweg_road_3.png",
+            "Steincbockweg_road_4.png"
+          ],
+          "notes": "Roadside screening and mesh plausible along this corridor. Breaks and gate details unknown."
+        },
+        "reference_photos": [
+          "Steinbockweg_road_0.png",
+          "Steinbockweg_road_3.png",
+          "Steincbockweg_road_4.png"
+        ],
+        "notes": "Roadside screening and mesh plausible along this corridor. Breaks and gate details unknown.",
+        "clipped": false,
+        "display_height_m": 1.6
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "lin_1732",
+      "geometry": {
+        "type": "MultiLineString",
+        "coordinates": [
+          [
+            [
+              77731.89130000025,
+              235848.99990000017
+            ],
+            [
+              77750.09590000007,
+              235842.96490000002
+            ],
+            [
+              77756.12810000032,
+              235861.3476999998
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "lin_1732",
+        "layer": "lin_2324391_20261201",
+        "fid": 1732,
+        "attributes": {
+          "LAYER": "L-ZAU",
+          "TYPE": "ZAUN",
+          "SYMB": "ZAU"
+        },
+        "kind": "fence",
+        "group": "Fences_and_Walls",
+        "status": "provisional",
+        "confidence": "low",
+        "visible": true,
+        "geometry_source": "municipal_survey",
+        "height_source": "unresolved",
+        "decision": {},
+        "clipped": true,
+        "display_height_m": 1.6
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "lin_1767",
+      "geometry": {
+        "type": "MultiLineString",
+        "coordinates": [
+          [
+            [
+              77708.18010000046,
+              235951.18009999953
+            ],
+            [
+              77726.10010000039,
+              235953.0401000008
+            ],
+            [
+              77722.3300999999,
+              235989.8300999999
+            ],
+            [
+              77704.41009999998,
+              235987.9701000005
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "lin_1767",
+        "layer": "lin_2324391_20261201",
+        "fid": 1767,
+        "attributes": {
+          "LAYER": "L-ZAU",
+          "TYPE": "ZAUN",
+          "SYMB": "ZAU"
+        },
+        "kind": "fence",
+        "group": "Fences_and_Walls",
+        "status": "provisional",
+        "confidence": "low",
+        "visible": true,
+        "geometry_source": "municipal_survey",
+        "height_source": "unresolved",
+        "decision": {},
+        "clipped": true,
+        "display_height_m": 1.6
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "lin_1770",
+      "geometry": {
+        "type": "MultiLineString",
+        "coordinates": [
+          [
+            [
+              77746.50009999983,
+              235955.09009999968
+            ],
+            [
+              77764.4001000002,
+              235956.86009999923
+            ],
+            [
+              77760.60610000044,
+              235993.76769999973
+            ],
+            [
+              77742.7100999998,
+              235991.96010000072
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "lin_1770",
+        "layer": "lin_2324391_20261201",
+        "fid": 1770,
+        "attributes": {
+          "LAYER": "L-ZAU",
+          "TYPE": "ZAUN",
+          "SYMB": "ZAU"
+        },
+        "kind": "fence",
+        "group": "Fences_and_Walls",
+        "status": "provisional",
+        "confidence": "low",
+        "visible": true,
+        "geometry_source": "municipal_survey",
+        "height_source": "unresolved",
+        "decision": {
+          "reference_photos": [
+            "Steinblockweg_tilted_3.png",
+            "Steinbockweg_tilted_2.png"
+          ],
+          "notes": "Court perimeter fence candidate."
+        },
+        "reference_photos": [
+          "Steinblockweg_tilted_3.png",
+          "Steinbockweg_tilted_2.png"
+        ],
+        "notes": "Court perimeter fence candidate.",
+        "clipped": false,
+        "display_height_m": 1.6
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "lin_1775",
+      "geometry": {
+        "type": "MultiLineString",
+        "coordinates": [
+          [
+            [
+              77742.7100999998,
+              235991.96010000072
+            ],
+            [
+              77746.50009999983,
+              235955.09009999968
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "lin_1775",
+        "layer": "lin_2324391_20261201",
+        "fid": 1775,
+        "attributes": {
+          "LAYER": "L-ZAU",
+          "TYPE": "ZAUN",
+          "SYMB": "ZAU"
+        },
+        "kind": "fence",
+        "group": "Fences_and_Walls",
+        "status": "provisional",
+        "confidence": "low",
+        "visible": true,
+        "geometry_source": "municipal_survey",
+        "height_source": "unresolved",
+        "decision": {
+          "reference_photos": [
+            "Steinblockweg_tilted_3.png",
+            "Steinbockweg_tilted_2.png"
+          ],
+          "notes": "Court perimeter fence candidate."
+        },
+        "reference_photos": [
+          "Steinblockweg_tilted_3.png",
+          "Steinbockweg_tilted_2.png"
+        ],
+        "notes": "Court perimeter fence candidate.",
+        "clipped": false,
+        "display_height_m": 1.6
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "lin_1776",
+      "geometry": {
+        "type": "MultiLineString",
+        "coordinates": [
+          [
+            [
+              77777.41530000046,
+              235988.5388999991
+            ],
+            [
+              77796.19170000032,
+              235982.0577000007
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "lin_1776",
+        "layer": "lin_2324391_20261201",
+        "fid": 1776,
+        "attributes": {
+          "LAYER": "L-ZAU",
+          "TYPE": "ZAUN",
+          "SYMB": "ZAU"
+        },
+        "kind": "fence",
+        "group": "Fences_and_Walls",
+        "status": "provisional",
+        "confidence": "low",
+        "visible": true,
+        "geometry_source": "municipal_survey",
+        "height_source": "unresolved",
+        "decision": {},
+        "clipped": false,
+        "display_height_m": 1.6
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "lin_1780",
+      "geometry": {
+        "type": "MultiLineString",
+        "coordinates": [
+          [
+            [
+              77771.1118999999,
+              235969.23570000008
+            ],
+            [
+              77790.14109999966,
+              235963.59310000017
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "lin_1780",
+        "layer": "lin_2324391_20261201",
+        "fid": 1780,
+        "attributes": {
+          "LAYER": "L-ZAU",
+          "TYPE": "ZAUN",
+          "SYMB": "ZAU"
+        },
+        "kind": "fence",
+        "group": "Fences_and_Walls",
+        "status": "provisional",
+        "confidence": "low",
+        "visible": true,
+        "geometry_source": "municipal_survey",
+        "height_source": "unresolved",
+        "decision": {},
+        "clipped": false,
+        "display_height_m": 1.6
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "lin_1782",
+      "geometry": {
+        "type": "MultiLineString",
+        "coordinates": [
+          [
+            [
+              77793.20550000016,
+              235972.94490000047
+            ],
+            [
+              77774.12829999998,
+              235978.47289999947
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "lin_1782",
+        "layer": "lin_2324391_20261201",
+        "fid": 1782,
+        "attributes": {
+          "LAYER": "L-ZAU",
+          "TYPE": "ZAUN",
+          "SYMB": "ZAU"
+        },
+        "kind": "fence",
+        "group": "Fences_and_Walls",
+        "status": "provisional",
+        "confidence": "low",
+        "visible": true,
+        "geometry_source": "municipal_survey",
+        "height_source": "unresolved",
+        "decision": {},
+        "clipped": false,
+        "display_height_m": 1.6
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "lin_1783",
+      "geometry": {
+        "type": "MultiLineString",
+        "coordinates": [
+          [
+            [
+              77799.4467000002,
+              235991.9907000009
+            ],
+            [
+              77802.07110000029,
+              236000.00009999983
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "lin_1783",
+        "layer": "lin_2324391_20261201",
+        "fid": 1783,
+        "attributes": {
+          "LAYER": "L-ZAU",
+          "TYPE": "ZAUN",
+          "SYMB": "ZAU"
+        },
+        "kind": "fence",
+        "group": "Fences_and_Walls",
+        "status": "provisional",
+        "confidence": "low",
+        "visible": true,
+        "geometry_source": "municipal_survey",
+        "height_source": "unresolved",
+        "decision": {},
+        "clipped": true,
+        "display_height_m": 1.6
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "lin_1784",
+      "geometry": {
+        "type": "MultiLineString",
+        "coordinates": [
+          [
+            [
+              77799.4467000002,
+              235991.9907000009
+            ],
+            [
+              77780.68369999994,
+              235998.54810000025
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "lin_1784",
+        "layer": "lin_2324391_20261201",
+        "fid": 1784,
+        "attributes": {
+          "LAYER": "L-ZAU",
+          "TYPE": "ZAUN",
+          "SYMB": "ZAU"
+        },
+        "kind": "fence",
+        "group": "Fences_and_Walls",
+        "status": "provisional",
+        "confidence": "low",
+        "visible": true,
+        "geometry_source": "municipal_survey",
+        "height_source": "unresolved",
+        "decision": {},
+        "clipped": true,
+        "display_height_m": 1.6
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "lin_1797",
+      "geometry": {
+        "type": "MultiLineString",
+        "coordinates": [
+          [
+            [
+              77636.08729999978,
+              235938.35490000062
+            ],
+            [
+              77649.45529999956,
+              235939.86950000003
+            ],
+            [
+              77657.86129999999,
+              235940.44710000046
+            ],
+            [
+              77687.34310000017,
+              235943.41369999945
+            ],
+            [
+              77702.64489999972,
+              235942.70790000074
+            ],
+            [
+              77703.18350000028,
+              235942.7259999998
+            ],
+            [
+              77703.71239999961,
+              235942.82939999923
+            ],
+            [
+              77704.21810000017,
+              235943.01539999992
+            ],
+            [
+              77704.68800000008,
+              235943.27940000035
+            ],
+            [
+              77705.10989999957,
+              235943.6146000009
+            ],
+            [
+              77705.47329999972,
+              235944.01249999925
+            ],
+            [
+              77705.76900000032,
+              235944.46299999952
+            ],
+            [
+              77705.98940000031,
+              235944.9548000004
+            ],
+            [
+              77706.1288999999,
+              235945.47529999912
+            ],
+            [
+              77748.36610000022,
+              235949.74489999935
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "lin_1797",
+        "layer": "lin_2324391_20261201",
+        "fid": 1797,
+        "attributes": {
+          "LAYER": "L-RAK",
+          "TYPE": "AUSGEZOGEN",
+          "SYMB": "SIT"
+        },
+        "kind": "margin",
+        "group": "Roads_and_Paths",
+        "status": "provisional",
+        "confidence": "low",
+        "visible": true,
+        "geometry_source": "municipal_survey",
+        "height_source": "unresolved",
+        "decision": {},
+        "clipped": true
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "lin_2364",
+      "geometry": {
+        "type": "MultiLineString",
+        "coordinates": [
+          [
+            [
+              77705.9609000003,
+              235769.96649999917
+            ],
+            [
+              77716.87009999994,
+              235802.95009999909
+            ],
+            [
+              77771.1118999999,
+              235969.23570000008
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "lin_2364",
+        "layer": "lin_2324391_20261201",
+        "fid": 2364,
+        "attributes": {
+          "LAYER": "L-MAU2",
+          "TYPE": "AUSGEZOGEN",
+          "SYMB": "SIT"
+        },
+        "kind": "wall",
+        "group": "Fences_and_Walls",
+        "status": "provisional",
+        "confidence": "low",
+        "visible": true,
+        "geometry_source": "municipal_survey",
+        "height_source": "unresolved",
+        "decision": {},
+        "clipped": true
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "lin_2365",
+      "geometry": {
+        "type": "MultiLineString",
+        "coordinates": [
+          [
+            [
+              77771.1118999999,
+              235969.23570000008
+            ],
+            [
+              77774.12829999998,
+              235978.47289999947
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "lin_2365",
+        "layer": "lin_2324391_20261201",
+        "fid": 2365,
+        "attributes": {
+          "LAYER": "L-MAU2",
+          "TYPE": "AUSGEZOGEN",
+          "SYMB": "SIT"
+        },
+        "kind": "wall",
+        "group": "Fences_and_Walls",
+        "status": "provisional",
+        "confidence": "low",
+        "visible": true,
+        "geometry_source": "municipal_survey",
+        "height_source": "unresolved",
+        "decision": {},
+        "clipped": false
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "lin_2366",
+      "geometry": {
+        "type": "MultiLineString",
+        "coordinates": [
+          [
+            [
+              77774.12829999998,
+              235978.47289999947
+            ],
+            [
+              77777.41530000046,
+              235988.5388999991
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "lin_2366",
+        "layer": "lin_2324391_20261201",
+        "fid": 2366,
+        "attributes": {
+          "LAYER": "L-MAU2",
+          "TYPE": "AUSGEZOGEN",
+          "SYMB": "SIT"
+        },
+        "kind": "wall",
+        "group": "Fences_and_Walls",
+        "status": "provisional",
+        "confidence": "low",
+        "visible": true,
+        "geometry_source": "municipal_survey",
+        "height_source": "unresolved",
+        "decision": {},
+        "clipped": false
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "lin_2367",
+      "geometry": {
+        "type": "MultiLineString",
+        "coordinates": [
+          [
+            [
+              77777.41530000046,
+              235988.5388999991
+            ],
+            [
+              77780.68369999994,
+              235998.54810000025
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "lin_2367",
+        "layer": "lin_2324391_20261201",
+        "fid": 2367,
+        "attributes": {
+          "LAYER": "L-MAU2",
+          "TYPE": "AUSGEZOGEN",
+          "SYMB": "SIT"
+        },
+        "kind": "wall",
+        "group": "Fences_and_Walls",
+        "status": "provisional",
+        "confidence": "low",
+        "visible": true,
+        "geometry_source": "municipal_survey",
+        "height_source": "unresolved",
+        "decision": {},
+        "clipped": true
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "lin_2758",
+      "geometry": {
+        "type": "MultiLineString",
+        "coordinates": [
+          [
+            [
+              77741.29829999991,
+              235954.71910000034
+            ],
+            [
+              77739.28870000038,
+              235974.71829999983
+            ],
+            [
+              77729.13970000017,
+              235973.69849999994
+            ],
+            [
+              77731.14950000029,
+              235953.69910000078
+            ],
+            [
+              77741.29829999991,
+              235954.71910000034
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "lin_2758",
+        "layer": "lin_2324391_20261201",
+        "fid": 2758,
+        "attributes": {
+          "LAYER": "L-ZAU",
+          "TYPE": "ZAUN",
+          "SYMB": "ZAU"
+        },
+        "kind": "fence",
+        "group": "Fences_and_Walls",
+        "status": "provisional",
+        "confidence": "low",
+        "visible": true,
+        "geometry_source": "municipal_survey",
+        "height_source": "unresolved",
+        "decision": {},
+        "clipped": false,
+        "display_height_m": 1.6
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "lin_2761",
+      "geometry": {
+        "type": "MultiLineString",
+        "coordinates": [
+          [
+            [
+              77753.93790000025,
+              235950.30810000002
+            ],
+            [
+              77765.04090000037,
+              235951.43050000072
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "lin_2761",
+        "layer": "lin_2324391_20261201",
+        "fid": 2761,
+        "attributes": {
+          "LAYER": "L-RAK",
+          "TYPE": "AUSGEZOGEN",
+          "SYMB": "SIT"
+        },
+        "kind": "margin",
+        "group": "Roads_and_Paths",
+        "status": "provisional",
+        "confidence": "low",
+        "visible": true,
+        "geometry_source": "municipal_survey",
+        "height_source": "unresolved",
+        "decision": {},
+        "clipped": false
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "lin_2763",
+      "geometry": {
+        "type": "MultiLineString",
+        "coordinates": [
+          [
+            [
+              77704.41009999998,
+              235987.9701000005
+            ],
+            [
+              77704.09350000042,
+              235991.03490000032
+            ],
+            [
+              77704.09310000017,
+              235991.23790000007
+            ],
+            [
+              77704.12420000043,
+              235991.43850000016
+            ],
+            [
+              77704.18599999975,
+              235991.63179999962
+            ],
+            [
+              77704.27699999977,
+              235991.81320000067
+            ],
+            [
+              77704.39499999955,
+              235991.97839999944
+            ],
+            [
+              77704.5371000003,
+              235992.12329999916
+            ],
+            [
+              77704.70000000019,
+              235992.24430000037
+            ],
+            [
+              77704.8797000004,
+              235992.3387000002
+            ],
+            [
+              77705.07189999986,
+              235992.40410000086
+            ],
+            [
+              77721.93549999967,
+              235994.0990999993
+            ],
+            [
+              77722.17729999963,
+              235994.02070000023
+            ],
+            [
+              77722.4029000001,
+              235993.90369999968
+            ],
+            [
+              77722.60620000027,
+              235993.75119999982
+            ],
+            [
+              77722.7818,
+              235993.56750000082
+            ],
+            [
+              77722.92489999998,
+              235993.3574000001
+            ],
+            [
+              77723.03149999958,
+              235993.12670000084
+            ],
+            [
+              77727.24089999963,
+              235953.1673000008
+            ],
+            [
+              77727.20729999989,
+              235952.8071999997
+            ],
+            [
+              77727.11600000039,
+              235952.45739999972
+            ],
+            [
+              77726.9693,
+              235952.12680000067
+            ],
+            [
+              77726.77120000031,
+              235951.82430000044
+            ],
+            [
+              77726.52670000028,
+              235951.55780000053
+            ],
+            [
+              77726.2424999997,
+              235951.33430000022
+            ],
+            [
+              77725.92580000032,
+              235951.15970000066
+            ],
+            [
+              77725.5850999998,
+              235951.0384999998
+            ],
+            [
+              77709.37270000018,
+              235949.4065000005
+            ],
+            [
+              77709.11050000042,
+              235949.5217000004
+            ],
+            [
+              77708.8702999996,
+              235949.67750000022
+            ],
+            [
+              77708.65820000041,
+              235949.86979999952
+            ],
+            [
+              77708.47970000003,
+              235950.09380000085
+            ],
+            [
+              77708.3395999996,
+              235950.34359999932
+            ],
+            [
+              77708.24149999954,
+              235950.61260000058
+            ],
+            [
+              77708.18780000042,
+              235950.89379999973
+            ],
+            [
+              77708.18010000046,
+              235951.18009999953
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "lin_2763",
+        "layer": "lin_2324391_20261201",
+        "fid": 2763,
+        "attributes": {
+          "LAYER": "L-RAK",
+          "TYPE": "AUSGEZOGEN",
+          "SYMB": "SIT"
+        },
+        "kind": "margin",
+        "group": "Roads_and_Paths",
+        "status": "provisional",
+        "confidence": "low",
+        "visible": true,
+        "geometry_source": "municipal_survey",
+        "height_source": "unresolved",
+        "decision": {},
+        "clipped": true
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "lin_2764",
+      "geometry": {
+        "type": "MultiLineString",
+        "coordinates": [
+          [
+            [
+              77734.8384999996,
+              235992.18090000004
+            ],
+            [
+              77734.19770000037,
+              235993.1565000005
+            ],
+            [
+              77726.4093000004,
+              235992.3984999992
+            ],
+            [
+              77730.19130000006,
+              235953.52950000018
+            ],
+            [
+              77730.22510000039,
+              235953.2167000007
+            ],
+            [
+              77730.30659999978,
+              235952.91279999912
+            ],
+            [
+              77730.4338999996,
+              235952.62509999983
+            ],
+            [
+              77730.60390000045,
+              235952.3604000006
+            ],
+            [
+              77730.8125,
+              235952.12490000017
+            ],
+            [
+              77731.05489999987,
+              235951.92430000007
+            ],
+            [
+              77731.32519999985,
+              235951.7633999996
+            ],
+            [
+              77731.61710000038,
+              235951.6458999999
+            ],
+            [
+              77740.41629999969,
+              235952.53170000017
+            ],
+            [
+              77740.70189999975,
+              235952.8225999996
+            ],
+            [
+              77740.93840000033,
+              235953.1546
+            ],
+            [
+              77741.12000000011,
+              235953.5195000004
+            ],
+            [
+              77741.24230000004,
+              235953.9082999993
+            ],
+            [
+              77741.3021999998,
+              235954.31149999984
+            ],
+            [
+              77741.29829999991,
+              235954.71910000034
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "lin_2764",
+        "layer": "lin_2324391_20261201",
+        "fid": 2764,
+        "attributes": {
+          "LAYER": "L-RAK",
+          "TYPE": "AUSGEZOGEN",
+          "SYMB": "SIT"
+        },
+        "kind": "margin",
+        "group": "Roads_and_Paths",
+        "status": "provisional",
+        "confidence": "low",
+        "visible": true,
+        "geometry_source": "municipal_survey",
+        "height_source": "unresolved",
+        "decision": {},
+        "clipped": false
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "lin_2765",
+      "geometry": {
+        "type": "MultiLineString",
+        "coordinates": [
+          [
+            [
+              77759.54609999992,
+              235950.87509999983
+            ],
+            [
+              77759.21490000002,
+              235954.25469999947
+            ],
+            [
+              77746.55370000005,
+              235953.01410000026
+            ],
+            [
+              77746.2949000001,
+              235953.02850000001
+            ],
+            [
+              77746.04239999969,
+              235953.08689999953
+            ],
+            [
+              77745.80350000039,
+              235953.18740000017
+            ],
+            [
+              77745.58530000038,
+              235953.32719999924
+            ],
+            [
+              77745.39410000015,
+              235953.5022
+            ],
+            [
+              77745.23560000025,
+              235953.7072999999
+            ],
+            [
+              77745.11429999955,
+              235953.93630000018
+            ],
+            [
+              77745.03390000015,
+              235954.1827000007
+            ],
+            [
+              77741.13989999983,
+              235993.02449999936
+            ],
+            [
+              77743.54449999984,
+              235996.45450000092
+            ],
+            [
+              77777.31689999998,
+              236000.00009999983
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "lin_2765",
+        "layer": "lin_2324391_20261201",
+        "fid": 2765,
+        "attributes": {
+          "LAYER": "L-RAK",
+          "TYPE": "AUSGEZOGEN",
+          "SYMB": "SIT"
+        },
+        "kind": "margin",
+        "group": "Roads_and_Paths",
+        "status": "provisional",
+        "confidence": "low",
+        "visible": true,
+        "geometry_source": "municipal_survey",
+        "height_source": "unresolved",
+        "decision": {},
+        "clipped": true
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "lin_2766",
+      "geometry": {
+        "type": "MultiLineString",
+        "coordinates": [
+          [
+            [
+              77739.28870000038,
+              235974.71829999983
+            ],
+            [
+              77738.22410000023,
+              235986.9933000002
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "lin_2766",
+        "layer": "lin_2324391_20261201",
+        "fid": 2766,
+        "attributes": {
+          "LAYER": "L-RAK",
+          "TYPE": "AUSGEZOGEN",
+          "SYMB": "SIT"
+        },
+        "kind": "margin",
+        "group": "Roads_and_Paths",
+        "status": "provisional",
+        "confidence": "low",
+        "visible": true,
+        "geometry_source": "municipal_survey",
+        "height_source": "unresolved",
+        "decision": {},
+        "clipped": false
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "lin_2817",
+      "geometry": {
+        "type": "MultiLineString",
+        "coordinates": [
+          [
+            [
+              77786.21509999968,
+              235917.06409999914
+            ],
+            [
+              77786.19909999985,
+              235916.87209999934
+            ],
+            [
+              77788.50629999954,
+              235917.62490000017
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "lin_2817",
+        "layer": "lin_2324391_20261201",
+        "fid": 2817,
+        "attributes": {
+          "LAYER": "L-MAU2",
+          "TYPE": "AUSGEZOGEN",
+          "SYMB": "SIT"
+        },
+        "kind": "wall",
+        "group": "Fences_and_Walls",
+        "status": "provisional",
+        "confidence": "low",
+        "visible": true,
+        "geometry_source": "municipal_survey",
+        "height_source": "unresolved",
+        "decision": {},
+        "clipped": false
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "lin_2818",
+      "geometry": {
+        "type": "MultiLineString",
+        "coordinates": [
+          [
+            [
+              77789.26709999982,
+              235918.1041000001
+            ],
+            [
+              77786.21509999968,
+              235917.06409999914
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "lin_2818",
+        "layer": "lin_2324391_20261201",
+        "fid": 2818,
+        "attributes": {
+          "LAYER": "L-MAU2",
+          "TYPE": "AUSGEZOGEN",
+          "SYMB": "SIT"
+        },
+        "kind": "wall",
+        "group": "Fences_and_Walls",
+        "status": "provisional",
+        "confidence": "low",
+        "visible": true,
+        "geometry_source": "municipal_survey",
+        "height_source": "unresolved",
+        "decision": {},
+        "clipped": false
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "lin_2823",
+      "geometry": {
+        "type": "MultiLineString",
+        "coordinates": [
+          [
+            [
+              77786.0717000002,
+              235907.78030000068
+            ],
+            [
+              77782.72310000006,
+              235906.79609999992
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "lin_2823",
+        "layer": "lin_2324391_20261201",
+        "fid": 2823,
+        "attributes": {
+          "LAYER": "L-MAU2",
+          "TYPE": "AUSGEZOGEN",
+          "SYMB": "SIT"
+        },
+        "kind": "wall",
+        "group": "Fences_and_Walls",
+        "status": "provisional",
+        "confidence": "low",
+        "visible": true,
+        "geometry_source": "municipal_survey",
+        "height_source": "unresolved",
+        "decision": {},
+        "clipped": false
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "lin_2825",
+      "geometry": {
+        "type": "MultiLineString",
+        "coordinates": [
+          [
+            [
+              77786.86710000038,
+              235908.01410000026
+            ],
+            [
+              77786.0717000002,
+              235907.78030000068
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "lin_2825",
+        "layer": "lin_2324391_20261201",
+        "fid": 2825,
+        "attributes": {
+          "LAYER": "L-MAU2",
+          "TYPE": "VSIT",
+          "SYMB": "VSIT"
+        },
+        "kind": "wall",
+        "group": "Fences_and_Walls",
+        "status": "provisional",
+        "confidence": "low",
+        "visible": true,
+        "geometry_source": "municipal_survey",
+        "height_source": "unresolved",
+        "decision": {},
+        "clipped": false
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "lin_2826",
+      "geometry": {
+        "type": "MultiLineString",
+        "coordinates": [
+          [
+            [
+              77782.79470000044,
+              235906.55650000088
+            ],
+            [
+              77786.14410000015,
+              235907.52710000053
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "lin_2826",
+        "layer": "lin_2324391_20261201",
+        "fid": 2826,
+        "attributes": {
+          "LAYER": "L-MAU2",
+          "TYPE": "AUSGEZOGEN",
+          "SYMB": "SIT"
+        },
+        "kind": "wall",
+        "group": "Fences_and_Walls",
+        "status": "provisional",
+        "confidence": "low",
+        "visible": true,
+        "geometry_source": "municipal_survey",
+        "height_source": "unresolved",
+        "decision": {},
+        "clipped": false
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "lin_2827",
+      "geometry": {
+        "type": "MultiLineString",
+        "coordinates": [
+          [
+            [
+              77774.31010000035,
+              235881.5560999997
+            ],
+            [
+              77774.27550000045,
+              235881.80370000005
+            ],
+            [
+              77773.79030000046,
+              235881.7360999994
+            ],
+            [
+              77781.82610000018,
+              235906.26469999924
+            ],
+            [
+              77782.20969999954,
+              235906.38150000013
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "lin_2827",
+        "layer": "lin_2324391_20261201",
+        "fid": 2827,
+        "attributes": {
+          "LAYER": "L-MAU2",
+          "TYPE": "AUSGEZOGEN",
+          "SYMB": "SIT"
+        },
+        "kind": "wall",
+        "group": "Fences_and_Walls",
+        "status": "provisional",
+        "confidence": "low",
+        "visible": true,
+        "geometry_source": "municipal_survey",
+        "height_source": "unresolved",
+        "decision": {},
+        "clipped": false
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "lin_2828",
+      "geometry": {
+        "type": "MultiLineString",
+        "coordinates": [
+          [
+            [
+              77782.1381000001,
+              235906.62109999917
+            ],
+            [
+              77781.62909999955,
+              235906.46609999985
+            ],
+            [
+              77773.42810000014,
+              235881.43310000002
+            ],
+            [
+              77774.31010000035,
+              235881.5560999997
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "lin_2828",
+        "layer": "lin_2324391_20261201",
+        "fid": 2828,
+        "attributes": {
+          "LAYER": "L-MAU2",
+          "TYPE": "AUSGEZOGEN",
+          "SYMB": "SIT"
+        },
+        "kind": "wall",
+        "group": "Fences_and_Walls",
+        "status": "provisional",
+        "confidence": "low",
+        "visible": true,
+        "geometry_source": "municipal_survey",
+        "height_source": "unresolved",
+        "decision": {},
+        "clipped": false
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "lin_2829",
+      "geometry": {
+        "type": "MultiLineString",
+        "coordinates": [
+          [
+            [
+              77785.63910000026,
+              235918.70910000056
+            ],
+            [
+              77785.85209999979,
+              235918.6411000006
+            ],
+            [
+              77787.14329999965,
+              235922.41709999926
+            ],
+            [
+              77786.92810000014,
+              235922.61810000055
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "lin_2829",
+        "layer": "lin_2324391_20261201",
+        "fid": 2829,
+        "attributes": {
+          "LAYER": "L-MAU2",
+          "TYPE": "AUSGEZOGEN",
+          "SYMB": "SIT"
+        },
+        "kind": "wall",
+        "group": "Fences_and_Walls",
+        "status": "provisional",
+        "confidence": "low",
+        "visible": true,
+        "geometry_source": "municipal_survey",
+        "height_source": "unresolved",
+        "decision": {},
+        "clipped": false
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "lin_2849",
+      "geometry": {
+        "type": "MultiLineString",
+        "coordinates": [
+          [
+            [
+              77805.0399000002,
+              235966.1071000006
+            ],
+            [
+              77802.09649999999,
+              235968.19669999927
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "lin_2849",
+        "layer": "lin_2324391_20261201",
+        "fid": 2849,
+        "attributes": {
+          "LAYER": "L-LEI",
+          "TYPE": "AUSGEZOGEN",
+          "SYMB": "SIT"
+        },
+        "kind": "margin",
+        "group": "Roads_and_Paths",
+        "status": "provisional",
+        "confidence": "low",
+        "visible": true,
+        "geometry_source": "municipal_survey",
+        "height_source": "unresolved",
+        "decision": {},
+        "clipped": false
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "lin_2853",
+      "geometry": {
+        "type": "MultiLineString",
+        "coordinates": [
+          [
+            [
+              77820.31410000008,
+              235977.63010000065
+            ],
+            [
+              77812.42009999976,
+              235978.42009999976
+            ],
+            [
+              77812.42310000025,
+              235978.64210000075
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "lin_2853",
+        "layer": "lin_2324391_20261201",
+        "fid": 2853,
+        "attributes": {
+          "LAYER": "L-LEI",
+          "TYPE": "AUSGEZOGEN",
+          "SYMB": "SIT"
+        },
+        "kind": "margin",
+        "group": "Roads_and_Paths",
+        "status": "provisional",
+        "confidence": "low",
+        "visible": true,
+        "geometry_source": "municipal_survey",
+        "height_source": "unresolved",
+        "decision": {},
+        "clipped": true
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "lin_2854",
+      "geometry": {
+        "type": "MultiLineString",
+        "coordinates": [
+          [
+            [
+              77812.42310000025,
+              235978.64210000075
+            ],
+            [
+              77820.34410000034,
+              235977.91310000047
+            ],
+            [
+              77828.50409999955,
+              235977.18909999914
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "lin_2854",
+        "layer": "lin_2324391_20261201",
+        "fid": 2854,
+        "attributes": {
+          "LAYER": "L-ZAU",
+          "TYPE": "ZAUN",
+          "SYMB": "ZAU"
+        },
+        "kind": "fence",
+        "group": "Fences_and_Walls",
+        "status": "provisional",
+        "confidence": "low",
+        "visible": true,
+        "geometry_source": "municipal_survey",
+        "height_source": "unresolved",
+        "decision": {},
+        "clipped": true,
+        "display_height_m": 1.6
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "lin_2858",
+      "geometry": {
+        "type": "MultiLineString",
+        "coordinates": [
+          [
+            [
+              77803.9121000003,
+              235974.54609999992
+            ],
+            [
+              77806.44710000046,
+              235981.9271000009
+            ],
+            [
+              77806.48510000017,
+              235982.1651000008
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "lin_2858",
+        "layer": "lin_2324391_20261201",
+        "fid": 2858,
+        "attributes": {
+          "LAYER": "L-LEI",
+          "TYPE": "AUSGEZOGEN",
+          "SYMB": "SIT"
+        },
+        "kind": "margin",
+        "group": "Roads_and_Paths",
+        "status": "provisional",
+        "confidence": "low",
+        "visible": true,
+        "geometry_source": "municipal_survey",
+        "height_source": "unresolved",
+        "decision": {},
+        "clipped": false
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "lin_2861",
+      "geometry": {
+        "type": "MultiLineString",
+        "coordinates": [
+          [
+            [
+              77806.44710000046,
+              235981.9271000009
+            ],
+            [
+              77818.75310000032,
+              235980.92009999976
+            ],
+            [
+              77829.64230000041,
+              235980.10610000044
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "lin_2861",
+        "layer": "lin_2324391_20261201",
+        "fid": 2861,
+        "attributes": {
+          "LAYER": "L-LEI",
+          "TYPE": "AUSGEZOGEN",
+          "SYMB": "SIT"
+        },
+        "kind": "margin",
+        "group": "Roads_and_Paths",
+        "status": "provisional",
+        "confidence": "low",
+        "visible": true,
+        "geometry_source": "municipal_survey",
+        "height_source": "unresolved",
+        "decision": {},
+        "clipped": true
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "lin_2865",
+      "geometry": {
+        "type": "MultiLineString",
+        "coordinates": [
+          [
+            [
+              77802.13609999977,
+              235965.3970999997
+            ],
+            [
+              77801.27249999996,
+              235965.6797000002
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "lin_2865",
+        "layer": "lin_2324391_20261201",
+        "fid": 2865,
+        "attributes": {
+          "LAYER": "L-ZAU",
+          "TYPE": "ZAUN",
+          "SYMB": "ZAU"
+        },
+        "kind": "fence",
+        "group": "Fences_and_Walls",
+        "status": "provisional",
+        "confidence": "low",
+        "visible": true,
+        "geometry_source": "municipal_survey",
+        "height_source": "unresolved",
+        "decision": {},
+        "clipped": false,
+        "display_height_m": 1.6
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "lin_3074",
+      "geometry": {
+        "type": "MultiLineString",
+        "coordinates": [
+          [
+            [
+              77768.95449999999,
+              235855.68129999936
+            ],
+            [
+              77772.39709999971,
+              235856.6531000007
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "lin_3074",
+        "layer": "lin_2324391_20261201",
+        "fid": 3074,
+        "attributes": {
+          "LAYER": "L-RAK",
+          "TYPE": "VSIT",
+          "SYMB": "VSIT"
+        },
+        "kind": "margin",
+        "group": "Roads_and_Paths",
+        "status": "provisional",
+        "confidence": "low",
+        "visible": true,
+        "geometry_source": "municipal_survey",
+        "height_source": "unresolved",
+        "decision": {},
+        "clipped": false
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "lin_3075",
+      "geometry": {
+        "type": "MultiLineString",
+        "coordinates": [
+          [
+            [
+              77767.65689999983,
+              235855.31489999965
+            ],
+            [
+              77767.89589999989,
+              235855.38230000064
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "lin_3075",
+        "layer": "lin_2324391_20261201",
+        "fid": 3075,
+        "attributes": {
+          "LAYER": "L-RAK",
+          "TYPE": "VSIT",
+          "SYMB": "VSIT"
+        },
+        "kind": "margin",
+        "group": "Roads_and_Paths",
+        "status": "provisional",
+        "confidence": "low",
+        "visible": true,
+        "geometry_source": "municipal_survey",
+        "height_source": "unresolved",
+        "decision": {},
+        "clipped": false
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "lin_3079",
+      "geometry": {
+        "type": "MultiLineString",
+        "coordinates": [
+          [
+            [
+              77768.02809999976,
+              235854.03690000065
+            ],
+            [
+              77768.98909999989,
+              235854.31210000068
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "lin_3079",
+        "layer": "lin_2324391_20261201",
+        "fid": 3079,
+        "attributes": {
+          "LAYER": "L-RAK",
+          "TYPE": "VSIT",
+          "SYMB": "VSIT"
+        },
+        "kind": "margin",
+        "group": "Roads_and_Paths",
+        "status": "provisional",
+        "confidence": "low",
+        "visible": true,
+        "geometry_source": "municipal_survey",
+        "height_source": "unresolved",
+        "decision": {},
+        "clipped": false
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "lin_3080",
+      "geometry": {
+        "type": "MultiLineString",
+        "coordinates": [
+          [
+            [
+              77765.8711000001,
+              235853.4190999996
+            ],
+            [
+              77768.02809999976,
+              235854.03690000065
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "lin_3080",
+        "layer": "lin_2324391_20261201",
+        "fid": 3080,
+        "attributes": {
+          "LAYER": "L-RAK",
+          "TYPE": "AUSGEZOGEN",
+          "SYMB": "SIT"
+        },
+        "kind": "margin",
+        "group": "Roads_and_Paths",
+        "status": "provisional",
+        "confidence": "low",
+        "visible": true,
+        "geometry_source": "municipal_survey",
+        "height_source": "unresolved",
+        "decision": {},
+        "clipped": false
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "lin_3081",
+      "geometry": {
+        "type": "MultiLineString",
+        "coordinates": [
+          [
+            [
+              77765.53210000042,
+              235854.71509999968
+            ],
+            [
+              77767.65689999983,
+              235855.31489999965
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "lin_3081",
+        "layer": "lin_2324391_20261201",
+        "fid": 3081,
+        "attributes": {
+          "LAYER": "L-RAK",
+          "TYPE": "AUSGEZOGEN",
+          "SYMB": "SIT"
+        },
+        "kind": "margin",
+        "group": "Roads_and_Paths",
+        "status": "provisional",
+        "confidence": "low",
+        "visible": true,
+        "geometry_source": "municipal_survey",
+        "height_source": "unresolved",
+        "decision": {},
+        "clipped": false
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "lin_3086",
+      "geometry": {
+        "type": "MultiLineString",
+        "coordinates": [
+          [
+            [
+              77804.94209999964,
+              235850.2631000001
+            ],
+            [
+              77811.4121000003,
+              235852.52410000004
+            ],
+            [
+              77817.49010000005,
+              235854.6900999993
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "lin_3086",
+        "layer": "lin_2324391_20261201",
+        "fid": 3086,
+        "attributes": {
+          "LAYER": "L-MAU2",
+          "TYPE": "AUSGEZOGEN",
+          "SYMB": "SIT"
+        },
+        "kind": "wall",
+        "group": "Fences_and_Walls",
+        "status": "provisional",
+        "confidence": "low",
+        "visible": true,
+        "geometry_source": "municipal_survey",
+        "height_source": "unresolved",
+        "decision": {},
+        "clipped": true
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "lin_3087",
+      "geometry": {
+        "type": "MultiLineString",
+        "coordinates": [
+          [
+            [
+              77817.41309999954,
+              235854.87490000017
+            ],
+            [
+              77811.34489999991,
+              235852.71250000037
+            ],
+            [
+              77804.8761,
+              235850.45189999975
+            ],
+            [
+              77804.94209999964,
+              235850.2631000001
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "lin_3087",
+        "layer": "lin_2324391_20261201",
+        "fid": 3087,
+        "attributes": {
+          "LAYER": "L-MAU2",
+          "TYPE": "AUSGEZOGEN",
+          "SYMB": "SIT"
+        },
+        "kind": "wall",
+        "group": "Fences_and_Walls",
+        "status": "provisional",
+        "confidence": "low",
+        "visible": true,
+        "geometry_source": "municipal_survey",
+        "height_source": "unresolved",
+        "decision": {},
+        "clipped": true
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "lin_3108",
+      "geometry": {
+        "type": "MultiLineString",
+        "coordinates": [
+          [
+            [
+              77786.92810000014,
+              235922.61810000055
+            ],
+            [
+              77785.63910000026,
+              235918.70910000056
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "lin_3108",
+        "layer": "lin_2324391_20261201",
+        "fid": 3108,
+        "attributes": {
+          "LAYER": "L-MAU2",
+          "TYPE": "AUSGEZOGEN",
+          "SYMB": "SIT"
+        },
+        "kind": "wall",
+        "group": "Fences_and_Walls",
+        "status": "provisional",
+        "confidence": "low",
+        "visible": true,
+        "geometry_source": "municipal_survey",
+        "height_source": "unresolved",
+        "decision": {},
+        "clipped": false
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "lin_3183",
+      "geometry": {
+        "type": "MultiLineString",
+        "coordinates": [
+          [
+            [
+              77802.23209999967,
+              235867.23890000023
+            ],
+            [
+              77804.08910000045,
+              235867.78509999998
+            ],
+            [
+              77808.00250000041,
+              235868.93590000086
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "lin_3183",
+        "layer": "lin_2324391_20261201",
+        "fid": 3183,
+        "attributes": {
+          "LAYER": "L-RAK",
+          "TYPE": "VSIT",
+          "SYMB": "VSIT"
+        },
+        "kind": "margin",
+        "group": "Roads_and_Paths",
+        "status": "provisional",
+        "confidence": "low",
+        "visible": true,
+        "geometry_source": "municipal_survey",
+        "height_source": "unresolved",
+        "decision": {},
+        "clipped": false
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "lin_3185",
+      "geometry": {
+        "type": "MultiLineString",
+        "coordinates": [
+          [
+            [
+              77802.60989999957,
+              235865.93810000084
+            ],
+            [
+              77800.60809999984,
+              235865.36309999973
+            ],
+            [
+              77801.01609999966,
+              235861.2661000006
+            ],
+            [
+              77801.75700000022,
+              235857.48179999925
+            ],
+            [
+              77803.0532999998,
+              235853.84999999963
+            ],
+            [
+              77804.8761,
+              235850.45189999975
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "lin_3185",
+        "layer": "lin_2324391_20261201",
+        "fid": 3185,
+        "attributes": {
+          "LAYER": "L-RAK",
+          "TYPE": "AUSGEZOGEN",
+          "SYMB": "SIT"
+        },
+        "kind": "margin",
+        "group": "Roads_and_Paths",
+        "status": "provisional",
+        "confidence": "low",
+        "visible": true,
+        "geometry_source": "municipal_survey",
+        "height_source": "unresolved",
+        "decision": {},
+        "clipped": false
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "lin_3371",
+      "geometry": {
+        "type": "MultiLineString",
+        "coordinates": [
+          [
+            [
+              77761.91909999959,
+              235846.31609999947
+            ],
+            [
+              77759.95309999958,
+              235840.3850999996
+            ],
+            [
+              77759.8496000003,
+              235839.95529999956
+            ],
+            [
+              77759.8200000003,
+              235839.51429999992
+            ],
+            [
+              77759.86519999988,
+              235839.0745000001
+            ],
+            [
+              77759.98369999975,
+              235838.6486000009
+            ],
+            [
+              77760.17219999991,
+              235838.24880000018
+            ],
+            [
+              77760.42540000007,
+              235837.88639999926
+            ],
+            [
+              77760.73599999957,
+              235837.5719000008
+            ],
+            [
+              77761.09509999957,
+              235837.31409999914
+            ],
+            [
+              77761.6344999997,
+              235837.15159999952
+            ],
+            [
+              77762.1919999998,
+              235837.0708000008
+            ],
+            [
+              77762.75530000031,
+              235837.07330000028
+            ],
+            [
+              77763.31209999975,
+              235837.15909999982
+            ],
+            [
+              77773.05810000002,
+              235840.03409999982
+            ],
+            [
+              77778.01109999977,
+              235841.5061000008
+            ],
+            [
+              77788.70210000034,
+              235844.86810000055
+            ],
+            [
+              77802.32909999974,
+              235849.37010000087
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "lin_3371",
+        "layer": "lin_2324391_20261201",
+        "fid": 3371,
+        "attributes": {
+          "LAYER": "L-MAU2",
+          "TYPE": "AUSGEZOGEN",
+          "SYMB": "SIT"
+        },
+        "kind": "wall",
+        "group": "Fences_and_Walls",
+        "status": "provisional",
+        "confidence": "low",
+        "visible": true,
+        "geometry_source": "municipal_survey",
+        "height_source": "unresolved",
+        "decision": {},
+        "clipped": true
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "lin_3373",
+      "geometry": {
+        "type": "MultiLineString",
+        "coordinates": [
+          [
+            [
+              77802.32909999974,
+              235849.37010000087
+            ],
+            [
+              77802.26630000025,
+              235849.5599000007
+            ],
+            [
+              77788.63929999992,
+              235845.05790000036
+            ],
+            [
+              77777.95110000018,
+              235841.6969000008
+            ],
+            [
+              77773.0011,
+              235840.2257000003
+            ],
+            [
+              77763.26709999982,
+              235837.35390000045
+            ],
+            [
+              77762.73959999997,
+              235837.27260000072
+            ],
+            [
+              77762.20590000041,
+              235837.2701999992
+            ],
+            [
+              77761.67769999988,
+              235837.34679999948
+            ],
+            [
+              77761.16669999994,
+              235837.50070000067
+            ],
+            [
+              77760.84250000026,
+              235837.7418000009
+            ],
+            [
+              77760.56290000025,
+              235838.0332999993
+            ],
+            [
+              77760.33540000021,
+              235838.3672000002
+            ],
+            [
+              77760.16650000028,
+              235838.73420000076
+            ],
+            [
+              77760.06070000026,
+              235839.12409999967
+            ],
+            [
+              77760.02120000031,
+              235839.5262000002
+            ],
+            [
+              77760.04879999999,
+              235839.9291999992
+            ],
+            [
+              77760.14290000033,
+              235840.32210000046
+            ],
+            [
+              77762.10749999993,
+              235846.24909999967
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "lin_3373",
+        "layer": "lin_2324391_20261201",
+        "fid": 3373,
+        "attributes": {
+          "LAYER": "L-MAU2",
+          "TYPE": "AUSGEZOGEN",
+          "SYMB": "SIT"
+        },
+        "kind": "wall",
+        "group": "Fences_and_Walls",
+        "status": "provisional",
+        "confidence": "low",
+        "visible": true,
+        "geometry_source": "municipal_survey",
+        "height_source": "unresolved",
+        "decision": {},
+        "clipped": true
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "lin_3662",
+      "geometry": {
+        "type": "MultiLineString",
+        "coordinates": [
+          [
+            [
+              77785.73610000033,
+              235923.7720999997
+            ],
+            [
+              77788.19409999996,
+              235931.2720999997
+            ],
+            [
+              77789.60809999984,
+              235935.51410000026
+            ],
+            [
+              77794.05510000046,
+              235949.18909999914
+            ],
+            [
+              77795.4581000004,
+              235953.54209999926
+            ],
+            [
+              77802.49409999978,
+              235974.83909999952
+            ],
+            [
+              77805.24309999961,
+              235983.3180999998
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "lin_3662",
+        "layer": "lin_2324391_20261201",
+        "fid": 3662,
+        "attributes": {
+          "LAYER": "L-LEI",
+          "TYPE": "AUSGEZOGEN",
+          "SYMB": "SIT"
+        },
+        "kind": "margin",
+        "group": "Roads_and_Paths",
+        "status": "provisional",
+        "confidence": "low",
+        "visible": true,
+        "geometry_source": "municipal_survey",
+        "height_source": "unresolved",
+        "decision": {},
+        "clipped": false
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "lin_3702",
+      "geometry": {
+        "type": "MultiLineString",
+        "coordinates": [
+          [
+            [
+              77810.7544999998,
+              235916.43329999968
+            ],
+            [
+              77810.99959999975,
+              235916.01449999958
+            ],
+            [
+              77811.30680000037,
+              235915.63880000077
+            ],
+            [
+              77811.66870000027,
+              235915.31560000032
+            ],
+            [
+              77812.07650000043,
+              235915.05250000022
+            ],
+            [
+              77812.52020000014,
+              235914.8560000006
+            ],
+            [
+              77812.98900000006,
+              235914.7307999991
+            ],
+            [
+              77813.47159999982,
+              235914.68009999953
+            ],
+            [
+              77813.9561999999,
+              235914.7050999999
+            ],
+            [
+              77814.4310999997,
+              235914.80509999953
+            ],
+            [
+              77813.51510000043,
+              235919.16110000014
+            ],
+            [
+              77812.4001000002,
+              235923.56409999914
+            ],
+            [
+              77812.36699999962,
+              235923.73230000027
+            ],
+            [
+              77812.30599999987,
+              235923.89250000007
+            ],
+            [
+              77812.21899999958,
+              235924.04020000063
+            ],
+            [
+              77812.10840000026,
+              235924.17119999975
+            ],
+            [
+              77811.9774000002,
+              235924.28170000017
+            ],
+            [
+              77811.82959999982,
+              235924.3685999997
+            ],
+            [
+              77811.66930000018,
+              235924.42950000055
+            ],
+            [
+              77811.5011,
+              235924.46250000037
+            ],
+            [
+              77811.32980000041,
+              235924.4667000007
+            ],
+            [
+              77811.16009999998,
+              235924.44209999964
+            ],
+            [
+              77809.23809999973,
+              235923.8911000006
+            ],
+            [
+              77809.07799999975,
+              235923.8197000008
+            ],
+            [
+              77808.93140000012,
+              235923.7235000003
+            ],
+            [
+              77808.80229999963,
+              235923.60500000045
+            ],
+            [
+              77808.6939000003,
+              235923.46729999967
+            ],
+            [
+              77808.6091,
+              235923.31389999948
+            ],
+            [
+              77808.54999999981,
+              235923.14880000055
+            ],
+            [
+              77808.51829999965,
+              235922.9763999991
+            ],
+            [
+              77808.51470000017,
+              235922.80120000057
+            ],
+            [
+              77808.53940000013,
+              235922.6275999993
+            ],
+            [
+              77808.59169999976,
+              235922.46030000038
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "lin_3702",
+        "layer": "lin_2324391_20261201",
+        "fid": 3702,
+        "attributes": {
+          "LAYER": "L-RAK",
+          "TYPE": "AUSGEZOGEN",
+          "SYMB": "SIT"
+        },
+        "kind": "margin",
+        "group": "Roads_and_Paths",
+        "status": "provisional",
+        "confidence": "low",
+        "visible": true,
+        "geometry_source": "municipal_survey",
+        "height_source": "unresolved",
+        "decision": {},
+        "clipped": false
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "lin_3703",
+      "geometry": {
+        "type": "MultiLineString",
+        "coordinates": [
+          [
+            [
+              77809.08129999973,
+              235913.60190000013
+            ],
+            [
+              77810.90789999999,
+              235913.76640000008
+            ],
+            [
+              77812.73859999981,
+              235913.65560000017
+            ],
+            [
+              77814.53210000042,
+              235913.2720999997
+            ],
+            [
+              77814.75710000005,
+              235906.2871000003
+            ],
+            [
+              77815.01709999982,
+              235899.87010000087
+            ],
+            [
+              77813.6810999997,
+              235899.99459999986
+            ],
+            [
+              77812.33990000002,
+              235899.95340000093
+            ],
+            [
+              77811.01410000026,
+              235899.74709999934
+            ],
+            [
+              77809.68290000036,
+              235899.20549999923
+            ],
+            [
+              77808.46509999968,
+              235898.4422999993
+            ],
+            [
+              77807.39719999954,
+              235897.48039999977
+            ],
+            [
+              77806.51140000019,
+              235896.34860000014
+            ],
+            [
+              77805.83430000022,
+              235895.08100000024
+            ],
+            [
+              77805.38599999994,
+              235893.71550000086
+            ],
+            [
+              77805.18010000046,
+              235892.29309999943
+            ],
+            [
+              77803.66720000003,
+              235891.0786000006
+            ],
+            [
+              77802.00480000023,
+              235890.0786000006
+            ],
+            [
+              77800.22310000006,
+              235889.31110000052
+            ],
+            [
+              77798.59310000017,
+              235888.6897
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "lin_3703",
+        "layer": "lin_2324391_20261201",
+        "fid": 3703,
+        "attributes": {
+          "LAYER": "L-RAK",
+          "TYPE": "AUSGEZOGEN",
+          "SYMB": "SIT"
+        },
+        "kind": "margin",
+        "group": "Roads_and_Paths",
+        "status": "provisional",
+        "confidence": "low",
+        "visible": true,
+        "geometry_source": "municipal_survey",
+        "height_source": "unresolved",
+        "decision": {},
+        "clipped": true
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "lin_3753",
+      "geometry": {
+        "type": "MultiLineString",
+        "coordinates": [
+          [
+            [
+              77798.59310000017,
+              235888.6897
+            ],
+            [
+              77797.17810000014,
+              235888.1501000002
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "lin_3753",
+        "layer": "lin_2324391_20261201",
+        "fid": 3753,
+        "attributes": {
+          "LAYER": "L-RAK",
+          "TYPE": "VSIT",
+          "SYMB": "VSIT"
+        },
+        "kind": "margin",
+        "group": "Roads_and_Paths",
+        "status": "provisional",
+        "confidence": "low",
+        "visible": true,
+        "geometry_source": "municipal_survey",
+        "height_source": "unresolved",
+        "decision": {},
+        "clipped": false
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "lin_3754",
+      "geometry": {
+        "type": "MultiLineString",
+        "coordinates": [
+          [
+            [
+              77790.89609999955,
+              235862.07809999958
+            ],
+            [
+              77794.70909999963,
+              235863.25709999911
+            ],
+            [
+              77795.8761,
+              235863.59950000048
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "lin_3754",
+        "layer": "lin_2324391_20261201",
+        "fid": 3754,
+        "attributes": {
+          "LAYER": "L-RAK",
+          "TYPE": "VSIT",
+          "SYMB": "VSIT"
+        },
+        "kind": "margin",
+        "group": "Roads_and_Paths",
+        "status": "provisional",
+        "confidence": "low",
+        "visible": true,
+        "geometry_source": "municipal_survey",
+        "height_source": "unresolved",
+        "decision": {},
+        "clipped": false
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "lin_3755",
+      "geometry": {
+        "type": "MultiLineString",
+        "coordinates": [
+          [
+            [
+              77795.8761,
+              235863.59950000048
+            ],
+            [
+              77796.88049999997,
+              235864.06259999983
+            ],
+            [
+              77797.81049999967,
+              235864.66110000014
+            ],
+            [
+              77798.6481999997,
+              235865.3833000008
+            ],
+            [
+              77799.37710000016,
+              235866.21509999968
+            ],
+            [
+              77799.51929999981,
+              235869.46350000054
+            ],
+            [
+              77799.89609999955,
+              235872.6930999998
+            ],
+            [
+              77800.14609999955,
+              235874.05509999953
+            ],
+            [
+              77801.42009999976,
+              235878.40110000037
+            ],
+            [
+              77803.39209999982,
+              235882.47809999995
+            ],
+            [
+              77805.14670000039,
+              235884.56949999928
+            ],
+            [
+              77807.21609999985,
+              235886.35009999946
+            ],
+            [
+              77806.58389999997,
+              235887.15799999982
+            ],
+            [
+              77806.07469999976,
+              235888.04849999957
+            ],
+            [
+              77805.69909999985,
+              235889.00310000032
+            ],
+            [
+              77802.70309999958,
+              235888.82310000062
+            ],
+            [
+              77800.7527999999,
+              235888.36089999974
+            ],
+            [
+              77798.88370000012,
+              235887.6372999996
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "lin_3755",
+        "layer": "lin_2324391_20261201",
+        "fid": 3755,
+        "attributes": {
+          "LAYER": "L-RAK",
+          "TYPE": "AUSGEZOGEN",
+          "SYMB": "SIT"
+        },
+        "kind": "margin",
+        "group": "Roads_and_Paths",
+        "status": "provisional",
+        "confidence": "low",
+        "visible": true,
+        "geometry_source": "municipal_survey",
+        "height_source": "unresolved",
+        "decision": {},
+        "clipped": false
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "lin_3756",
+      "geometry": {
+        "type": "MultiLineString",
+        "coordinates": [
+          [
+            [
+              77798.88370000012,
+              235887.6372999996
+            ],
+            [
+              77797.3711000001,
+              235886.8180999998
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "lin_3756",
+        "layer": "lin_2324391_20261201",
+        "fid": 3756,
+        "attributes": {
+          "LAYER": "L-RAK",
+          "TYPE": "VSIT",
+          "SYMB": "VSIT"
+        },
+        "kind": "margin",
+        "group": "Roads_and_Paths",
+        "status": "provisional",
+        "confidence": "low",
+        "visible": true,
+        "geometry_source": "municipal_survey",
+        "height_source": "unresolved",
+        "decision": {},
+        "clipped": false
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "lin_3757",
+      "geometry": {
+        "type": "MultiLineString",
+        "coordinates": [
+          [
+            [
+              77807.8591,
+              235888.4400999993
+            ],
+            [
+              77808.50239999965,
+              235887.57660000026
+            ],
+            [
+              77809.28000000026,
+              235886.8317000009
+            ],
+            [
+              77810.17030000035,
+              235886.2259999998
+            ],
+            [
+              77811.14859999996,
+              235885.7762000002
+            ],
+            [
+              77812.18800000008,
+              235885.49479999952
+            ],
+            [
+              77813.25960000046,
+              235885.38949999958
+            ],
+            [
+              77814.33380000014,
+              235885.46330000088
+            ],
+            [
+              77815.38100000005,
+              235885.71419999935
+            ],
+            [
+              77816.37210000027,
+              235886.1350999996
+            ],
+            [
+              77817.23110000044,
+              235886.68359999917
+            ],
+            [
+              77817.99230000004,
+              235887.3610999994
+            ],
+            [
+              77818.63659999985,
+              235888.15069999918
+            ],
+            [
+              77819.14780000038,
+              235889.03240000084
+            ],
+            [
+              77819.51279999968,
+              235889.98399999924
+            ],
+            [
+              77819.72250000015,
+              235890.9813000001
+            ],
+            [
+              77819.77159999963,
+              235891.9991999995
+            ],
+            [
+              77819.65880000032,
+              235893.01209999993
+            ],
+            [
+              77819.3870000001,
+              235893.99430000037
+            ],
+            [
+              77818.96310000028,
+              235894.92109999992
+            ],
+            [
+              77818.3872999996,
+              235895.76600000076
+            ],
+            [
+              77817.68589999992,
+              235896.50980000012
+            ],
+            [
+              77816.87629999965,
+              235897.1342999991
+            ],
+            [
+              77815.97869999986,
+              235897.62370000035
+            ],
+            [
+              77815.01530000009,
+              235897.96590000018
+            ],
+            [
+              77814.00999999978,
+              235898.15249999985
+            ],
+            [
+              77812.98790000007,
+              235898.17870000005
+            ],
+            [
+              77811.97449999955,
+              235898.04399999976
+            ],
+            [
+              77810.99469999969,
+              235897.75170000084
+            ],
+            [
+              77810.07309999969,
+              235897.3091000002
+            ],
+            [
+              77809.24509999994,
+              235896.72199999914
+            ],
+            [
+              77808.5195000004,
+              235896.01219999976
+            ],
+            [
+              77807.9143000003,
+              235895.1972000003
+            ],
+            [
+              77807.44460000005,
+              235894.29739999957
+            ],
+            [
+              77807.12189999968,
+              235893.3350000009
+            ],
+            [
+              77806.95440000016,
+              235892.3337999992
+            ],
+            [
+              77806.94610000029,
+              235891.31880000047
+            ],
+            [
+              77807.09729999956,
+              235890.3150999993
+            ],
+            [
+              77807.40409999993,
+              235889.34750000015
+            ],
+            [
+              77807.8591,
+              235888.4400999993
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "lin_3757",
+        "layer": "lin_2324391_20261201",
+        "fid": 3757,
+        "attributes": {
+          "LAYER": "L-RAK",
+          "TYPE": "AUSGEZOGEN",
+          "SYMB": "SIT"
+        },
+        "kind": "margin",
+        "group": "Roads_and_Paths",
+        "status": "provisional",
+        "confidence": "low",
+        "visible": true,
+        "geometry_source": "municipal_survey",
+        "height_source": "unresolved",
+        "decision": {},
+        "clipped": true
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "lin_3758",
+      "geometry": {
+        "type": "MultiLineString",
+        "coordinates": [
+          [
+            [
+              77821.99909999967,
+              235884.9400999993
+            ],
+            [
+              77821.31510000024,
+              235887.21509999968
+            ],
+            [
+              77819.67509999964,
+              235886.70710000023
+            ],
+            [
+              77818.91170000006,
+              235885.86879999936
+            ],
+            [
+              77818.0410000002,
+              235885.1423000004
+            ],
+            [
+              77817.07949999999,
+              235884.54140000045
+            ],
+            [
+              77816.04509999976,
+              235884.0770999994
+            ],
+            [
+              77814.6791000003,
+              235883.73980000056
+            ],
+            [
+              77813.27579999994,
+              235883.6370000001
+            ],
+            [
+              77811.87519999966,
+              235883.7717000004
+            ],
+            [
+              77810.51719999965,
+              235884.14010000043
+            ],
+            [
+              77809.2405000003,
+              235884.73149999976
+            ],
+            [
+              77808.08150000032,
+              235885.52930000052
+            ],
+            [
+              77806.67659999989,
+              235884.57049999945
+            ],
+            [
+              77805.44409999996,
+              235883.3981999997
+            ],
+            [
+              77804.41610000003,
+              235882.04309999943
+            ],
+            [
+              77802.62920000032,
+              235877.97169999965
+            ],
+            [
+              77801.36110000033,
+              235873.71010000072
+            ],
+            [
+              77801.0850999998,
+              235872.41009999998
+            ],
+            [
+              77800.52209999971,
+              235866.7360999994
+            ],
+            [
+              77802.23209999967,
+              235867.23890000023
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "lin_3758",
+        "layer": "lin_2324391_20261201",
+        "fid": 3758,
+        "attributes": {
+          "LAYER": "L-RAK",
+          "TYPE": "AUSGEZOGEN",
+          "SYMB": "SIT"
+        },
+        "kind": "margin",
+        "group": "Roads_and_Paths",
+        "status": "provisional",
+        "confidence": "low",
+        "visible": true,
+        "geometry_source": "municipal_survey",
+        "height_source": "unresolved",
+        "decision": {},
+        "clipped": true
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "lin_3759",
+      "geometry": {
+        "type": "MultiLineString",
+        "coordinates": [
+          [
+            [
+              77802.26630000025,
+              235849.5599000007
+            ],
+            [
+              77800.28210000042,
+              235857.02109999955
+            ],
+            [
+              77799.74110000022,
+              235860.99709999934
+            ],
+            [
+              77799.0943,
+              235861.43840000033
+            ],
+            [
+              77798.38740000036,
+              235861.7751000002
+            ],
+            [
+              77797.63719999976,
+              235861.99929999933
+            ],
+            [
+              77796.86139999982,
+              235862.1054999996
+            ],
+            [
+              77796.07849999983,
+              235862.09139999934
+            ],
+            [
+              77795.30709999986,
+              235861.95710000023
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "lin_3759",
+        "layer": "lin_2324391_20261201",
+        "fid": 3759,
+        "attributes": {
+          "LAYER": "L-RAK",
+          "TYPE": "AUSGEZOGEN",
+          "SYMB": "SIT"
+        },
+        "kind": "margin",
+        "group": "Roads_and_Paths",
+        "status": "provisional",
+        "confidence": "low",
+        "visible": true,
+        "geometry_source": "municipal_survey",
+        "height_source": "unresolved",
+        "decision": {},
+        "clipped": false
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "lin_3760",
+      "geometry": {
+        "type": "MultiLineString",
+        "coordinates": [
+          [
+            [
+              77803.58810000028,
+              235866.21910000034
+            ],
+            [
+              77802.60989999957,
+              235865.93810000084
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "lin_3760",
+        "layer": "lin_2324391_20261201",
+        "fid": 3760,
+        "attributes": {
+          "LAYER": "L-RAK",
+          "TYPE": "VSIT",
+          "SYMB": "VSIT"
+        },
+        "kind": "margin",
+        "group": "Roads_and_Paths",
+        "status": "provisional",
+        "confidence": "low",
+        "visible": true,
+        "geometry_source": "municipal_survey",
+        "height_source": "unresolved",
+        "decision": {},
+        "clipped": false
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "lin_3781",
+      "geometry": {
+        "type": "MultiLineString",
+        "coordinates": [
+          [
+            [
+              77765.8711000001,
+              235853.4190999996
+            ],
+            [
+              77765.92769999988,
+              235853.22729999945
+            ],
+            [
+              77764.25829999987,
+              235852.7338999994
+            ],
+            [
+              77762.37449999992,
+              235847.0011
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "lin_3781",
+        "layer": "lin_2324391_20261201",
+        "fid": 3781,
+        "attributes": {
+          "LAYER": "L-MAU2",
+          "TYPE": "AUSGEZOGEN",
+          "SYMB": "SIT"
+        },
+        "kind": "wall",
+        "group": "Fences_and_Walls",
+        "status": "provisional",
+        "confidence": "low",
+        "visible": true,
+        "geometry_source": "municipal_survey",
+        "height_source": "unresolved",
+        "decision": {},
+        "clipped": true
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "lin_3783",
+      "geometry": {
+        "type": "MultiLineString",
+        "coordinates": [
+          [
+            [
+              77765.8711000001,
+              235853.4190999996
+            ],
+            [
+              77764.10109999962,
+              235852.89609999955
+            ],
+            [
+              77762.18609999958,
+              235847.0680999998
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "lin_3783",
+        "layer": "lin_2324391_20261201",
+        "fid": 3783,
+        "attributes": {
+          "LAYER": "L-MAU2",
+          "TYPE": "AUSGEZOGEN",
+          "SYMB": "SIT"
+        },
+        "kind": "wall",
+        "group": "Fences_and_Walls",
+        "status": "provisional",
+        "confidence": "low",
+        "visible": true,
+        "geometry_source": "municipal_survey",
+        "height_source": "unresolved",
+        "decision": {},
+        "clipped": true
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "lin_3785",
+      "geometry": {
+        "type": "MultiLineString",
+        "coordinates": [
+          [
+            [
+              77774.67310000025,
+              235880.25909999944
+            ],
+            [
+              77772.89209999982,
+              235879.73409999907
+            ],
+            [
+              77764.64910000004,
+              235854.53109999932
+            ],
+            [
+              77765.42009999976,
+              235854.65809999965
+            ],
+            [
+              77765.53210000042,
+              235854.71509999968
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "lin_3785",
+        "layer": "lin_2324391_20261201",
+        "fid": 3785,
+        "attributes": {
+          "LAYER": "L-MAU2",
+          "TYPE": "AUSGEZOGEN",
+          "SYMB": "SIT"
+        },
+        "kind": "wall",
+        "group": "Fences_and_Walls",
+        "status": "provisional",
+        "confidence": "low",
+        "visible": true,
+        "geometry_source": "municipal_survey",
+        "height_source": "unresolved",
+        "decision": {},
+        "clipped": false
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "lin_3790",
+      "geometry": {
+        "type": "MultiLineString",
+        "coordinates": [
+          [
+            [
+              77774.67310000025,
+              235880.25909999944
+            ],
+            [
+              77774.74370000046,
+              235880.01930000074
+            ],
+            [
+              77773.03050000034,
+              235879.51429999992
+            ],
+            [
+              77764.95069999993,
+              235854.8099000007
+            ],
+            [
+              77765.45710000023,
+              235854.92009999976
+            ],
+            [
+              77765.53210000042,
+              235854.71509999968
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "lin_3790",
+        "layer": "lin_2324391_20261201",
+        "fid": 3790,
+        "attributes": {
+          "LAYER": "L-MAU2",
+          "TYPE": "AUSGEZOGEN",
+          "SYMB": "SIT"
+        },
+        "kind": "wall",
+        "group": "Fences_and_Walls",
+        "status": "provisional",
+        "confidence": "low",
+        "visible": true,
+        "geometry_source": "municipal_survey",
+        "height_source": "unresolved",
+        "decision": {},
+        "clipped": false
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "lin_3887",
+      "geometry": {
+        "type": "MultiLineString",
+        "coordinates": [
+          [
+            [
+              77789.60809999984,
+              235935.51410000026
+            ],
+            [
+              77788.0970999999,
+              235936.0440999996
+            ],
+            [
+              77787.44409999996,
+              235935.69910000078
+            ],
+            [
+              77786.37210000027,
+              235932.40410000086
+            ],
+            [
+              77786.72809999995,
+              235931.78610000014
+            ],
+            [
+              77788.19409999996,
+              235931.2720999997
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "lin_3887",
+        "layer": "lin_2324391_20261201",
+        "fid": 3887,
+        "attributes": {
+          "LAYER": "L-LEI",
+          "TYPE": "AUSGEZOGEN",
+          "SYMB": "SIT"
+        },
+        "kind": "margin",
+        "group": "Roads_and_Paths",
+        "status": "provisional",
+        "confidence": "low",
+        "visible": true,
+        "geometry_source": "municipal_survey",
+        "height_source": "unresolved",
+        "decision": {},
+        "clipped": false
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "lin_3888",
+      "geometry": {
+        "type": "MultiLineString",
+        "coordinates": [
+          [
+            [
+              77795.4581000004,
+              235953.54209999926
+            ],
+            [
+              77793.99909999967,
+              235953.98310000077
+            ],
+            [
+              77793.34509999957,
+              235953.6381000001
+            ],
+            [
+              77792.23909999989,
+              235950.29710000008
+            ],
+            [
+              77792.58210000023,
+              235949.67210000008
+            ],
+            [
+              77794.05510000046,
+              235949.18909999914
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "lin_3888",
+        "layer": "lin_2324391_20261201",
+        "fid": 3888,
+        "attributes": {
+          "LAYER": "L-LEI",
+          "TYPE": "AUSGEZOGEN",
+          "SYMB": "SIT"
+        },
+        "kind": "margin",
+        "group": "Roads_and_Paths",
+        "status": "provisional",
+        "confidence": "low",
+        "visible": true,
+        "geometry_source": "municipal_survey",
+        "height_source": "unresolved",
+        "decision": {},
+        "clipped": false
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "lin_3889",
+      "geometry": {
+        "type": "MultiLineString",
+        "coordinates": [
+          [
+            [
+              77802.49409999978,
+              235974.83909999952
+            ],
+            [
+              77801.03509999998,
+              235975.28009999916
+            ],
+            [
+              77800.38109999988,
+              235974.93510000035
+            ],
+            [
+              77799.2751000002,
+              235971.59410000034
+            ],
+            [
+              77799.61809999961,
+              235970.96910000034
+            ],
+            [
+              77801.05929999985,
+              235970.49650000036
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "lin_3889",
+        "layer": "lin_2324391_20261201",
+        "fid": 3889,
+        "attributes": {
+          "LAYER": "L-LEI",
+          "TYPE": "AUSGEZOGEN",
+          "SYMB": "SIT"
+        },
+        "kind": "margin",
+        "group": "Roads_and_Paths",
+        "status": "provisional",
+        "confidence": "low",
+        "visible": true,
+        "geometry_source": "municipal_survey",
+        "height_source": "unresolved",
+        "decision": {},
+        "clipped": false
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "lin_3892",
+      "geometry": {
+        "type": "MultiLineString",
+        "coordinates": [
+          [
+            [
+              77791.68709999975,
+              235936.3030999992
+            ],
+            [
+              77789.27410000004,
+              235929.07909999974
+            ],
+            [
+              77787.14329999965,
+              235922.41709999926
+            ],
+            [
+              77803.9168999996,
+              235927.28089999966
+            ],
+            [
+              77809.6902999999,
+              235928.96609999985
+            ],
+            [
+              77819.14010000043,
+              235931.7360999994
+            ],
+            [
+              77830.2424999997,
+              235934.9559000004
+            ],
+            [
+              77841.24969999958,
+              235938.13949999958
+            ],
+            [
+              77840.13410000037,
+              235942.18349999934
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "lin_3892",
+        "layer": "lin_2324391_20261201",
+        "fid": 3892,
+        "attributes": {
+          "LAYER": "L-MAU2",
+          "TYPE": "AUSGEZOGEN",
+          "SYMB": "SIT"
+        },
+        "kind": "wall",
+        "group": "Fences_and_Walls",
+        "status": "provisional",
+        "confidence": "low",
+        "visible": true,
+        "geometry_source": "municipal_survey",
+        "height_source": "unresolved",
+        "decision": {},
+        "clipped": true
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "lin_3893",
+      "geometry": {
+        "type": "MultiLineString",
+        "coordinates": [
+          [
+            [
+              77791.68709999975,
+              235936.3030999992
+            ],
+            [
+              77791.92410000041,
+              235936.22389999963
+            ],
+            [
+              77789.51169999968,
+              235929.00129999965
+            ],
+            [
+              77787.5242999997,
+              235922.7879000008
+            ],
+            [
+              77803.8470999999,
+              235927.52109999955
+            ],
+            [
+              77809.62009999994,
+              235929.20610000007
+            ],
+            [
+              77819.07010000013,
+              235931.97609999962
+            ],
+            [
+              77830.17310000025,
+              235935.1961000003
+            ],
+            [
+              77840.9430999998,
+              235938.31110000052
+            ],
+            [
+              77839.89309999999,
+              235942.11710000038
+            ],
+            [
+              77840.13410000037,
+              235942.18349999934
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "lin_3893",
+        "layer": "lin_2324391_20261201",
+        "fid": 3893,
+        "attributes": {
+          "LAYER": "L-MAU2",
+          "TYPE": "AUSGEZOGEN",
+          "SYMB": "SIT"
+        },
+        "kind": "wall",
+        "group": "Fences_and_Walls",
+        "status": "provisional",
+        "confidence": "low",
+        "visible": true,
+        "geometry_source": "municipal_survey",
+        "height_source": "unresolved",
+        "decision": {},
+        "clipped": true
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "lin_3894",
+      "geometry": {
+        "type": "MultiLineString",
+        "coordinates": [
+          [
+            [
+              77803.8470999999,
+              235927.52109999955
+            ],
+            [
+              77801.80910000019,
+              235935.67310000025
+            ],
+            [
+              77791.92410000041,
+              235936.22389999963
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "lin_3894",
+        "layer": "lin_2324391_20261201",
+        "fid": 3894,
+        "attributes": {
+          "LAYER": "L-LEI",
+          "TYPE": "AUSGEZOGEN",
+          "SYMB": "SIT"
+        },
+        "kind": "margin",
+        "group": "Roads_and_Paths",
+        "status": "provisional",
+        "confidence": "low",
+        "visible": true,
+        "geometry_source": "municipal_survey",
+        "height_source": "unresolved",
+        "decision": {},
+        "clipped": false
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "lin_3897",
+      "geometry": {
+        "type": "MultiLineString",
+        "coordinates": [
+          [
+            [
+              77793.5831000004,
+              235941.99510000087
+            ],
+            [
+              77793.2461000001,
+              235941.03009999916
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "lin_3897",
+        "layer": "lin_2324391_20261201",
+        "fid": 3897,
+        "attributes": {
+          "LAYER": "L-MAU2",
+          "TYPE": "AUSGEZOGEN",
+          "SYMB": "SIT"
+        },
+        "kind": "wall",
+        "group": "Fences_and_Walls",
+        "status": "provisional",
+        "confidence": "low",
+        "visible": true,
+        "geometry_source": "municipal_survey",
+        "height_source": "unresolved",
+        "decision": {},
+        "clipped": false
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "lin_3898",
+      "geometry": {
+        "type": "MultiLineString",
+        "coordinates": [
+          [
+            [
+              77793.5831000004,
+              235941.99510000087
+            ],
+            [
+              77793.81909999996,
+              235941.9126999993
+            ],
+            [
+              77793.48209999967,
+              235940.94769999944
+            ],
+            [
+              77793.2461000001,
+              235941.03009999916
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "lin_3898",
+        "layer": "lin_2324391_20261201",
+        "fid": 3898,
+        "attributes": {
+          "LAYER": "L-MAU2",
+          "TYPE": "AUSGEZOGEN",
+          "SYMB": "SIT"
+        },
+        "kind": "wall",
+        "group": "Fences_and_Walls",
+        "status": "provisional",
+        "confidence": "low",
+        "visible": true,
+        "geometry_source": "municipal_survey",
+        "height_source": "unresolved",
+        "decision": {},
+        "clipped": false
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "lin_3899",
+      "geometry": {
+        "type": "MultiLineString",
+        "coordinates": [
+          [
+            [
+              77786.92810000014,
+              235922.61810000055
+            ],
+            [
+              77789.07610000018,
+              235929.22709999979
+            ],
+            [
+              77791.47310000006,
+              235936.39509999938
+            ],
+            [
+              77791.68709999975,
+              235936.3030999992
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "lin_3899",
+        "layer": "lin_2324391_20261201",
+        "fid": 3899,
+        "attributes": {
+          "LAYER": "L-LEI",
+          "TYPE": "AUSGEZOGEN",
+          "SYMB": "SIT"
+        },
+        "kind": "margin",
+        "group": "Roads_and_Paths",
+        "status": "provisional",
+        "confidence": "low",
+        "visible": true,
+        "geometry_source": "municipal_survey",
+        "height_source": "unresolved",
+        "decision": {},
+        "clipped": false
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "lin_3900",
+      "geometry": {
+        "type": "MultiLineString",
+        "coordinates": [
+          [
+            [
+              77794.09410000034,
+              235943.60309999995
+            ],
+            [
+              77793.9550999999,
+              235943.15110000037
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "lin_3900",
+        "layer": "lin_2324391_20261201",
+        "fid": 3900,
+        "attributes": {
+          "LAYER": "L-MAU2",
+          "TYPE": "AUSGEZOGEN",
+          "SYMB": "SIT"
+        },
+        "kind": "wall",
+        "group": "Fences_and_Walls",
+        "status": "provisional",
+        "confidence": "low",
+        "visible": true,
+        "geometry_source": "municipal_survey",
+        "height_source": "unresolved",
+        "decision": {},
+        "clipped": false
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "lin_3901",
+      "geometry": {
+        "type": "MultiLineString",
+        "coordinates": [
+          [
+            [
+              77794.09410000034,
+              235943.60309999995
+            ],
+            [
+              77794.3328999998,
+              235943.52950000018
+            ],
+            [
+              77794.19409999996,
+              235943.0775000006
+            ],
+            [
+              77793.9550999999,
+              235943.15110000037
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "lin_3901",
+        "layer": "lin_2324391_20261201",
+        "fid": 3901,
+        "attributes": {
+          "LAYER": "L-MAU2",
+          "TYPE": "AUSGEZOGEN",
+          "SYMB": "SIT"
+        },
+        "kind": "wall",
+        "group": "Fences_and_Walls",
+        "status": "provisional",
+        "confidence": "low",
+        "visible": true,
+        "geometry_source": "municipal_survey",
+        "height_source": "unresolved",
+        "decision": {},
+        "clipped": false
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "lin_3902",
+      "geometry": {
+        "type": "MultiLineString",
+        "coordinates": [
+          [
+            [
+              77794.3328999998,
+              235943.52950000018
+            ],
+            [
+              77804.30009999964,
+              235944.39010000043
+            ],
+            [
+              77805.52649999969,
+              235946.3133000005
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "lin_3902",
+        "layer": "lin_2324391_20261201",
+        "fid": 3902,
+        "attributes": {
+          "LAYER": "L-ZAU",
+          "TYPE": "ZAUN",
+          "SYMB": "ZAU"
+        },
+        "kind": "fence",
+        "group": "Fences_and_Walls",
+        "status": "provisional",
+        "confidence": "low",
+        "visible": true,
+        "geometry_source": "municipal_survey",
+        "height_source": "unresolved",
+        "decision": {},
+        "clipped": false,
+        "display_height_m": 1.6
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "lin_3903",
+      "geometry": {
+        "type": "MultiLineString",
+        "coordinates": [
+          [
+            [
+              77794.25430000015,
+              235943.2734999992
+            ],
+            [
+              77804.16309999954,
+              235944.0672999993
+            ],
+            [
+              77804.30009999964,
+              235944.39010000043
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "lin_3903",
+        "layer": "lin_2324391_20261201",
+        "fid": 3903,
+        "attributes": {
+          "LAYER": "L-LEI",
+          "TYPE": "AUSGEZOGEN",
+          "SYMB": "SIT"
+        },
+        "kind": "margin",
+        "group": "Roads_and_Paths",
+        "status": "provisional",
+        "confidence": "low",
+        "visible": true,
+        "geometry_source": "municipal_survey",
+        "height_source": "unresolved",
+        "decision": {},
+        "clipped": false
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "lin_3906",
+      "geometry": {
+        "type": "MultiLineString",
+        "coordinates": [
+          [
+            [
+              77795.01410000026,
+              235947.3030999992
+            ],
+            [
+              77794.09410000034,
+              235943.60309999995
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "lin_3906",
+        "layer": "lin_2324391_20261201",
+        "fid": 3906,
+        "attributes": {
+          "LAYER": "L-ZAU",
+          "TYPE": "ZAUN",
+          "SYMB": "ZAU"
+        },
+        "kind": "fence",
+        "group": "Fences_and_Walls",
+        "status": "provisional",
+        "confidence": "low",
+        "visible": true,
+        "geometry_source": "municipal_survey",
+        "height_source": "unresolved",
+        "decision": {},
+        "clipped": false,
+        "display_height_m": 1.6
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "lin_3907",
+      "geometry": {
+        "type": "MultiLineString",
+        "coordinates": [
+          [
+            [
+              77799.61809999961,
+              235961.39910000004
+            ],
+            [
+              77795.01410000026,
+              235947.3030999992
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "lin_3907",
+        "layer": "lin_2324391_20261201",
+        "fid": 3907,
+        "attributes": {
+          "LAYER": "L-MAU2",
+          "TYPE": "AUSGEZOGEN",
+          "SYMB": "SIT"
+        },
+        "kind": "wall",
+        "group": "Fences_and_Walls",
+        "status": "provisional",
+        "confidence": "low",
+        "visible": true,
+        "geometry_source": "municipal_survey",
+        "height_source": "unresolved",
+        "decision": {},
+        "clipped": false
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "lin_3908",
+      "geometry": {
+        "type": "MultiLineString",
+        "coordinates": [
+          [
+            [
+              77799.61809999961,
+              235961.39910000004
+            ],
+            [
+              77799.85570000019,
+              235961.3214999996
+            ],
+            [
+              77795.2516999999,
+              235947.22550000064
+            ],
+            [
+              77795.01410000026,
+              235947.3030999992
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "lin_3908",
+        "layer": "lin_2324391_20261201",
+        "fid": 3908,
+        "attributes": {
+          "LAYER": "L-MAU2",
+          "TYPE": "AUSGEZOGEN",
+          "SYMB": "SIT"
+        },
+        "kind": "wall",
+        "group": "Fences_and_Walls",
+        "status": "provisional",
+        "confidence": "low",
+        "visible": true,
+        "geometry_source": "municipal_survey",
+        "height_source": "unresolved",
+        "decision": {},
+        "clipped": false
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "lin_3910",
+      "geometry": {
+        "type": "MultiLineString",
+        "coordinates": [
+          [
+            [
+              77813.63210000005,
+              235935.17210000008
+            ],
+            [
+              77813.58349999972,
+              235935.36610000022
+            ],
+            [
+              77814.26449999958,
+              235935.53669999912
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "lin_3910",
+        "layer": "lin_2324391_20261201",
+        "fid": 3910,
+        "attributes": {
+          "LAYER": "L-MAU2",
+          "TYPE": "AUSGEZOGEN",
+          "SYMB": "SIT"
+        },
+        "kind": "wall",
+        "group": "Fences_and_Walls",
+        "status": "provisional",
+        "confidence": "low",
+        "visible": true,
+        "geometry_source": "municipal_survey",
+        "height_source": "unresolved",
+        "decision": {},
+        "clipped": false
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "lin_3911",
+      "geometry": {
+        "type": "MultiLineString",
+        "coordinates": [
+          [
+            [
+              77813.63210000005,
+              235935.17210000008
+            ],
+            [
+              77814.31309999991,
+              235935.34249999933
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "lin_3911",
+        "layer": "lin_2324391_20261201",
+        "fid": 3911,
+        "attributes": {
+          "LAYER": "L-MAU2",
+          "TYPE": "AUSGEZOGEN",
+          "SYMB": "SIT"
+        },
+        "kind": "wall",
+        "group": "Fences_and_Walls",
+        "status": "provisional",
+        "confidence": "low",
+        "visible": true,
+        "geometry_source": "municipal_survey",
+        "height_source": "unresolved",
+        "decision": {},
+        "clipped": false
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "lin_4024",
+      "geometry": {
+        "type": "MultiLineString",
+        "coordinates": [
+          [
+            [
+              77803.9121000003,
+              235974.54609999992
+            ],
+            [
+              77799.80209999997,
+              235961.99210000038
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "lin_4024",
+        "layer": "lin_2324391_20261201",
+        "fid": 4024,
+        "attributes": {
+          "LAYER": "L-MAU2",
+          "TYPE": "AUSGEZOGEN",
+          "SYMB": "SIT"
+        },
+        "kind": "wall",
+        "group": "Fences_and_Walls",
+        "status": "provisional",
+        "confidence": "low",
+        "visible": true,
+        "geometry_source": "municipal_survey",
+        "height_source": "unresolved",
+        "decision": {},
+        "clipped": false
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "lin_4025",
+      "geometry": {
+        "type": "MultiLineString",
+        "coordinates": [
+          [
+            [
+              77803.9121000003,
+              235974.54609999992
+            ],
+            [
+              77804.14969999995,
+              235974.46829999983
+            ],
+            [
+              77800.04110000003,
+              235961.9185000006
+            ],
+            [
+              77799.80209999997,
+              235961.99210000038
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "lin_4025",
+        "layer": "lin_2324391_20261201",
+        "fid": 4025,
+        "attributes": {
+          "LAYER": "L-MAU2",
+          "TYPE": "AUSGEZOGEN",
+          "SYMB": "SIT"
+        },
+        "kind": "wall",
+        "group": "Fences_and_Walls",
+        "status": "provisional",
+        "confidence": "low",
+        "visible": true,
+        "geometry_source": "municipal_survey",
+        "height_source": "unresolved",
+        "decision": {},
+        "clipped": false
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "symbpkt1_10",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          77804.84009999968,
+          235924.58410000056
+        ]
+      },
+      "properties": {
+        "id": "symbpkt1_10",
+        "layer": "symbpkt1_2324391_20261201",
+        "fid": 10,
+        "attributes": {
+          "BLOCK": "LI00",
+          "LAYER": "S-EWI"
+        },
+        "kind": "pole",
+        "group": "Sports_Infrastructure",
+        "status": "provisional",
+        "confidence": "low",
+        "visible": true,
+        "geometry_source": "municipal_survey",
+        "height_source": "unresolved",
+        "decision": {},
+        "base_m": 577.3606899779988,
+        "display_height_m": 4.0
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "symbpkt1_29",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          77765.14109999966,
+          235856.39910000004
+        ]
+      },
+      "properties": {
+        "id": "symbpkt1_29",
+        "layer": "symbpkt1_2324391_20261201",
+        "fid": 29,
+        "attributes": {
+          "BLOCK": "LI00",
+          "LAYER": "S-EWI"
+        },
+        "kind": "pole",
+        "group": "Sports_Infrastructure",
+        "status": "provisional",
+        "confidence": "low",
+        "visible": true,
+        "geometry_source": "municipal_survey",
+        "height_source": "unresolved",
+        "decision": {},
+        "base_m": 577.6297876587645,
+        "display_height_m": 4.0
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "symbpkt1_42",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          77791.3350999998,
+          235935.97609999962
+        ]
+      },
+      "properties": {
+        "id": "symbpkt1_42",
+        "layer": "symbpkt1_2324391_20261201",
+        "fid": 42,
+        "attributes": {
+          "BLOCK": "LI00",
+          "LAYER": "S-EWI"
+        },
+        "kind": "pole",
+        "group": "Sports_Infrastructure",
+        "status": "provisional",
+        "confidence": "low",
+        "visible": true,
+        "geometry_source": "municipal_survey",
+        "height_source": "unresolved",
+        "decision": {},
+        "base_m": 577.5047990478573,
+        "display_height_m": 4.0
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "symbpkt1_45",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          77799.83710000012,
+          235962.63010000065
+        ]
+      },
+      "properties": {
+        "id": "symbpkt1_45",
+        "layer": "symbpkt1_2324391_20261201",
+        "fid": 45,
+        "attributes": {
+          "BLOCK": "LI00",
+          "LAYER": "S-EWI"
+        },
+        "kind": "pole",
+        "group": "Sports_Infrastructure",
+        "status": "provisional",
+        "confidence": "low",
+        "visible": true,
+        "geometry_source": "municipal_survey",
+        "height_source": "unresolved",
+        "decision": {},
+        "base_m": 577.2040601317686,
+        "display_height_m": 4.0
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "symbpkt1_51",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          77806.3180999998,
+          235982.38409999944
+        ]
+      },
+      "properties": {
+        "id": "symbpkt1_51",
+        "layer": "symbpkt1_2324391_20261201",
+        "fid": 51,
+        "attributes": {
+          "BLOCK": "LI00",
+          "LAYER": "S-EWI"
+        },
+        "kind": "pole",
+        "group": "Sports_Infrastructure",
+        "status": "provisional",
+        "confidence": "low",
+        "visible": true,
+        "geometry_source": "municipal_survey",
+        "height_source": "unresolved",
+        "decision": {},
+        "base_m": 577.2612716308386,
+        "display_height_m": 4.0
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "symbpkt1_184",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          77772.48209999967,
+          235878.87710000016
+        ]
+      },
+      "properties": {
+        "id": "symbpkt1_184",
+        "layer": "symbpkt1_2324391_20261201",
+        "fid": 184,
+        "attributes": {
+          "BLOCK": "LI00",
+          "LAYER": "S-EWI"
+        },
+        "kind": "pole",
+        "group": "Sports_Infrastructure",
+        "status": "provisional",
+        "confidence": "low",
+        "visible": true,
+        "geometry_source": "municipal_survey",
+        "height_source": "unresolved",
+        "decision": {},
+        "base_m": 577.6359693237464,
+        "display_height_m": 4.0
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "symbpkt1_185",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          77781.44010000024,
+          235906.21609999985
+        ]
+      },
+      "properties": {
+        "id": "symbpkt1_185",
+        "layer": "symbpkt1_2324391_20261201",
+        "fid": 185,
+        "attributes": {
+          "BLOCK": "LI00",
+          "LAYER": "S-EWI"
+        },
+        "kind": "pole",
+        "group": "Sports_Infrastructure",
+        "status": "provisional",
+        "confidence": "low",
+        "visible": true,
+        "geometry_source": "municipal_survey",
+        "height_source": "unresolved",
+        "decision": {},
+        "base_m": 577.559143420403,
+        "display_height_m": 4.0
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "symbpkt1_211",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          77737.11529999971,
+          235947.81310000084
+        ]
+      },
+      "properties": {
+        "id": "symbpkt1_211",
+        "layer": "symbpkt1_2324391_20261201",
+        "fid": 211,
+        "attributes": {
+          "BLOCK": "LI00",
+          "LAYER": "S-EWI"
+        },
+        "kind": "pole",
+        "group": "Sports_Infrastructure",
+        "status": "provisional",
+        "confidence": "low",
+        "visible": true,
+        "geometry_source": "municipal_survey",
+        "height_source": "unresolved",
+        "decision": {},
+        "base_m": 576.7298686767047,
+        "display_height_m": 4.0
+      }
+    }
+  ]
+}

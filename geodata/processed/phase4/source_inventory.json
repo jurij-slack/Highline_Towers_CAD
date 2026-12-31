@@ -1,0 +1,676 @@
+{
+  "filename": "raw/naturstadkarte/nstk1_2324391_20261201.gpkg",
+  "sha256": "8d193d4f27e346e1f7e818a8a501aecb25cd71bb8367fe7941be638e69959cd4",
+  "metadata": [],
+  "publisher": "Stadt Innsbruck, Naturstandskarte 1:1000, CC BY (catalogue), https://www.data.gv.at/datasets/naturstandskarte-innsbruck?locale=de",
+  "publication": "20261201 filename token only",
+  "extent_wsen_m": [
+    77717,
+    235849,
+    77815,
+    235995
+  ],
+  "target_epsg": 31254,
+  "layers": [
+    {
+      "layer": "geb_2324391_20261201",
+      "native_epsg": "31254",
+      "crs": "MGI / Austria GK West",
+      "transformed": false,
+      "native_wsen": [
+        77500.00009999983,
+        235500.00009999983,
+        78125.00009999983,
+        236000.00009999983
+      ],
+      "fields": {
+        "LAYER": {
+          "type": "String",
+          "examples": [
+            "F-NEB",
+            "F-UNB",
+            "F-GAR",
+            "F-HAU"
+          ]
+        }
+      },
+      "geometry": "Multi Polygon",
+      "count": 260,
+      "classes": {
+        "F-NEB": 53,
+        "F-UNB": 52,
+        "F-GAR": 56,
+        "F-HAU": 99
+      },
+      "empty_geometry": 0,
+      "in_extent": {
+        "F-HAU": 6,
+        "F-GAR": 1,
+        "F-NEB": 1,
+        "F-UNB": 3
+      },
+      "last_change": "2026-11-30T23:46:23.071Z",
+      "DATUM": {},
+      "elevation": "No height field identified",
+      "has_z": false
+    },
+    {
+      "layer": "lin_2324391_20261201",
+      "native_epsg": "31254",
+      "crs": "MGI / Austria GK West",
+      "transformed": false,
+      "native_wsen": [
+        77500.00009999983,
+        235500.00009999983,
+        78125.00009999983,
+        236000.00009999983
+      ],
+      "fields": {
+        "LAYER": {
+          "type": "String",
+          "examples": [
+            "L-SIT",
+            "L-SBR",
+            "L-MAU2",
+            "L-LEI",
+            "L-ZAU",
+            "L-MUL"
+          ]
+        },
+        "TYPE": {
+          "type": "String",
+          "examples": [
+            "AUSGEZOGEN",
+            "ZAUN",
+            "VGEB",
+            "VSIT",
+            "VZAU"
+          ]
+        },
+        "SYMB": {
+          "type": "String",
+          "examples": [
+            "SIT",
+            "ZAU",
+            "VGEBSIT",
+            "VSIT",
+            "GEB",
+            "VGEB"
+          ]
+        }
+      },
+      "geometry": "Multi Line String",
+      "count": 4326,
+      "classes": {
+        "L-SIT / AUSGEZOGEN / SIT": 603,
+        "L-SBR / AUSGEZOGEN / SIT": 94,
+        "L-MAU2 / AUSGEZOGEN / SIT": 792,
+        "L-LEI / AUSGEZOGEN / SIT": 309,
+        "L-ZAU / ZAUN / ZAU": 354,
+        "L-MUL / AUSGEZOGEN / SIT": 22,
+        "L-FLU / AUSGEZOGEN / SIT": 120,
+        "L-RAK / AUSGEZOGEN / SIT": 125,
+        "L-STI / AUSGEZOGEN / SIT": 125,
+        "L-S3PU / VGEB / VGEBSIT": 335,
+        "L-MAU2 / VSIT / VSIT": 126,
+        "L-RAK / VSIT / VSIT": 17,
+        "L-UNB / AUSGEZOGEN / GEB": 132,
+        "L-TER / AUSGEZOGEN / SIT": 74,
+        "L-BOKS / AUSGEZOGEN / SIT": 274,
+        "L-HAU / VGEB / VGEB": 130,
+        "L-NEB / AUSGEZOGEN / GEB": 79,
+        "L-HAU / AUSGEZOGEN / GEB": 189,
+        "L-TER / VSIT / VSIT": 16,
+        "L-BOK / AUSGEZOGEN / SIT": 86,
+        "L-GAR / AUSGEZOGEN / GEB": 63,
+        "L-BWI / AUSGEZOGEN / SIT": 85,
+        "L-LBZ / AUSGEZOGEN / LBZ": 16,
+        "L-GAR / VGEB / VGEB": 4,
+        "L-BRFU / VGEB / VGEBSIT": 1,
+        "L-BRU / VSIT / VSIT": 4,
+        "L-UFL / AUSGEZOGEN / SIT": 5,
+        "L-BOK2 / AUSGEZOGEN / SIT": 7,
+        "L-UFL / VSIT / VSIT": 3,
+        "L-BOK2 / VSIT / VSIT": 3,
+        "L-NEB / VGEB / VGEB": 12,
+        "L-SIT / VSIT / VSIT": 74,
+        "L-LEI / VSIT / VSIT": 3,
+        "L-BRU / AUSGEZOGEN / SIT": 4,
+        "D-BOK2 / AUSGEZOGEN / DIG": 2,
+        "L-STI / VSIT / VSIT": 23,
+        "D-SIT / AUSGEZOGEN / DIG": 5,
+        "L-ZAU / VZAU / VZAU": 1,
+        "L-UFB / AUSGEZOGEN / SIT": 5,
+        "L-SBR / VSIT / VSIT": 3,
+        "L-STE / AUSGEZOGEN / STE": 1
+      },
+      "empty_geometry": 0,
+      "in_extent": {
+        "L-LEI / AUSGEZOGEN / SIT": 32,
+        "L-SIT / AUSGEZOGEN / SIT": 30,
+        "L-ZAU / ZAUN / ZAU": 20,
+        "L-MAU2 / AUSGEZOGEN / SIT": 34,
+        "L-UNB / AUSGEZOGEN / GEB": 3,
+        "L-RAK / AUSGEZOGEN / SIT": 17,
+        "L-HAU / AUSGEZOGEN / GEB": 6,
+        "L-S3PU / VGEB / VGEBSIT": 22,
+        "L-GAR / AUSGEZOGEN / GEB": 1,
+        "L-HAU / VGEB / VGEB": 18,
+        "L-TER / VSIT / VSIT": 7,
+        "L-TER / AUSGEZOGEN / SIT": 11,
+        "L-FLU / AUSGEZOGEN / SIT": 8,
+        "L-SIT / VSIT / VSIT": 3,
+        "L-MAU2 / VSIT / VSIT": 1,
+        "L-SBR / AUSGEZOGEN / SIT": 1,
+        "L-RAK / VSIT / VSIT": 8,
+        "L-STI / AUSGEZOGEN / SIT": 2,
+        "L-NEB / AUSGEZOGEN / GEB": 1
+      },
+      "last_change": "2026-11-30T23:46:24.837Z",
+      "DATUM": {},
+      "elevation": "No height field identified",
+      "has_z": false
+    },
+    {
+      "layer": "symblin_2324391_20261201",
+      "native_epsg": "31254",
+      "crs": "MGI / Austria GK West",
+      "transformed": false,
+      "native_wsen": [
+        77500.61450000014,
+        235500.29690000042,
+        78125.00009999983,
+        235999.91229999997
+      ],
+      "fields": {
+        "LAYER": {
+          "type": "String",
+          "examples": [
+            "S-EWI",
+            "S-SONST",
+            "S-KANAL",
+            "L-MAUS",
+            "S-POST"
+          ]
+        }
+      },
+      "geometry": "Multi Line String",
+      "count": 1026,
+      "classes": {
+        "S-EWI": 80,
+        "S-SONST": 93,
+        "S-KANAL": 111,
+        "L-MAUS": 736,
+        "S-POST": 6
+      },
+      "empty_geometry": 0,
+      "in_extent": {
+        "S-SONST": 5,
+        "L-MAUS": 33,
+        "S-KANAL": 10,
+        "S-EWI": 2
+      },
+      "last_change": "2026-11-30T23:46:26.103Z",
+      "DATUM": {},
+      "elevation": "No height field identified",
+      "has_z": false
+    },
+    {
+      "layer": "symbpkt1_2324391_20261201",
+      "native_epsg": "31254",
+      "crs": "MGI / Austria GK West",
+      "transformed": false,
+      "native_wsen": [
+        77500.36010000017,
+        235500.74510000087,
+        78124.1643000003,
+        235999.1470999997
+      ],
+      "fields": {
+        "BLOCK": {
+          "type": "String",
+          "examples": [
+            "LWLDB",
+            "LI00",
+            "GDU26",
+            "GDRE17",
+            "WSB",
+            "GDU27"
+          ]
+        },
+        "LAYER": {
+          "type": "String",
+          "examples": [
+            "S-BAUM",
+            "S-EWI",
+            "S-KANAL",
+            "S-IVB",
+            "S-GRUEN",
+            "S-WASSER"
+          ]
+        }
+      },
+      "geometry": "Point",
+      "count": 871,
+      "classes": {
+        "S-BAUM / LWLDB": 271,
+        "S-EWI / LI00": 150,
+        "S-KANAL / GDU26": 257,
+        "S-IVB / GDRE17": 13,
+        "S-GRUEN / WSB": 41,
+        "S-WASSER / GDU27": 23,
+        "S-EWI / LE00": 5,
+        "S-SONST / SCHIEB": 40,
+        "S-SONST / GAS": 35,
+        "S-EWI / GDRE16": 11,
+        "S-BAUM / NWLDB": 8,
+        "S-SONST / STG": 4,
+        "S-IVB / GDHST": 1,
+        "S-MARK / BG10": 6,
+        "S-MARK / M10": 1,
+        "S-SONST / GDRE20": 5
+      },
+      "empty_geometry": 0,
+      "in_extent": {
+        "S-EWI / LI00": 8,
+        "S-KANAL / GDU26": 17,
+        "S-BAUM / LWLDB": 8,
+        "S-WASSER / GDU27": 1
+      },
+      "last_change": "2026-11-30T23:46:27.166Z",
+      "DATUM": {},
+      "elevation": "No height field identified",
+      "has_z": false
+    },
+    {
+      "layer": "symbpkt2_2324391_20261201",
+      "native_epsg": "31254",
+      "crs": "MGI / Austria GK West",
+      "transformed": false,
+      "native_wsen": [
+        77515.49170000013,
+        235502.60109999962,
+        78120.56749999989,
+        235983.1110999994
+      ],
+      "fields": {
+        "BLOCK": {
+          "type": "String",
+          "examples": [
+            "GDU21",
+            "GDRE18",
+            "FLRG"
+          ]
+        },
+        "DREH": {
+          "type": "Real",
+          "examples": [
+            254.93,
+            16.06,
+            112.19,
+            292.84,
+            272.82,
+            92.94
+          ]
+        }
+      },
+      "geometry": "Point",
+      "count": 123,
+      "classes": {
+        "GDU21": 88,
+        "GDRE18": 34,
+        "FLRG": 1
+      },
+      "empty_geometry": 0,
+      "in_extent": {
+        "GDU21": 5
+      },
+      "last_change": "2026-11-30T23:46:28.088Z",
+      "DATUM": {},
+      "elevation": "No height field identified",
+      "has_z": false
+    },
+    {
+      "layer": "vermpkt_2324391_20261201",
+      "native_epsg": "31254",
+      "crs": "MGI / Austria GK West",
+      "transformed": false,
+      "native_wsen": [
+        77500.25910000037,
+        235500.58809999935,
+        78124.98709999956,
+        235999.74510000087
+      ],
+      "fields": {
+        "BLOCK": {
+          "type": "String",
+          "examples": [
+            "APKTNSK1",
+            "GDRE2",
+            "GDRE3",
+            "APKTNSK2",
+            "DATPKT2"
+          ]
+        },
+        "LAYER": {
+          "type": "String",
+          "examples": [
+            "APKTNSK1_S",
+            "S-HB",
+            "S-MARK",
+            "APKTNSK2_S"
+          ]
+        },
+        "DREH": {
+          "type": "Real",
+          "examples": [
+            90.0,
+            161.66,
+            91.67,
+            342.87
+          ]
+        },
+        "ATT1": {
+          "type": "String",
+          "examples": [
+            "110339-11",
+            "110401-11",
+            "in3",
+            "NG1",
+            "101",
+            "102"
+          ]
+        },
+        "ATT2": {
+          "type": "String",
+          "examples": [
+            "578.64",
+            "578.07",
+            "577.99",
+            "577.98",
+            "578.02",
+            "578.01"
+          ]
+        },
+        "DATUM": {
+          "type": "String",
+          "examples": [
+            "2026-05",
+            "2011-02",
+            "2008-11",
+            "2019-02",
+            "2012-04",
+            "2017-10"
+          ]
+        },
+        "X": {
+          "type": "Real",
+          "examples": [
+            77948.15,
+            77963.51,
+            78002.8,
+            78007.63,
+            77985.09,
+            77985.26
+          ]
+        },
+        "Y": {
+          "type": "Real",
+          "examples": [
+            235589.16,
+            235608.42,
+            235594.35,
+            235592.39,
+            235601.25,
+            235601.53
+          ]
+        }
+      },
+      "geometry": "Point",
+      "count": 7279,
+      "classes": {
+        "APKTNSK1_S / APKTNSK1": 6962,
+        "S-HB / GDRE2": 3,
+        "S-MARK / GDRE3": 1,
+        "APKTNSK2_S / APKTNSK2": 305,
+        "APKTNSK1_S / DATPKT2": 8
+      },
+      "empty_geometry": 0,
+      "in_extent": {
+        "APKTNSK1_S / APKTNSK1": 358,
+        "APKTNSK2_S / APKTNSK2": 6,
+        "APKTNSK1_S / DATPKT2": 3
+      },
+      "last_change": "2026-11-30T23:46:30.698Z",
+      "DATUM": {
+        "2026-05": 108,
+        "2011-02": 169,
+        "2008-11": 48,
+        "2019-02": 78,
+        "2012-04": 125,
+        "2017-10": 118,
+        "2007-06": 52,
+        " ": 4,
+        "2008-07": 22,
+        "2012-05": 308,
+        "2012-03": 3,
+        "2012-01": 6,
+        "2011-05": 17,
+        "2007-02": 90,
+        "2007-11": 1,
+        "2000-06": 327,
+        "1999-01": 273,
+        "1999-03": 52,
+        "2005-05": 63,
+        "2023-02": 621,
+        "2017-09": 140,
+        "2006-10": 257,
+        "2016-03": 90,
+        "2005-04": 144,
+        "2023-03": 99,
+        "2004-11": 191,
+        "2023-08": 53,
+        "2014-05": 85,
+        "2006-01": 7,
+        "2005-03": 255,
+        "2025-01": 18,
+        "2005-06": 349,
+        "2012-11": 72,
+        "2004-09": 69,
+        "1998-12": 158,
+        "2002-10": 32,
+        "2022-02": 42,
+        "2000-05": 101,
+        "2016-11": 25,
+        "2022-11": 122,
+        "2016-04": 42,
+        "2015-03": 68,
+        "2004-10": 27,
+        "2023-06": 5,
+        "2024-02": 1,
+        "2006-09": 9,
+        "1999-02": 40,
+        "2009-07": 84,
+        "2022-03": 4,
+        "2016-02": 19,
+        "2006-08": 34,
+        "2006-07": 27,
+        "2006-03": 6,
+        "2015-07": 70,
+        "0000-SO": 21,
+        "2013-05": 65,
+        "2022-08": 15,
+        "2006-11": 6,
+        "2009-02": 4,
+        "0000-00": 366,
+        "1994-10": 212,
+        "1994-06": 244,
+        "2004-07": 33,
+        "1994-HE": 5,
+        "1994-07": 163,
+        "0000-EO": 178,
+        "0000-SP": 90,
+        "1994-11": 58,
+        "1994-08": 218,
+        "1994-04": 36,
+        "1994-05": 45,
+        "2021-02": 9,
+        "2022-01": 86,
+        "0000-BA": 11,
+        "2023-12": 50,
+        "2024-07": 1,
+        "2024-04": 3,
+        "2004-01": 3,
+        "1999-04": 1,
+        "1995-04": 8,
+        "2026-06": 2,
+        "2025-11": 1,
+        "2026-08": 115
+      },
+      "elevation": "ATT2 candidate spot heights only, units and role unconfirmed",
+      "has_z": false
+    },
+    {
+      "layer": "hnr_2324391_20261201",
+      "native_epsg": "31254",
+      "crs": "MGI / Austria GK West",
+      "transformed": false,
+      "native_wsen": [
+        77521.93460000027,
+        235500.93590000086,
+        78122.92200000025,
+        235996.56409999914
+      ],
+      "fields": {
+        "STRASSE": {
+          "type": "String",
+          "examples": [
+            "Rehgasse",
+            "Steinbockweg",
+            "Tiergartenstraße",
+            "Mitterweg",
+            "Dr.-Stumpf-Straße",
+            "Fürstenweg"
+          ]
+        },
+        "HNR": {
+          "type": "String",
+          "examples": [
+            "6",
+            "32",
+            "110",
+            "127",
+            "128a",
+            "129b"
+          ]
+        },
+        "ADRESSE": {
+          "type": "String",
+          "examples": [
+            "Rehgasse 6",
+            "Steinbockweg 32",
+            "Tiergartenstraße 110",
+            "Mitterweg 127",
+            "Dr.-Stumpf-Straße 128a",
+            "Mitterweg 129b"
+          ]
+        },
+        "KOMB": {
+          "type": "String",
+          "examples": [
+            "R1556",
+            "S85432",
+            "T350110",
+            "M625127",
+            "D765128a",
+            "M625129b"
+          ]
+        },
+        "SORT": {
+          "type": "String",
+          "examples": [
+            "R155006",
+            "S854032",
+            "T350110",
+            "M625127",
+            "D765128a",
+            "M625129b"
+          ]
+        }
+      },
+      "geometry": "Point",
+      "count": 135,
+      "classes": {
+        "hnr": 135
+      },
+      "empty_geometry": 0,
+      "in_extent": {
+        "hnr": 4
+      },
+      "last_change": "2026-11-30T23:46:31.886Z",
+      "DATUM": {},
+      "elevation": "No height field identified",
+      "has_z": false
+    },
+    {
+      "layer": "strasspkt_2324391_20261201",
+      "native_epsg": "31254",
+      "crs": "MGI / Austria GK West",
+      "transformed": false,
+      "native_wsen": [
+        77500.52049999963,
+        235549.22289999947,
+        77944.88769999985,
+        235913.74210000038
+      ],
+      "fields": {
+        "STRASSE": {
+          "type": "String",
+          "examples": [
+            "Dr.-Stumpf-Straße",
+            "Rehgasse",
+            "Steinbockweg",
+            "Hans-Flöckinger-Promenade",
+            "Sieglangersteg",
+            "Mitterweg"
+          ]
+        },
+        "DREH": {
+          "type": "Integer",
+          "examples": [
+            -17,
+            -73,
+            72,
+            -3,
+            73,
+            -6
+          ]
+        }
+      },
+      "geometry": "Point",
+      "count": 6,
+      "classes": {
+        "strasspkt": 6
+      },
+      "empty_geometry": 0,
+      "in_extent": {
+        "strasspkt": 1
+      },
+      "last_change": "2026-11-30T23:46:32.386Z",
+      "DATUM": {},
+      "elevation": "No height field identified",
+      "has_z": false
+    }
+  ],
+  "interpretation": {
+    "geb": "Building polygons. F-HAU main, F-GAR garage, F-NEB auxiliary tentative. F-UNB subtype unclear.",
+    "L-ZAU": "Fence per TYPE ZAUN",
+    "L-MAU2": "Probable wall edges, sometimes paired",
+    "L-RAK": "Possible surfaced margins including courts and paths",
+    "L-LEI": "Possible road and curb edges",
+    "S-BAUM": "Mapped tree, no species assumed",
+    "LI00": "Possible light location, object type unresolved",
+    "vermpkt": "ATT2 numerals checked against terrain only"
+  },
+  "other_codes": "Unresolved, preserved without classification"
+}

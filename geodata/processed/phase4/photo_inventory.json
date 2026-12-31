@@ -1,0 +1,210 @@
+[
+  {
+    "filename": "IMG-20261029-WA0004.jpg",
+    "sha256": "0f76be454d77f458c8034bcd8ac52fd7f5efb211e85390c6f3d23cd5d4d5c7a1",
+    "dimensions_px": [
+      960,
+      1280
+    ],
+    "exif": {},
+    "gps": {},
+    "acquisition": null,
+    "review": {
+      "sha256": "0f76be454d77f458c8034bcd8ac52fd7f5efb211e85390c6f3d23cd5d4d5c7a1",
+      "source": "Supplied ground photo, photographer unknown",
+      "observations": "Truss and guys amid trees, white box-like unit, open shelter and equipment. No surveyed footprint. Leave movable objects out."
+    }
+  },
+  {
+    "filename": "IMG-20261029-WA0005.jpg",
+    "sha256": "ea644e439a3a420b2e3d683d19282ee5a6abf40c0d58f00c980696ed807e368c",
+    "dimensions_px": [
+      1536,
+      2048
+    ],
+    "exif": {},
+    "gps": {},
+    "acquisition": null,
+    "review": {
+      "sha256": "ea644e439a3a420b2e3d683d19282ee5a6abf40c0d58f00c980696ed807e368c",
+      "source": "Supplied ground photo, photographer unknown",
+      "observations": "Line overhead, distant tower, low yellow shelter with shallow cover, access strip and trees. Cannot tie shelter corners."
+    }
+  },
+  {
+    "filename": "Steibockweg_tilted_0.png",
+    "sha256": "da663b5685dd37b7d7c03e292a02107c75db010289c16f09e26d9cb65f07ccae",
+    "dimensions_px": [
+      861,
+      1170
+    ],
+    "exif": {},
+    "gps": {},
+    "acquisition": null,
+    "review": {
+      "sha256": "da663b5685dd37b7d7c03e292a02107c75db010289c16f09e26d9cb65f07ccae",
+      "source": "Supplied, apparent Google Maps view, provider credits per original",
+      "observations": "Oblique overview. Rounded residential corners and planted panel roofs east of road, courts and canopy west. Supports LoD1 for geb_71 and geb_79."
+    }
+  },
+  {
+    "filename": "Steinblockweg_tilted_3.png",
+    "sha256": "91677f44d4ed18cade4a6dc4b9a0d13e7da3ad73276604151478f425bc395f52",
+    "dimensions_px": [
+      1157,
+      1068
+    ],
+    "exif": {},
+    "gps": {},
+    "acquisition": null,
+    "review": {
+      "sha256": "91677f44d4ed18cade4a6dc4b9a0d13e7da3ad73276604151478f425bc395f52",
+      "source": "Supplied, apparent Google Maps view, provider credits per original",
+      "observations": "Reverse oblique. Court surrounds and path separate play areas from trees. Compare lin_1770 and lin_1775. Large white roof and terraces across road."
+    }
+  },
+  {
+    "filename": "Steinbockweg_road_0.png",
+    "sha256": "a80c99b8c15d8bb8bf9c9e1df8cc276439881dc9a8f76891584c46206de6f82a",
+    "dimensions_px": [
+      1265,
+      1221
+    ],
+    "exif": {},
+    "gps": {},
+    "acquisition": null,
+    "review": {
+      "sha256": "a80c99b8c15d8bb8bf9c9e1df8cc276439881dc9a8f76891584c46206de6f82a",
+      "source": "Supplied, apparent Google Maps view, provider credits per original",
+      "observations": "Roadside mesh fence, screening and shrubs below tower. Supports fence interpretation along parcel, including lin_1729. Gate limits unclear."
+    }
+  },
+  {
+    "filename": "Steinbockweg_road_1.png",
+    "sha256": "3e1826641cabc21c6ecc29fe63e8e3187564ddda7d5be98efbfe71f7f3bd89c6",
+    "dimensions_px": [
+      1274,
+      1235
+    ],
+    "exif": {},
+    "gps": {},
+    "acquisition": null,
+    "review": {
+      "sha256": "3e1826641cabc21c6ecc29fe63e8e3187564ddda7d5be98efbfe71f7f3bd89c6",
+      "source": "Supplied, apparent Google Maps view, provider credits per original",
+      "observations": "Rounded balconies over paired ramp openings, retaining wall, pavement and tree. Compare eastern residential blocks. No reliable ramp depth or exact address."
+    }
+  },
+  {
+    "filename": "Steinbockweg_road_2.png",
+    "sha256": "d2b55e41e7c14f65fe7c94c7b8f394704373a874a6606da14a57af6bf10c4fc4",
+    "dimensions_px": [
+      1269,
+      1223
+    ],
+    "exif": {},
+    "gps": {},
+    "acquisition": null,
+    "review": {
+      "sha256": "d2b55e41e7c14f65fe7c94c7b8f394704373a874a6606da14a57af6bf10c4fc4",
+      "source": "Supplied, apparent Google Maps view, provider credits per original",
+      "observations": "Road, curb, parking strip, mature street tree and boundary wall. Supports street-edge interpretation of lin_398 and opposite lin_3662 corridor."
+    }
+  },
+  {
+    "filename": "Steinbockweg_road_3.png",
+    "sha256": "61570dacb654ebff5faa9d61f6e32b58996955160bf1f1b0f31066b2364ee748",
+    "dimensions_px": [
+      1268,
+      1214
+    ],
+    "exif": {},
+    "gps": {},
+    "acquisition": null,
+    "review": {
+      "sha256": "61570dacb654ebff5faa9d61f6e32b58996955160bf1f1b0f31066b2364ee748",
+      "source": "Supplied, apparent Google Maps view, provider credits per original",
+      "observations": "Green mesh behind vines, tall narrow crown and truss. Supports lin_1729 corridor and roadside vegetation envelopes. No height scale."
+    }
+  },
+  {
+    "filename": "Steinbockweg_tilted_1.png",
+    "sha256": "56ef2307f47867b51ce313105b2ae709ff51791b529deb18af6759d9f9217848",
+    "dimensions_px": [
+      1109,
+      1124
+    ],
+    "exif": {},
+    "gps": {},
+    "acquisition": null,
+    "review": {
+      "sha256": "56ef2307f47867b51ce313105b2ae709ff51791b529deb18af6759d9f9217848",
+      "source": "Supplied, apparent Google Maps view, provider credits per original",
+      "observations": "Oblique over apartments toward courts. Low roof planes with panels, separate canopy groups and small shelter. Keep geb_71 and geb_79 roof details unresolved."
+    }
+  },
+  {
+    "filename": "Steinbockweg_tilted_2.png",
+    "sha256": "9add35a73692f33b41f12fe3fda728ef06d6d748ece506f51882fd00e3546762",
+    "dimensions_px": [
+      1155,
+      1125
+    ],
+    "exif": {},
+    "gps": {},
+    "acquisition": null,
+    "review": {
+      "sha256": "9add35a73692f33b41f12fe3fda728ef06d6d748ece506f51882fd00e3546762",
+      "source": "Supplied, apparent Google Maps view, provider credits per original",
+      "observations": "Oblique along site. Court fences, wooded fringe, flat-looking roof decks and garden sheds. Small north roofs partly obscured."
+    }
+  },
+  {
+    "filename": "Steinbockweg_topview.png",
+    "sha256": "022eac37ddb4d35ea11f92d3f59cf675f47a5a8dd7732cd9d358dc16c1d6ffde",
+    "dimensions_px": [
+      699,
+      1119
+    ],
+    "exif": {},
+    "gps": {},
+    "acquisition": null,
+    "review": {
+      "sha256": "022eac37ddb4d35ea11f92d3f59cf675f47a5a8dd7732cd9d358dc16c1d6ffde",
+      "source": "Supplied, apparent Google Maps view, provider credits per original",
+      "observations": "Near vertical corridor view. Road and path pattern, truss, white cover and tree belt toward courts. Use for visual cross-check only."
+    }
+  },
+  {
+    "filename": "Steincbockweg_road_4.png",
+    "sha256": "06fa847a787966e48419be262117c7eefb7157a97250a47b1ba590476bcf01b6",
+    "dimensions_px": [
+      1259,
+      1221
+    ],
+    "exif": {},
+    "gps": {},
+    "acquisition": null,
+    "review": {
+      "sha256": "06fa847a787966e48419be262117c7eefb7157a97250a47b1ba590476bcf01b6",
+      "source": "Supplied, apparent Google Maps view, provider credits per original",
+      "observations": "Street light above pavement, tree row, green fence across road and layered apartment rooflines. LI00 plausible light candidates only."
+    }
+  },
+  {
+    "filename": "WhatsApp Image 2026-10-23 at 14.40.15.jpeg",
+    "sha256": "84056bef76480558d4fa25c15dbca47ac23dfd1d19848daab1c24b71eb05a04b",
+    "dimensions_px": [
+      1500,
+      2000
+    ],
+    "exif": {},
+    "gps": {},
+    "acquisition": null,
+    "review": {
+      "sha256": "84056bef76480558d4fa25c15dbca47ac23dfd1d19848daab1c24b71eb05a04b",
+      "source": "Supplied ground photo, photographer unknown",
+      "observations": "Multiple stems and dense understorey, court surface and fence beyond. Supports grouped vegetation along sports edge. Cannot count stems."
+    }
+  }
+]

@@ -1,0 +1,7 @@
+# Geometry conventions
+
+Right-handed global X is the nominal highline direction, Y transverse and Z vertical. Tower position and rotation about global Z are independently configured. Local tower positions are transformed into global coordinates; ground anchors are specified directly in global coordinates. Truss sections stack in configuration order; the plate sits on the end of the upper chords. Holes use plate-centred XY coordinates. Plate attachments are separate local coordinates and are connected to a plate hub with idealized rigid links.
+
+The initial algorithm creates four chords per section and a provisional alternating diagonal on each face, plus provisional braces near each end. The 500 mm nominal pitch and 100 mm setback are configurable separately per truss type. These are placeholders, not measured data. The structural graph splits chord lines at each nominal brace junction; the section ends coincide so chord segments share nodes across interfaces. Solids are untrimmed hollow tubes with member identifiers. This idealizes brace centrelines to chord centrelines; the resulting beam junction is an approximation of the actual weld geometry.
+
+Highline, bungees and guy lines are straight axial elements. The geometric bungee length is independent of its rest and maximum lengths. The current generator supports straight, zero-sag highline geometry only. Ground elevations, surveyed offsets and all actual truss bracing still require verification.

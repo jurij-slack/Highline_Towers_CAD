@@ -1,0 +1,262 @@
+{
+  "dgm": {
+    "path": "raw/dgm_50cm_2324-39_2020.tif",
+    "tile": "2324-39",
+    "year_label": "2020",
+    "acquisition_date": null,
+    "format": "GTiff",
+    "epsg": 31254,
+    "axis_mapping": [
+      2,
+      1
+    ],
+    "bounds": [
+      77499.75,
+      234999.75,
+      78750.25,
+      236000.25
+    ],
+    "transform": [
+      77499.75,
+      0.5,
+      0.0,
+      236000.25,
+      0.0,
+      -0.5
+    ],
+    "size": [
+      2501,
+      2001
+    ],
+    "resolution_m": [
+      0.5,
+      0.5
+    ],
+    "bands": 1,
+    "dtype": "Float32",
+    "nodata": -9999.0,
+    "invalid_pixels": 0,
+    "elevation_range": [
+      572.6127319335938,
+      661.1259765625
+    ],
+    "band_unit": null,
+    "world_file_verified": null,
+    "metadata": {
+      "AREA_OR_POINT": "Area",
+      "SOURCE_CRS": "PROJCS[\"MGI / Austria GK West\",GEOGCS[\"MGI\",DATUM[\"Militar_Geographische_Institute\",SPHEROID[\"Bessel 1841\",6377397.155,299.1528128,AUTHORITY[\"EPSG\",\"7004\"]],TOWGS84[577.326,90.129,463.919,5.137,1.474,5.297,2.4232],AUTHORITY[\"EPSG\",\"6312\"]],PRIMEM[\"Greenwich\",0,AUTHORITY[\"EPSG\",\"8901\"]],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]],AUTHORITY[\"EPSG\",\"4312\"]],PROJECTION[\"Transverse_Mercator\"],PARAMETER[\"latitude_of_origin\",0],PARAMETER[\"central_meridian\",10.33333333333333],PARAMETER[\"scale_factor\",1],PARAMETER[\"false_easting\",0],PARAMETER[\"false_northing\",-5000000],UNIT[\"metre\",1,AUTHORITY[\"EPSG\",\"9001\"]],AUTHORITY[\"EPSG\",\"31254\"]]",
+      "TIFFTAG_SOFTWARE": "opalsAlgebra by Department of Geodesy and Geoinformation, E120.7\r\nTU Wien"
+    },
+    "image_structure": {
+      "COMPRESSION": "DEFLATE",
+      "INTERLEAVE": "BAND",
+      "PREDICTOR": "3"
+    }
+  },
+  "dgm_shd": {
+    "path": "raw/dgm_50cm_shd_2324-39_2020.tif",
+    "tile": "2324-39",
+    "year_label": "2020",
+    "acquisition_date": null,
+    "format": "GTiff",
+    "epsg": 31254,
+    "axis_mapping": [
+      2,
+      1
+    ],
+    "bounds": [
+      77500.0,
+      235000.0,
+      78750.0,
+      236000.0
+    ],
+    "transform": [
+      77500.0,
+      0.5,
+      0.0,
+      236000.0,
+      0.0,
+      -0.5
+    ],
+    "size": [
+      2500,
+      2000
+    ],
+    "resolution_m": [
+      0.5,
+      0.5
+    ],
+    "bands": 1,
+    "dtype": "Byte",
+    "nodata": null,
+    "invalid_pixels": 0,
+    "elevation_range": null,
+    "band_unit": null,
+    "world_file_verified": "raw/dgm_50cm_shd_2324-39_2020.tfw",
+    "metadata": {
+      "AREA_OR_POINT": "Area",
+      "SOURCE_CRS": "PROJCS[\"MGI / Austria GK West\",GEOGCS[\"MGI\",DATUM[\"Militar_Geographische_Institute\",SPHEROID[\"Bessel 1841\",6377397.155,299.1528128,AUTHORITY[\"EPSG\",\"7004\"]],TOWGS84[577.326,90.129,463.919,5.137,1.474,5.297,2.4232],AUTHORITY[\"EPSG\",\"6312\"]],PRIMEM[\"Greenwich\",0,AUTHORITY[\"EPSG\",\"8901\"]],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]],AUTHORITY[\"EPSG\",\"4312\"]],PROJECTION[\"Transverse_Mercator\"],PARAMETER[\"latitude_of_origin\",0],PARAMETER[\"central_meridian\",10.33333333333333],PARAMETER[\"scale_factor\",1],PARAMETER[\"false_easting\",0],PARAMETER[\"false_northing\",-5000000],UNIT[\"metre\",1,AUTHORITY[\"EPSG\",\"9001\"]],AUTHORITY[\"EPSG\",\"31254\"]]",
+      "TIFFTAG_SOFTWARE": "opalsShade by Institute of Photogrammetry and Remote Sensing\nTU Wien"
+    },
+    "image_structure": {
+      "COMPRESSION": "LZW",
+      "INTERLEAVE": "BAND"
+    }
+  },
+  "dom": {
+    "path": "raw/dom_50cm_2324-39_2020.tif",
+    "tile": "2324-39",
+    "year_label": "2020",
+    "acquisition_date": null,
+    "format": "GTiff",
+    "epsg": 31254,
+    "axis_mapping": [
+      2,
+      1
+    ],
+    "bounds": [
+      77499.75,
+      234999.75,
+      78750.25,
+      236000.25
+    ],
+    "transform": [
+      77499.75,
+      0.5,
+      0.0,
+      236000.25,
+      0.0,
+      -0.5
+    ],
+    "size": [
+      2501,
+      2001
+    ],
+    "resolution_m": [
+      0.5,
+      0.5
+    ],
+    "bands": 1,
+    "dtype": "Float32",
+    "nodata": -9999.0,
+    "invalid_pixels": 0,
+    "elevation_range": [
+      572.73486328125,
+      669.7139892578125
+    ],
+    "band_unit": null,
+    "world_file_verified": null,
+    "metadata": {
+      "AREA_OR_POINT": "Area",
+      "SOURCE_CRS": "PROJCS[\"MGI / Austria GK West\",GEOGCS[\"MGI\",DATUM[\"Militar_Geographische_Institute\",SPHEROID[\"Bessel 1841\",6377397.155,299.1528128,AUTHORITY[\"EPSG\",\"7004\"]],TOWGS84[577.326,90.129,463.919,5.137,1.474,5.297,2.4232],AUTHORITY[\"EPSG\",\"6312\"]],PRIMEM[\"Greenwich\",0,AUTHORITY[\"EPSG\",\"8901\"]],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]],AUTHORITY[\"EPSG\",\"4312\"]],PROJECTION[\"Transverse_Mercator\"],PARAMETER[\"latitude_of_origin\",0],PARAMETER[\"central_meridian\",10.33333333333333],PARAMETER[\"scale_factor\",1],PARAMETER[\"false_easting\",0],PARAMETER[\"false_northing\",-5000000],UNIT[\"metre\",1,AUTHORITY[\"EPSG\",\"9001\"]],AUTHORITY[\"EPSG\",\"31254\"]]",
+      "TIFFTAG_SOFTWARE": "opalsAlgebra by Department of Geodesy and Geoinformation, E120.7\r\nTU Wien"
+    },
+    "image_structure": {
+      "COMPRESSION": "DEFLATE",
+      "INTERLEAVE": "BAND",
+      "PREDICTOR": "3"
+    }
+  },
+  "dom_shd": {
+    "path": "raw/dom_50cm_shd_2324-39_2020.tif",
+    "tile": "2324-39",
+    "year_label": "2020",
+    "acquisition_date": null,
+    "format": "GTiff",
+    "epsg": 31254,
+    "axis_mapping": [
+      2,
+      1
+    ],
+    "bounds": [
+      77500.0,
+      235000.0,
+      78750.0,
+      236000.0
+    ],
+    "transform": [
+      77500.0,
+      0.5,
+      0.0,
+      236000.0,
+      0.0,
+      -0.5
+    ],
+    "size": [
+      2500,
+      2000
+    ],
+    "resolution_m": [
+      0.5,
+      0.5
+    ],
+    "bands": 1,
+    "dtype": "Byte",
+    "nodata": null,
+    "invalid_pixels": 0,
+    "elevation_range": null,
+    "band_unit": null,
+    "world_file_verified": "raw/dom_50cm_shd_2324-39_2020.tfw",
+    "metadata": {
+      "AREA_OR_POINT": "Area",
+      "SOURCE_CRS": "PROJCS[\"MGI / Austria GK West\",GEOGCS[\"MGI\",DATUM[\"Militar_Geographische_Institute\",SPHEROID[\"Bessel 1841\",6377397.155,299.1528128,AUTHORITY[\"EPSG\",\"7004\"]],TOWGS84[577.326,90.129,463.919,5.137,1.474,5.297,2.4232],AUTHORITY[\"EPSG\",\"6312\"]],PRIMEM[\"Greenwich\",0,AUTHORITY[\"EPSG\",\"8901\"]],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]],AUTHORITY[\"EPSG\",\"4312\"]],PROJECTION[\"Transverse_Mercator\"],PARAMETER[\"latitude_of_origin\",0],PARAMETER[\"central_meridian\",10.33333333333333],PARAMETER[\"scale_factor\",1],PARAMETER[\"false_easting\",0],PARAMETER[\"false_northing\",-5000000],UNIT[\"metre\",1,AUTHORITY[\"EPSG\",\"9001\"]],AUTHORITY[\"EPSG\",\"31254\"]]",
+      "TIFFTAG_SOFTWARE": "opalsShade by Institute of Photogrammetry and Remote Sensing\nTU Wien"
+    },
+    "image_structure": {
+      "COMPRESSION": "LZW",
+      "INTERLEAVE": "BAND"
+    }
+  },
+  "dop": {
+    "path": "raw/dop_2324-39_2025.tif",
+    "tile": "2324-39",
+    "year_label": "2025",
+    "acquisition_date": null,
+    "format": "GTiff",
+    "epsg": 31254,
+    "axis_mapping": [
+      1,
+      2
+    ],
+    "bounds": [
+      77500.0,
+      235000.0,
+      78750.0,
+      236000.0
+    ],
+    "transform": [
+      77500.0,
+      0.2,
+      0.0,
+      236000.0,
+      0.0,
+      -0.2
+    ],
+    "size": [
+      6250,
+      5000
+    ],
+    "resolution_m": [
+      0.2,
+      0.2
+    ],
+    "bands": 3,
+    "dtype": "Byte",
+    "nodata": null,
+    "invalid_pixels": 0,
+    "elevation_range": null,
+    "band_unit": null,
+    "world_file_verified": null,
+    "metadata": {
+      "AREA_OR_POINT": "Area",
+      "TIFFTAG_SOFTWARE": "GDAL 3.11.3e (3110322) (4.7.1;1745;3.0.3;2.2.4;0.11.1;0x10600;;4.0.0;), PROJ 9.6.2 (EPSG.VERSION=v12.013;EPSG.DATE=2025-05-26;ESRI.VERSION=ArcGIS Pro 3.5;ESRI.DATE=2025-05-11;PROJ_DATA.VERSION=1.22;)"
+    },
+    "image_structure": {
+      "COMPRESSION": "YCbCr JPEG",
+      "INTERLEAVE": "PIXEL",
+      "JPEGTABLESMODE": "1",
+      "JPEG_QUALITY": "85",
+      "SOURCE_COLOR_SPACE": "YCbCr"
+    }
+  }
+}

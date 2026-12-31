@@ -1,0 +1,1607 @@
+{
+  "type": "FeatureCollection",
+  "crs": {
+    "type": "name",
+    "properties": {
+      "name": "EPSG:31254"
+    }
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "id": "symbpkt1_16",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          77813.68609999958,
+          235850.50009999983
+        ]
+      },
+      "properties": {
+        "id": "symbpkt1_16",
+        "layer": "symbpkt1_2324391_20261201",
+        "fid": 16,
+        "attributes": {
+          "BLOCK": "LWLDB",
+          "LAYER": "S-BAUM"
+        },
+        "kind": "tree",
+        "group": "Trees",
+        "status": "provisional",
+        "confidence": "low",
+        "visible": true,
+        "geometry_source": "municipal_survey",
+        "height_source": "raster_estimate",
+        "decision": {
+          "diameter_m": 5,
+          "provenance": "raster_estimate",
+          "reference_photos": [
+            "Steinbockweg_road_2.png",
+            "Steincbockweg_road_4.png"
+          ],
+          "notes": "Approximate crown span from raster patch. Street views for context only."
+        },
+        "diameter_m": 5,
+        "provenance": "raster_estimate",
+        "reference_photos": [
+          "Steinbockweg_road_2.png",
+          "Steincbockweg_road_4.png"
+        ],
+        "notes": "Approximate crown span from raster patch. Street views for context only.",
+        "base_m": 577.4304671753123,
+        "samples": {
+          "n": 60,
+          "min": 3.375244140625,
+          "p10": 4.258013916015625,
+          "median": 5.558349609375,
+          "p75": 6.1784210205078125,
+          "p90": 6.60699462890625,
+          "p95": 6.646405029296875,
+          "max": 7.0224609375,
+          "radius_m": 2.5,
+          "clipped": true
+        },
+        "height_m": 6.60699462890625
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "symbpkt1_39",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          77787.73909999989,
+          235933.8180999998
+        ]
+      },
+      "properties": {
+        "id": "symbpkt1_39",
+        "layer": "symbpkt1_2324391_20261201",
+        "fid": 39,
+        "attributes": {
+          "BLOCK": "LWLDB",
+          "LAYER": "S-BAUM"
+        },
+        "kind": "tree",
+        "group": "Trees",
+        "status": "provisional",
+        "confidence": "low",
+        "visible": true,
+        "geometry_source": "municipal_survey",
+        "height_source": "raster_estimate",
+        "decision": {
+          "diameter_m": 5,
+          "provenance": "raster_estimate",
+          "reference_photos": [
+            "Steinbockweg_road_2.png",
+            "Steincbockweg_road_4.png"
+          ],
+          "notes": "Approximate crown span from raster patch. Street views for context only."
+        },
+        "diameter_m": 5,
+        "provenance": "raster_estimate",
+        "reference_photos": [
+          "Steinbockweg_road_2.png",
+          "Steincbockweg_road_4.png"
+        ],
+        "notes": "Approximate crown span from raster patch. Street views for context only.",
+        "base_m": 577.4817700683589,
+        "samples": {
+          "n": 78,
+          "min": 3.34942626953125,
+          "p10": 4.862274169921875,
+          "median": 7.2401123046875,
+          "p75": 7.71356201171875,
+          "p90": 8.136407470703125,
+          "p95": 8.260794067382811,
+          "max": 8.68743896484375,
+          "radius_m": 2.5,
+          "clipped": false
+        },
+        "height_m": 8.136407470703125
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "symbpkt1_40",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          77793.86610000022,
+          235951.80409999937
+        ]
+      },
+      "properties": {
+        "id": "symbpkt1_40",
+        "layer": "symbpkt1_2324391_20261201",
+        "fid": 40,
+        "attributes": {
+          "BLOCK": "LWLDB",
+          "LAYER": "S-BAUM"
+        },
+        "kind": "tree",
+        "group": "Trees",
+        "status": "provisional",
+        "confidence": "low",
+        "visible": true,
+        "geometry_source": "municipal_survey",
+        "height_source": "raster_estimate",
+        "decision": {
+          "diameter_m": 3,
+          "provenance": "raster_estimate",
+          "reference_photos": [
+            "Steinbockweg_road_2.png",
+            "Steincbockweg_road_4.png"
+          ],
+          "notes": "Approximate crown span from raster patch. Street views for context only."
+        },
+        "diameter_m": 3,
+        "provenance": "raster_estimate",
+        "reference_photos": [
+          "Steinbockweg_road_2.png",
+          "Steincbockweg_road_4.png"
+        ],
+        "notes": "Approximate crown span from raster patch. Street views for context only.",
+        "base_m": 577.4142234253177,
+        "samples": {
+          "n": 29,
+          "min": 0.00042724609375,
+          "p10": 0.008276367187500001,
+          "median": 1.26922607421875,
+          "p75": 5.58160400390625,
+          "p90": 6.337634277343749,
+          "p95": 7.205749511718748,
+          "max": 7.68280029296875,
+          "radius_m": 1.5,
+          "clipped": false
+        },
+        "height_m": 6.337634277343749
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "symbpkt1_41",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          77800.9020999996,
+          235973.10109999962
+        ]
+      },
+      "properties": {
+        "id": "symbpkt1_41",
+        "layer": "symbpkt1_2324391_20261201",
+        "fid": 41,
+        "attributes": {
+          "BLOCK": "LWLDB",
+          "LAYER": "S-BAUM"
+        },
+        "kind": "tree",
+        "group": "Trees",
+        "status": "provisional",
+        "confidence": "low",
+        "visible": true,
+        "geometry_source": "municipal_survey",
+        "height_source": "raster_estimate",
+        "decision": {
+          "diameter_m": 4,
+          "provenance": "raster_estimate",
+          "reference_photos": [
+            "Steinbockweg_road_2.png",
+            "Steincbockweg_road_4.png"
+          ],
+          "notes": "Approximate crown span from raster patch. Street views for context only."
+        },
+        "diameter_m": 4,
+        "provenance": "raster_estimate",
+        "reference_photos": [
+          "Steinbockweg_road_2.png",
+          "Steincbockweg_road_4.png"
+        ],
+        "notes": "Approximate crown span from raster patch. Street views for context only.",
+        "base_m": 577.3429296874992,
+        "samples": {
+          "n": 52,
+          "min": 0.25469970703125,
+          "p10": 1.469195556640627,
+          "median": 5.9852294921875,
+          "p75": 6.9860382080078125,
+          "p90": 7.61470947265625,
+          "p95": 7.678433227539062,
+          "max": 7.96881103515625,
+          "radius_m": 2.0,
+          "clipped": false
+        },
+        "height_m": 7.61470947265625
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "symbpkt1_354",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          77806.46690000035,
+          235990.80629999936
+        ]
+      },
+      "properties": {
+        "id": "symbpkt1_354",
+        "layer": "symbpkt1_2324391_20261201",
+        "fid": 354,
+        "attributes": {
+          "BLOCK": "LWLDB",
+          "LAYER": "S-BAUM"
+        },
+        "kind": "tree",
+        "group": "Trees",
+        "status": "unresolved",
+        "confidence": "unresolved",
+        "visible": true,
+        "geometry_source": "municipal_survey",
+        "height_source": "unresolved",
+        "decision": {},
+        "base_m": 577.1794686522919,
+        "samples": {
+          "n": 39,
+          "min": 0.00128173828125,
+          "p10": 0.0065185546875,
+          "median": 0.01654052734375,
+          "p75": 0.031494140625,
+          "p90": 0.05025634765625002,
+          "p95": 0.058660888671875,
+          "max": 0.18218994140625,
+          "radius_m": 1.75,
+          "clipped": false
+        },
+        "reason": "Weak or missing canopy return"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "symbpkt1_355",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          77780.18269999977,
+          235910.86370000057
+        ]
+      },
+      "properties": {
+        "id": "symbpkt1_355",
+        "layer": "symbpkt1_2324391_20261201",
+        "fid": 355,
+        "attributes": {
+          "BLOCK": "LWLDB",
+          "LAYER": "S-BAUM"
+        },
+        "kind": "tree",
+        "group": "Trees",
+        "status": "unresolved",
+        "confidence": "unresolved",
+        "visible": true,
+        "geometry_source": "municipal_survey",
+        "height_source": "unresolved",
+        "decision": {},
+        "base_m": 577.4291783935133,
+        "samples": {
+          "n": 38,
+          "min": -0.00390625,
+          "p10": 0.005084228515625001,
+          "median": 0.011444091796875,
+          "p75": 0.0146331787109375,
+          "p90": 0.017291259765625015,
+          "p95": 0.024343872070312498,
+          "max": 0.026123046875,
+          "radius_m": 1.75,
+          "clipped": false
+        },
+        "reason": "Weak or missing canopy return"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "symbpkt1_381",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          77773.43609999958,
+          235889.5251000002
+        ]
+      },
+      "properties": {
+        "id": "symbpkt1_381",
+        "layer": "symbpkt1_2324391_20261201",
+        "fid": 381,
+        "attributes": {
+          "BLOCK": "LWLDB",
+          "LAYER": "S-BAUM"
+        },
+        "kind": "tree",
+        "group": "Trees",
+        "status": "provisional",
+        "confidence": "low",
+        "visible": true,
+        "geometry_source": "municipal_survey",
+        "height_source": "raster_estimate",
+        "decision": {
+          "diameter_m": 5,
+          "provenance": "raster_estimate",
+          "reference_photos": [
+            "Steinbockweg_road_2.png",
+            "Steincbockweg_road_4.png"
+          ],
+          "notes": "Approximate crown span from raster patch. Street views for context only."
+        },
+        "diameter_m": 5,
+        "provenance": "raster_estimate",
+        "reference_photos": [
+          "Steinbockweg_road_2.png",
+          "Steincbockweg_road_4.png"
+        ],
+        "notes": "Approximate crown span from raster patch. Street views for context only.",
+        "base_m": 577.6417292480419,
+        "samples": {
+          "n": 77,
+          "min": 3.54156494140625,
+          "p10": 5.1313232421875,
+          "median": 7.88177490234375,
+          "p75": 8.4112548828125,
+          "p90": 8.6668212890625,
+          "p95": 8.73267822265625,
+          "max": 9.0745849609375,
+          "radius_m": 2.5,
+          "clipped": false
+        },
+        "height_m": 8.6668212890625
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "symbpkt1_382",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          77766.50810000021,
+          235867.98409999907
+        ]
+      },
+      "properties": {
+        "id": "symbpkt1_382",
+        "layer": "symbpkt1_2324391_20261201",
+        "fid": 382,
+        "attributes": {
+          "BLOCK": "LWLDB",
+          "LAYER": "S-BAUM"
+        },
+        "kind": "tree",
+        "group": "Trees",
+        "status": "provisional",
+        "confidence": "low",
+        "visible": true,
+        "geometry_source": "municipal_survey",
+        "height_source": "raster_estimate",
+        "decision": {
+          "diameter_m": 3,
+          "provenance": "raster_estimate",
+          "reference_photos": [
+            "Steinbockweg_road_2.png",
+            "Steincbockweg_road_4.png"
+          ],
+          "notes": "Approximate crown span from raster patch. Street views for context only."
+        },
+        "diameter_m": 3,
+        "provenance": "raster_estimate",
+        "reference_photos": [
+          "Steinbockweg_road_2.png",
+          "Steincbockweg_road_4.png"
+        ],
+        "notes": "Approximate crown span from raster patch. Street views for context only.",
+        "base_m": 577.7513595092499,
+        "samples": {
+          "n": 27,
+          "min": 2.65118408203125,
+          "p10": 3.413134765625,
+          "median": 4.224853515625,
+          "p75": 4.969207763671875,
+          "p90": 5.170971679687501,
+          "p95": 5.4082763671875,
+          "max": 5.59832763671875,
+          "radius_m": 1.5,
+          "clipped": false
+        },
+        "height_m": 5.170971679687501
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "canopy_court_north",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          77770.8,
+          235977.8
+        ]
+      },
+      "properties": {
+        "id": "canopy_court_north",
+        "kind": "canopy",
+        "group": "Vegetation_Areas",
+        "status": "provisional",
+        "confidence": "low",
+        "visible": true,
+        "geometry_source": "raster_estimate",
+        "height_source": "raster_estimate",
+        "decision": {
+          "xy_m": [
+            77770.8,
+            235977.8
+          ],
+          "diameter_m": 9,
+          "provenance": "raster_estimate",
+          "status": "provisional",
+          "reference_photos": [
+            "Steinblockweg_tilted_3.png",
+            "Steinbockweg_tilted_2.png",
+            "WhatsApp Image 2026-10-23 at 14.40.15.jpeg"
+          ],
+          "notes": "Approximate patch centre and width read from 2020 height map with 2025 orthophoto context. Individual stems unresolved."
+        },
+        "xy_m": [
+          77770.8,
+          235977.8
+        ],
+        "diameter_m": 9,
+        "provenance": "raster_estimate",
+        "reference_photos": [
+          "Steinblockweg_tilted_3.png",
+          "Steinbockweg_tilted_2.png",
+          "WhatsApp Image 2026-10-23 at 14.40.15.jpeg"
+        ],
+        "notes": "Approximate patch centre and width read from 2020 height map with 2025 orthophoto context. Individual stems unresolved.",
+        "base_m": 576.8680175781253,
+        "samples": {
+          "n": 116,
+          "min": 7.775390625,
+          "p10": 9.399383544921875,
+          "median": 11.270111083984375,
+          "p75": 12.388107299804688,
+          "p90": 12.936187744140625,
+          "p95": 13.112106323242188,
+          "max": 13.239501953125,
+          "radius_m": 3.0,
+          "clipped": false
+        },
+        "height_m": 12.936187744140625
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "canopy_garden",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          77773.6,
+          235969
+        ]
+      },
+      "properties": {
+        "id": "canopy_garden",
+        "kind": "canopy",
+        "group": "Vegetation_Areas",
+        "status": "provisional",
+        "confidence": "low",
+        "visible": true,
+        "geometry_source": "raster_estimate",
+        "height_source": "raster_estimate",
+        "decision": {
+          "xy_m": [
+            77773.6,
+            235969
+          ],
+          "diameter_m": 6,
+          "provenance": "raster_estimate",
+          "status": "provisional",
+          "reference_photos": [
+            "Steinblockweg_tilted_3.png",
+            "Steinbockweg_tilted_2.png",
+            "WhatsApp Image 2026-10-23 at 14.40.15.jpeg"
+          ],
+          "notes": "Approximate patch centre and width read from 2020 height map with 2025 orthophoto context. Individual stems unresolved."
+        },
+        "xy_m": [
+          77773.6,
+          235969
+        ],
+        "diameter_m": 6,
+        "provenance": "raster_estimate",
+        "reference_photos": [
+          "Steinblockweg_tilted_3.png",
+          "Steinbockweg_tilted_2.png",
+          "WhatsApp Image 2026-10-23 at 14.40.15.jpeg"
+        ],
+        "notes": "Approximate patch centre and width read from 2020 height map with 2025 orthophoto context. Individual stems unresolved.",
+        "base_m": 577.0624755859372,
+        "samples": {
+          "n": 110,
+          "min": 0.4232177734375,
+          "p10": 4.844915771484375,
+          "median": 6.781097412109375,
+          "p75": 7.4877777099609375,
+          "p90": 7.87052001953125,
+          "p95": 7.926174926757812,
+          "max": 8.49395751953125,
+          "radius_m": 3.0,
+          "clipped": false
+        },
+        "height_m": 7.87052001953125
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "canopy_court_south",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          77767.6,
+          235951.5
+        ]
+      },
+      "properties": {
+        "id": "canopy_court_south",
+        "kind": "canopy",
+        "group": "Vegetation_Areas",
+        "status": "provisional",
+        "confidence": "low",
+        "visible": true,
+        "geometry_source": "raster_estimate",
+        "height_source": "raster_estimate",
+        "decision": {
+          "xy_m": [
+            77767.6,
+            235951.5
+          ],
+          "diameter_m": 8,
+          "provenance": "raster_estimate",
+          "status": "provisional",
+          "reference_photos": [
+            "Steinblockweg_tilted_3.png",
+            "Steinbockweg_tilted_2.png",
+            "WhatsApp Image 2026-10-23 at 14.40.15.jpeg"
+          ],
+          "notes": "Approximate patch centre and width read from 2020 height map with 2025 orthophoto context. Individual stems unresolved."
+        },
+        "xy_m": [
+          77767.6,
+          235951.5
+        ],
+        "diameter_m": 8,
+        "provenance": "raster_estimate",
+        "reference_photos": [
+          "Steinblockweg_tilted_3.png",
+          "Steinbockweg_tilted_2.png",
+          "WhatsApp Image 2026-10-23 at 14.40.15.jpeg"
+        ],
+        "notes": "Approximate patch centre and width read from 2020 height map with 2025 orthophoto context. Individual stems unresolved.",
+        "base_m": 577.4113891601567,
+        "samples": {
+          "n": 110,
+          "min": 3.12335205078125,
+          "p10": 4.7982666015625,
+          "median": 6.41607666015625,
+          "p75": 6.73797607421875,
+          "p90": 7.0367370605468755,
+          "p95": 7.245587158203125,
+          "max": 7.88916015625,
+          "radius_m": 3.0,
+          "clipped": false
+        },
+        "height_m": 7.0367370605468755
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "canopy_court_corner",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          77767.6,
+          235945.5
+        ]
+      },
+      "properties": {
+        "id": "canopy_court_corner",
+        "kind": "canopy",
+        "group": "Vegetation_Areas",
+        "status": "provisional",
+        "confidence": "low",
+        "visible": true,
+        "geometry_source": "raster_estimate",
+        "height_source": "raster_estimate",
+        "decision": {
+          "xy_m": [
+            77767.6,
+            235945.5
+          ],
+          "diameter_m": 5,
+          "provenance": "raster_estimate",
+          "status": "provisional",
+          "reference_photos": [
+            "Steinblockweg_tilted_3.png",
+            "Steinbockweg_tilted_2.png",
+            "WhatsApp Image 2026-10-23 at 14.40.15.jpeg"
+          ],
+          "notes": "Approximate patch centre and width read from 2020 height map with 2025 orthophoto context. Individual stems unresolved."
+        },
+        "xy_m": [
+          77767.6,
+          235945.5
+        ],
+        "diameter_m": 5,
+        "provenance": "raster_estimate",
+        "reference_photos": [
+          "Steinblockweg_tilted_3.png",
+          "Steinbockweg_tilted_2.png",
+          "WhatsApp Image 2026-10-23 at 14.40.15.jpeg"
+        ],
+        "notes": "Approximate patch centre and width read from 2020 height map with 2025 orthophoto context. Individual stems unresolved.",
+        "base_m": 577.2508178710935,
+        "samples": {
+          "n": 76,
+          "min": 0.4163818359375,
+          "p10": 3.3497314453125,
+          "median": 6.2149658203125,
+          "p75": 7.109588623046875,
+          "p90": 7.93243408203125,
+          "p95": 8.069137573242188,
+          "max": 8.52069091796875,
+          "radius_m": 2.5,
+          "clipped": false
+        },
+        "height_m": 7.93243408203125
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "canopy_park_west",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          77718,
+          235944
+        ]
+      },
+      "properties": {
+        "id": "canopy_park_west",
+        "kind": "canopy",
+        "group": "Vegetation_Areas",
+        "status": "provisional",
+        "confidence": "low",
+        "visible": true,
+        "geometry_source": "raster_estimate",
+        "height_source": "raster_estimate",
+        "decision": {
+          "xy_m": [
+            77718,
+            235944
+          ],
+          "diameter_m": 10,
+          "provenance": "raster_estimate",
+          "status": "provisional",
+          "reference_photos": [
+            "Steinblockweg_tilted_3.png",
+            "Steinbockweg_tilted_2.png",
+            "WhatsApp Image 2026-10-23 at 14.40.15.jpeg"
+          ],
+          "notes": "Approximate patch centre and width read from 2020 height map with 2025 orthophoto context. Individual stems unresolved."
+        },
+        "xy_m": [
+          77718,
+          235944
+        ],
+        "diameter_m": 10,
+        "provenance": "raster_estimate",
+        "reference_photos": [
+          "Steinblockweg_tilted_3.png",
+          "Steinbockweg_tilted_2.png",
+          "WhatsApp Image 2026-10-23 at 14.40.15.jpeg"
+        ],
+        "notes": "Approximate patch centre and width read from 2020 height map with 2025 orthophoto context. Individual stems unresolved.",
+        "base_m": 576.9457397460938,
+        "samples": {
+          "n": 85,
+          "min": 7.1505126953125,
+          "p10": 13.60123291015625,
+          "median": 15.70257568359375,
+          "p75": 16.8255615234375,
+          "p90": 17.17396240234375,
+          "p95": 17.456689453125,
+          "max": 18.01605224609375,
+          "radius_m": 3.0,
+          "clipped": true
+        },
+        "height_m": 17.17396240234375
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "canopy_park_centre",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          77749.3,
+          235939.5
+        ]
+      },
+      "properties": {
+        "id": "canopy_park_centre",
+        "kind": "canopy",
+        "group": "Vegetation_Areas",
+        "status": "provisional",
+        "confidence": "low",
+        "visible": true,
+        "geometry_source": "raster_estimate",
+        "height_source": "raster_estimate",
+        "decision": {
+          "xy_m": [
+            77749.3,
+            235939.5
+          ],
+          "diameter_m": 5,
+          "provenance": "raster_estimate",
+          "status": "provisional",
+          "reference_photos": [
+            "Steinblockweg_tilted_3.png",
+            "Steinbockweg_tilted_2.png",
+            "WhatsApp Image 2026-10-23 at 14.40.15.jpeg"
+          ],
+          "notes": "Approximate patch centre and width read from 2020 height map with 2025 orthophoto context. Individual stems unresolved."
+        },
+        "xy_m": [
+          77749.3,
+          235939.5
+        ],
+        "diameter_m": 5,
+        "provenance": "raster_estimate",
+        "reference_photos": [
+          "Steinblockweg_tilted_3.png",
+          "Steinbockweg_tilted_2.png",
+          "WhatsApp Image 2026-10-23 at 14.40.15.jpeg"
+        ],
+        "notes": "Approximate patch centre and width read from 2020 height map with 2025 orthophoto context. Individual stems unresolved.",
+        "base_m": 577.0761840820314,
+        "samples": {
+          "n": 76,
+          "min": 3.841796875,
+          "p10": 5.8345947265625,
+          "median": 7.990020751953125,
+          "p75": 9.978012084960938,
+          "p90": 10.777984619140625,
+          "p95": 12.064849853515625,
+          "max": 12.2978515625,
+          "radius_m": 2.5,
+          "clipped": false
+        },
+        "height_m": 10.777984619140625
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "canopy_park_mid",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          77743.7,
+          235930.2
+        ]
+      },
+      "properties": {
+        "id": "canopy_park_mid",
+        "kind": "canopy",
+        "group": "Vegetation_Areas",
+        "status": "provisional",
+        "confidence": "low",
+        "visible": true,
+        "geometry_source": "raster_estimate",
+        "height_source": "raster_estimate",
+        "decision": {
+          "xy_m": [
+            77743.7,
+            235930.2
+          ],
+          "diameter_m": 6,
+          "provenance": "raster_estimate",
+          "status": "provisional",
+          "reference_photos": [
+            "Steinblockweg_tilted_3.png",
+            "Steinbockweg_tilted_2.png",
+            "WhatsApp Image 2026-10-23 at 14.40.15.jpeg"
+          ],
+          "notes": "Approximate patch centre and width read from 2020 height map with 2025 orthophoto context. Individual stems unresolved."
+        },
+        "xy_m": [
+          77743.7,
+          235930.2
+        ],
+        "diameter_m": 6,
+        "provenance": "raster_estimate",
+        "reference_photos": [
+          "Steinblockweg_tilted_3.png",
+          "Steinbockweg_tilted_2.png",
+          "WhatsApp Image 2026-10-23 at 14.40.15.jpeg"
+        ],
+        "notes": "Approximate patch centre and width read from 2020 height map with 2025 orthophoto context. Individual stems unresolved.",
+        "base_m": 577.07001953125,
+        "samples": {
+          "n": 116,
+          "min": 3.56842041015625,
+          "p10": 7.105987548828125,
+          "median": 13.20709228515625,
+          "p75": 14.864456176757812,
+          "p90": 16.33966064453125,
+          "p95": 18.3626708984375,
+          "max": 19.05340576171875,
+          "radius_m": 3.0,
+          "clipped": false
+        },
+        "height_m": 16.33966064453125
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "canopy_park_group",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          77729.2,
+          235920
+        ]
+      },
+      "properties": {
+        "id": "canopy_park_group",
+        "kind": "canopy",
+        "group": "Vegetation_Areas",
+        "status": "provisional",
+        "confidence": "low",
+        "visible": true,
+        "geometry_source": "raster_estimate",
+        "height_source": "raster_estimate",
+        "decision": {
+          "xy_m": [
+            77729.2,
+            235920
+          ],
+          "diameter_m": 12,
+          "provenance": "raster_estimate",
+          "status": "provisional",
+          "reference_photos": [
+            "Steinblockweg_tilted_3.png",
+            "Steinbockweg_tilted_2.png",
+            "WhatsApp Image 2026-10-23 at 14.40.15.jpeg"
+          ],
+          "notes": "Approximate patch centre and width read from 2020 height map with 2025 orthophoto context. Individual stems unresolved."
+        },
+        "xy_m": [
+          77729.2,
+          235920
+        ],
+        "diameter_m": 12,
+        "provenance": "raster_estimate",
+        "reference_photos": [
+          "Steinblockweg_tilted_3.png",
+          "Steinbockweg_tilted_2.png",
+          "WhatsApp Image 2026-10-23 at 14.40.15.jpeg"
+        ],
+        "notes": "Approximate patch centre and width read from 2020 height map with 2025 orthophoto context. Individual stems unresolved.",
+        "base_m": 577.103955078125,
+        "samples": {
+          "n": 110,
+          "min": 7.326416015625,
+          "p10": 9.703045654296876,
+          "median": 11.28863525390625,
+          "p75": 12.207290649414062,
+          "p90": 13.09559326171875,
+          "p95": 13.3834228515625,
+          "max": 14.14544677734375,
+          "radius_m": 3.0,
+          "clipped": false
+        },
+        "height_m": 13.09559326171875
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "canopy_park_east",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          77739.8,
+          235918.8
+        ]
+      },
+      "properties": {
+        "id": "canopy_park_east",
+        "kind": "canopy",
+        "group": "Vegetation_Areas",
+        "status": "provisional",
+        "confidence": "low",
+        "visible": true,
+        "geometry_source": "raster_estimate",
+        "height_source": "raster_estimate",
+        "decision": {
+          "xy_m": [
+            77739.8,
+            235918.8
+          ],
+          "diameter_m": 7,
+          "provenance": "raster_estimate",
+          "status": "provisional",
+          "reference_photos": [
+            "Steinblockweg_tilted_3.png",
+            "Steinbockweg_tilted_2.png",
+            "WhatsApp Image 2026-10-23 at 14.40.15.jpeg"
+          ],
+          "notes": "Approximate patch centre and width read from 2020 height map with 2025 orthophoto context. Individual stems unresolved."
+        },
+        "xy_m": [
+          77739.8,
+          235918.8
+        ],
+        "diameter_m": 7,
+        "provenance": "raster_estimate",
+        "reference_photos": [
+          "Steinblockweg_tilted_3.png",
+          "Steinbockweg_tilted_2.png",
+          "WhatsApp Image 2026-10-23 at 14.40.15.jpeg"
+        ],
+        "notes": "Approximate patch centre and width read from 2020 height map with 2025 orthophoto context. Individual stems unresolved.",
+        "base_m": 577.0351318359376,
+        "samples": {
+          "n": 116,
+          "min": 5.7501220703125,
+          "p10": 9.033111572265625,
+          "median": 11.09454345703125,
+          "p75": 12.573104858398438,
+          "p90": 13.056549072265625,
+          "p95": 13.798110961914062,
+          "max": 15.65093994140625,
+          "radius_m": 3.0,
+          "clipped": false
+        },
+        "height_m": 13.056549072265625
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "canopy_edge_north",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          77755,
+          235928.7
+        ]
+      },
+      "properties": {
+        "id": "canopy_edge_north",
+        "kind": "canopy",
+        "group": "Vegetation_Areas",
+        "status": "provisional",
+        "confidence": "low",
+        "visible": true,
+        "geometry_source": "raster_estimate",
+        "height_source": "raster_estimate",
+        "decision": {
+          "xy_m": [
+            77755,
+            235928.7
+          ],
+          "diameter_m": 9,
+          "provenance": "raster_estimate",
+          "status": "provisional",
+          "reference_photos": [
+            "Steinblockweg_tilted_3.png",
+            "Steinbockweg_tilted_2.png",
+            "WhatsApp Image 2026-10-23 at 14.40.15.jpeg"
+          ],
+          "notes": "Approximate patch centre and width read from 2020 height map with 2025 orthophoto context. Individual stems unresolved."
+        },
+        "xy_m": [
+          77755,
+          235928.7
+        ],
+        "diameter_m": 9,
+        "provenance": "raster_estimate",
+        "reference_photos": [
+          "Steinblockweg_tilted_3.png",
+          "Steinbockweg_tilted_2.png",
+          "WhatsApp Image 2026-10-23 at 14.40.15.jpeg"
+        ],
+        "notes": "Approximate patch centre and width read from 2020 height map with 2025 orthophoto context. Individual stems unresolved.",
+        "base_m": 577.1230957031248,
+        "samples": {
+          "n": 110,
+          "min": 7.6485595703125,
+          "p10": 9.1846435546875,
+          "median": 10.823944091796875,
+          "p75": 11.192306518554688,
+          "p90": 11.577838134765626,
+          "p95": 11.743533325195312,
+          "max": 12.12274169921875,
+          "radius_m": 3.0,
+          "clipped": false
+        },
+        "height_m": 11.577838134765626
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "canopy_edge_mid",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          77754.6,
+          235917.8
+        ]
+      },
+      "properties": {
+        "id": "canopy_edge_mid",
+        "kind": "canopy",
+        "group": "Vegetation_Areas",
+        "status": "provisional",
+        "confidence": "low",
+        "visible": true,
+        "geometry_source": "raster_estimate",
+        "height_source": "raster_estimate",
+        "decision": {
+          "xy_m": [
+            77754.6,
+            235917.8
+          ],
+          "diameter_m": 6,
+          "provenance": "raster_estimate",
+          "status": "provisional",
+          "reference_photos": [
+            "Steinblockweg_tilted_3.png",
+            "Steinbockweg_tilted_2.png",
+            "WhatsApp Image 2026-10-23 at 14.40.15.jpeg"
+          ],
+          "notes": "Approximate patch centre and width read from 2020 height map with 2025 orthophoto context. Individual stems unresolved."
+        },
+        "xy_m": [
+          77754.6,
+          235917.8
+        ],
+        "diameter_m": 6,
+        "provenance": "raster_estimate",
+        "reference_photos": [
+          "Steinblockweg_tilted_3.png",
+          "Steinbockweg_tilted_2.png",
+          "WhatsApp Image 2026-10-23 at 14.40.15.jpeg"
+        ],
+        "notes": "Approximate patch centre and width read from 2020 height map with 2025 orthophoto context. Individual stems unresolved.",
+        "base_m": 577.4538574218761,
+        "samples": {
+          "n": 114,
+          "min": 0.5589599609375,
+          "p10": 3.38792724609375,
+          "median": 7.864715576171875,
+          "p75": 9.537445068359375,
+          "p90": 10.484912109375001,
+          "p95": 10.88179931640625,
+          "max": 11.906494140625,
+          "radius_m": 3.0,
+          "clipped": false
+        },
+        "height_m": 10.484912109375001
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "canopy_edge_centre",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          77749.2,
+          235908
+        ]
+      },
+      "properties": {
+        "id": "canopy_edge_centre",
+        "kind": "canopy",
+        "group": "Vegetation_Areas",
+        "status": "provisional",
+        "confidence": "low",
+        "visible": true,
+        "geometry_source": "raster_estimate",
+        "height_source": "raster_estimate",
+        "decision": {
+          "xy_m": [
+            77749.2,
+            235908
+          ],
+          "diameter_m": 6,
+          "provenance": "raster_estimate",
+          "status": "provisional",
+          "reference_photos": [
+            "Steinblockweg_tilted_3.png",
+            "Steinbockweg_tilted_2.png",
+            "WhatsApp Image 2026-10-23 at 14.40.15.jpeg"
+          ],
+          "notes": "Approximate patch centre and width read from 2020 height map with 2025 orthophoto context. Individual stems unresolved."
+        },
+        "xy_m": [
+          77749.2,
+          235908
+        ],
+        "diameter_m": 6,
+        "provenance": "raster_estimate",
+        "reference_photos": [
+          "Steinblockweg_tilted_3.png",
+          "Steinbockweg_tilted_2.png",
+          "WhatsApp Image 2026-10-23 at 14.40.15.jpeg"
+        ],
+        "notes": "Approximate patch centre and width read from 2020 height map with 2025 orthophoto context. Individual stems unresolved.",
+        "base_m": 577.1908935546874,
+        "samples": {
+          "n": 110,
+          "min": 5.4658203125,
+          "p10": 6.661328125,
+          "median": 10.434844970703125,
+          "p75": 12.157546997070312,
+          "p90": 12.854364013671876,
+          "p95": 13.39091796875,
+          "max": 13.71209716796875,
+          "radius_m": 3.0,
+          "clipped": false
+        },
+        "height_m": 12.854364013671876
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "canopy_edge_south",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          77742.6,
+          235892.3
+        ]
+      },
+      "properties": {
+        "id": "canopy_edge_south",
+        "kind": "canopy",
+        "group": "Vegetation_Areas",
+        "status": "provisional",
+        "confidence": "low",
+        "visible": true,
+        "geometry_source": "raster_estimate",
+        "height_source": "raster_estimate",
+        "decision": {
+          "xy_m": [
+            77742.6,
+            235892.3
+          ],
+          "diameter_m": 10,
+          "provenance": "raster_estimate",
+          "status": "provisional",
+          "reference_photos": [
+            "Steinblockweg_tilted_3.png",
+            "Steinbockweg_tilted_2.png",
+            "WhatsApp Image 2026-10-23 at 14.40.15.jpeg"
+          ],
+          "notes": "Approximate patch centre and width read from 2020 height map with 2025 orthophoto context. Individual stems unresolved."
+        },
+        "xy_m": [
+          77742.6,
+          235892.3
+        ],
+        "diameter_m": 10,
+        "provenance": "raster_estimate",
+        "reference_photos": [
+          "Steinblockweg_tilted_3.png",
+          "Steinbockweg_tilted_2.png",
+          "WhatsApp Image 2026-10-23 at 14.40.15.jpeg"
+        ],
+        "notes": "Approximate patch centre and width read from 2020 height map with 2025 orthophoto context. Individual stems unresolved.",
+        "base_m": 577.1490966796882,
+        "samples": {
+          "n": 114,
+          "min": 9.1697998046875,
+          "p10": 10.062469482421875,
+          "median": 11.2601318359375,
+          "p75": 11.554229736328125,
+          "p90": 11.637945556640625,
+          "p95": 11.710830688476562,
+          "max": 11.83026123046875,
+          "radius_m": 3.0,
+          "clipped": false
+        },
+        "height_m": 11.637945556640625
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "canopy_edge_tip",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          77744.8,
+          235882
+        ]
+      },
+      "properties": {
+        "id": "canopy_edge_tip",
+        "kind": "canopy",
+        "group": "Vegetation_Areas",
+        "status": "provisional",
+        "confidence": "low",
+        "visible": true,
+        "geometry_source": "raster_estimate",
+        "height_source": "raster_estimate",
+        "decision": {
+          "xy_m": [
+            77744.8,
+            235882
+          ],
+          "diameter_m": 6,
+          "provenance": "raster_estimate",
+          "status": "provisional",
+          "reference_photos": [
+            "Steinblockweg_tilted_3.png",
+            "Steinbockweg_tilted_2.png",
+            "WhatsApp Image 2026-10-23 at 14.40.15.jpeg"
+          ],
+          "notes": "Approximate patch centre and width read from 2020 height map with 2025 orthophoto context. Individual stems unresolved."
+        },
+        "xy_m": [
+          77744.8,
+          235882
+        ],
+        "diameter_m": 6,
+        "provenance": "raster_estimate",
+        "reference_photos": [
+          "Steinblockweg_tilted_3.png",
+          "Steinbockweg_tilted_2.png",
+          "WhatsApp Image 2026-10-23 at 14.40.15.jpeg"
+        ],
+        "notes": "Approximate patch centre and width read from 2020 height map with 2025 orthophoto context. Individual stems unresolved.",
+        "base_m": 577.4357055664062,
+        "samples": {
+          "n": 110,
+          "min": 3.32110595703125,
+          "p10": 5.426385498046875,
+          "median": 7.02435302734375,
+          "p75": 7.331787109375,
+          "p90": 7.56649169921875,
+          "p95": 7.704144287109375,
+          "max": 8.41571044921875,
+          "radius_m": 3.0,
+          "clipped": false
+        },
+        "height_m": 7.56649169921875
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "canopy_south_belt",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          77759.7,
+          235875.8
+        ]
+      },
+      "properties": {
+        "id": "canopy_south_belt",
+        "kind": "canopy",
+        "group": "Vegetation_Areas",
+        "status": "provisional",
+        "confidence": "low",
+        "visible": true,
+        "geometry_source": "raster_estimate",
+        "height_source": "raster_estimate",
+        "decision": {
+          "xy_m": [
+            77759.7,
+            235875.8
+          ],
+          "diameter_m": 5,
+          "provenance": "raster_estimate",
+          "status": "provisional",
+          "reference_photos": [
+            "Steinblockweg_tilted_3.png",
+            "Steinbockweg_tilted_2.png",
+            "WhatsApp Image 2026-10-23 at 14.40.15.jpeg"
+          ],
+          "notes": "Approximate patch centre and width read from 2020 height map with 2025 orthophoto context. Individual stems unresolved."
+        },
+        "xy_m": [
+          77759.7,
+          235875.8
+        ],
+        "diameter_m": 5,
+        "provenance": "raster_estimate",
+        "reference_photos": [
+          "Steinblockweg_tilted_3.png",
+          "Steinbockweg_tilted_2.png",
+          "WhatsApp Image 2026-10-23 at 14.40.15.jpeg"
+        ],
+        "notes": "Approximate patch centre and width read from 2020 height map with 2025 orthophoto context. Individual stems unresolved.",
+        "base_m": 577.5990478515627,
+        "samples": {
+          "n": 79,
+          "min": 2.12310791015625,
+          "p10": 5.30914306640625,
+          "median": 7.42626953125,
+          "p75": 8.15283203125,
+          "p90": 10.216015625,
+          "p95": 10.689984130859376,
+          "max": 11.0845947265625,
+          "radius_m": 2.5,
+          "clipped": false
+        },
+        "height_m": 10.216015625
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "canopy_road_south",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          77772.1,
+          235912
+        ]
+      },
+      "properties": {
+        "id": "canopy_road_south",
+        "kind": "canopy",
+        "group": "Vegetation_Areas",
+        "status": "provisional",
+        "confidence": "low",
+        "visible": true,
+        "geometry_source": "raster_estimate",
+        "height_source": "raster_estimate",
+        "decision": {
+          "xy_m": [
+            77772.1,
+            235912
+          ],
+          "diameter_m": 5,
+          "provenance": "raster_estimate",
+          "status": "provisional",
+          "reference_photos": [
+            "Steinbockweg_road_3.png",
+            "Steinbockweg_topview.png"
+          ],
+          "notes": "Approximate patch centre and width read from 2020 height map with 2025 orthophoto context. Individual stems unresolved."
+        },
+        "xy_m": [
+          77772.1,
+          235912
+        ],
+        "diameter_m": 5,
+        "provenance": "raster_estimate",
+        "reference_photos": [
+          "Steinbockweg_road_3.png",
+          "Steinbockweg_topview.png"
+        ],
+        "notes": "Approximate patch centre and width read from 2020 height map with 2025 orthophoto context. Individual stems unresolved.",
+        "base_m": 577.4106933593748,
+        "samples": {
+          "n": 76,
+          "min": 0.00897216796875,
+          "p10": 0.02392578125,
+          "median": 3.25311279296875,
+          "p75": 4.057525634765625,
+          "p90": 4.438446044921875,
+          "p95": 4.480010986328125,
+          "max": 5.0548095703125,
+          "radius_m": 2.5,
+          "clipped": false
+        },
+        "height_m": 4.438446044921875
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "canopy_road_mid",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          77772.4,
+          235921
+        ]
+      },
+      "properties": {
+        "id": "canopy_road_mid",
+        "kind": "canopy",
+        "group": "Vegetation_Areas",
+        "status": "provisional",
+        "confidence": "low",
+        "visible": true,
+        "geometry_source": "raster_estimate",
+        "height_source": "raster_estimate",
+        "decision": {
+          "xy_m": [
+            77772.4,
+            235921
+          ],
+          "diameter_m": 7,
+          "provenance": "raster_estimate",
+          "status": "provisional",
+          "reference_photos": [
+            "Steinbockweg_road_3.png",
+            "Steinbockweg_topview.png"
+          ],
+          "notes": "Approximate patch centre and width read from 2020 height map with 2025 orthophoto context. Individual stems unresolved."
+        },
+        "xy_m": [
+          77772.4,
+          235921
+        ],
+        "diameter_m": 7,
+        "provenance": "raster_estimate",
+        "reference_photos": [
+          "Steinbockweg_road_3.png",
+          "Steinbockweg_topview.png"
+        ],
+        "notes": "Approximate patch centre and width read from 2020 height map with 2025 orthophoto context. Individual stems unresolved.",
+        "base_m": 577.323400878906,
+        "samples": {
+          "n": 110,
+          "min": 3.03656005859375,
+          "p10": 4.412872314453125,
+          "median": 5.37835693359375,
+          "p75": 5.803955078125,
+          "p90": 6.23011474609375,
+          "p95": 6.438809204101562,
+          "max": 6.99383544921875,
+          "radius_m": 3.0,
+          "clipped": false
+        },
+        "height_m": 6.23011474609375
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "canopy_road_upper",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          77776,
+          235929
+        ]
+      },
+      "properties": {
+        "id": "canopy_road_upper",
+        "kind": "canopy",
+        "group": "Vegetation_Areas",
+        "status": "provisional",
+        "confidence": "low",
+        "visible": true,
+        "geometry_source": "raster_estimate",
+        "height_source": "raster_estimate",
+        "decision": {
+          "xy_m": [
+            77776,
+            235929
+          ],
+          "diameter_m": 7,
+          "provenance": "raster_estimate",
+          "status": "provisional",
+          "reference_photos": [
+            "Steinbockweg_road_3.png",
+            "Steinbockweg_topview.png"
+          ],
+          "notes": "Approximate patch centre and width read from 2020 height map with 2025 orthophoto context. Individual stems unresolved."
+        },
+        "xy_m": [
+          77776,
+          235929
+        ],
+        "diameter_m": 7,
+        "provenance": "raster_estimate",
+        "reference_photos": [
+          "Steinbockweg_road_3.png",
+          "Steinbockweg_topview.png"
+        ],
+        "notes": "Approximate patch centre and width read from 2020 height map with 2025 orthophoto context. Individual stems unresolved.",
+        "base_m": 577.26416015625,
+        "samples": {
+          "n": 113,
+          "min": 0.9072265625,
+          "p10": 3.93026123046875,
+          "median": 5.11224365234375,
+          "p75": 5.70892333984375,
+          "p90": 6.16734619140625,
+          "p95": 6.2442138671875,
+          "max": 6.9859619140625,
+          "radius_m": 3.0,
+          "clipped": false
+        },
+        "height_m": 6.16734619140625
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "canopy_road_north",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          77777.6,
+          235933.5
+        ]
+      },
+      "properties": {
+        "id": "canopy_road_north",
+        "kind": "canopy",
+        "group": "Vegetation_Areas",
+        "status": "provisional",
+        "confidence": "low",
+        "visible": true,
+        "geometry_source": "raster_estimate",
+        "height_source": "raster_estimate",
+        "decision": {
+          "xy_m": [
+            77777.6,
+            235933.5
+          ],
+          "diameter_m": 5,
+          "provenance": "raster_estimate",
+          "status": "provisional",
+          "reference_photos": [
+            "Steinbockweg_road_3.png",
+            "Steinbockweg_topview.png"
+          ],
+          "notes": "Approximate patch centre and width read from 2020 height map with 2025 orthophoto context. Individual stems unresolved."
+        },
+        "xy_m": [
+          77777.6,
+          235933.5
+        ],
+        "diameter_m": 5,
+        "provenance": "raster_estimate",
+        "reference_photos": [
+          "Steinbockweg_road_3.png",
+          "Steinbockweg_topview.png"
+        ],
+        "notes": "Approximate patch centre and width read from 2020 height map with 2025 orthophoto context. Individual stems unresolved.",
+        "base_m": 577.2716796874998,
+        "samples": {
+          "n": 76,
+          "min": 3.95648193359375,
+          "p10": 5.2392578125,
+          "median": 6.5599365234375,
+          "p75": 8.024932861328125,
+          "p90": 8.641815185546875,
+          "p95": 8.88385009765625,
+          "max": 9.45452880859375,
+          "radius_m": 2.5,
+          "clipped": false
+        },
+        "height_m": 8.641815185546875
+      }
+    }
+  ]
+}

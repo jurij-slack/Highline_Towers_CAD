@@ -25,8 +25,8 @@ The straight AB separation remains 50.690882 m with −0.136908 m elevation chan
 
 The JSON drives the FreeCAD generator. The plate is a separate compound of five solids on each tower. The [reopened validation](installations/exports/fem2_permarig/validation_results.json) checks placement, mass property, total height, underside, connector alignment and the graph. The [262 nodes](installations/exports/fem2_permarig/structural_nodes.csv) and [498 elements](installations/exports/fem2_permarig/structural_elements.csv) retain 480 beam elements and 18 existing rigid references. The solver uses the existing base centre as a rigid master in the recessed model. The CAD graph remains usable with other restraints. The historical warnings about guy markers lacking legacy graph nodes remain valid. The FEM applies each resolved offset to the rotating top plate. Straight CAD rigging is schematic. The CAD close-ups hide terrain to show the recessed members.
 
-| Reopened installation | Bottom plate | Assembled foot |
-|---|---|---|
+| Reopened installation                                        | Bottom plate                                                          | Assembled foot                                          |
+| ------------------------------------------------------------ | --------------------------------------------------------------------- | ------------------------------------------------------- |
 | ![Site](installations/exports/fem2_permarig/axonometric.png) | ![Bottom plate](installations/exports/fem2_permarig/bottom_plate.png) | ![Foot](installations/exports/fem2_permarig/recess.png) |
 
 Imagery and elevation © Land Tirol, cadastre © BEV, CC BY 4.0. [Source information](geodata/README.md#provenance-and-reuse).

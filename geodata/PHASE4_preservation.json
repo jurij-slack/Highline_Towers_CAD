@@ -1,0 +1,67 @@
+{
+  "algorithm": "SHA-256 of sorted per-file sha256sum records, relative to project root. Every original file rechecked after generation.",
+  "manifest_sha256": "d210c8416c9a1298b3403e3a171de04187c78cc8286ed50b3207bc9401fd115b",
+  "files": 22216,
+  "identical": true,
+  "groups": {
+    "geodata/cad": {
+      "files": 1,
+      "manifest_sha256": "19ddd41f8a1c25de4a4d52386bb689be9dc592143b4af571d5c3ced1e26837e5"
+    },
+    "geodata/model_config.json": {
+      "files": 1,
+      "manifest_sha256": "52bedc2c9d09a957ad8deab6f639b3b5688500e72221c4d779f026d16fbbe8e1"
+    },
+    "geodata/processed": {
+      "files": 49,
+      "manifest_sha256": "05e95a474e31fc68e47da88764032f96f37152a2a0b37728aa927f5954abb3ee"
+    },
+    "geodata/raw": {
+      "files": 22058,
+      "manifest_sha256": "73a1a04b22787dbc35454a3182c9546d3982dbbc62b23ed17b3218b4eae67a86"
+    },
+    "geodata/reference_photos": {
+      "files": 13,
+      "manifest_sha256": "4828bdc38734160c65e1d818d96b87bf7aca3b2012ed3208339a1aca22e4f800"
+    },
+    "geodata/site_config.json": {
+      "files": 1,
+      "manifest_sha256": "27593837b1ee2e6b6d6cb8ab7c5032205d085f1587b1ab2d29b3db3d84f8e86d"
+    },
+    "installations/backups": {
+      "files": 2,
+      "manifest_sha256": "40ceead8341579b62362401e65cd7e6fc688687475cc97dd67a9523185d1ceea"
+    },
+    "installations/cad": {
+      "files": 2,
+      "manifest_sha256": "d5733150aed8d6f654cc3dd7e2f54c64f3b720e230fefeeef3a260cca0cc067f"
+    },
+    "installations/catalogue": {
+      "files": 1,
+      "manifest_sha256": "a3a430334b0ee7780e9ec9fda219f05f42916b5cb96b97b97ac2f96eec041084"
+    },
+    "installations/configurations": {
+      "files": 1,
+      "manifest_sha256": "cc40dffcbf1132d1bc9abd4a29ff076249bf2d71fe236bf353e5cd0155ba0f70"
+    },
+    "installations/exports": {
+      "files": 21,
+      "manifest_sha256": "ef844a7eaccbb23566c7b66652a82d91ac812a6b3acdac8b2fb29c9f7313a2c3"
+    },
+    "models": {
+      "files": 66,
+      "manifest_sha256": "d0f62dd8b868af5c567427bc5662cad582f77ee34eeaae5bbbfcab7b04ff3d58"
+    }
+  },
+  "sha256": {
+    "geodata/cad/Surroundings_1824.FCStd": "86ee0d2ddf47eef93d266410ee5c6a203dff587cfa5eff3d3e1c67efaaaeec72",
+    "geodata/cad/Property_1824.FCStd": "b7dd084e38b76c8d8a23296c74e832456c1cef93185e8f7c95617879c78f31fe",
+    "geodata/cad/Property_1824_with_surroundings.FCStd": "836a228f1930d860e925578278b6901210d8c2539dbd92cd7fc3ffcaaeac70d5",
+    "installations/cad/existing_permarig_with_surroundings.FCStd": "0c9b200ac4d4e9c5954f9646d0550e2facf5100950b80cf62ab57b2351e5c572",
+    "installations/cad/existing_permarig.FCStd": "4f7b251c02196bb3dfa1f7822bbff7e8b93ec6253de3e65edbf51a1e73378a03",
+    "models/models/Highline_Permarig.FCStd": "658e61094710d4208a03f4caac4f24ef8700802c8bc10c240ad7f6471fbdf4fd",
+    "installations/configurations/existing_permarig.json": "054cb8c36fd1b3ff359d3e780a388514a1450bb4f516e0b645a28b0b4c9e440d",
+    "geodata/surroundings_config.json": "ac848e07cfe41cb10aaa5074e69c46da851faf2ca8eaf3f19b5a69bf1342499b",
+    "geodata/processed/phase4/resolved_surroundings.json": "9d3b0728df9caa450db1ed642294419f4478e4271945dfcaba6787f92980f3ca"
+  }
+}

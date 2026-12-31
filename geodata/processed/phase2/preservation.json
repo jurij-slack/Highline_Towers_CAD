@@ -1,0 +1,31 @@
+{
+  "before": {
+    "legacy": {
+      "files": 66,
+      "sha256": "12271d004653a9a4d81fd5006e1eb75414a40b378291ebaf8db40b35286281aa"
+    },
+    "raw": {
+      "files": 22057,
+      "sha256": "345a9c795c3b724f3f012817e13607e69c4b0525fbd9f43c852552f0256016f2"
+    },
+    "phase1": {
+      "files": 35,
+      "sha256": "61cd55052d37a4ff907a39be8e9fd326768aa343b6b2532010047bfb9de786a9"
+    }
+  },
+  "after": {
+    "legacy": {
+      "files": 66,
+      "sha256": "12271d004653a9a4d81fd5006e1eb75414a40b378291ebaf8db40b35286281aa"
+    },
+    "raw": {
+      "files": 22057,
+      "sha256": "345a9c795c3b724f3f012817e13607e69c4b0525fbd9f43c852552f0256016f2"
+    },
+    "phase1": {
+      "files": 35,
+      "sha256": "61cd55052d37a4ff907a39be8e9fd326768aa343b6b2532010047bfb9de786a9"
+    }
+  },
+  "identical": true
+}

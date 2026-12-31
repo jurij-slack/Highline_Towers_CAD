@@ -1,0 +1,180 @@
+{
+  "freecad": [
+    "26",
+    "3",
+    "0"
+  ],
+  "documents": [
+    {
+      "file": "Surroundings_1824.FCStd",
+      "bytes": 513945,
+      "objects": 163,
+      "generation_s": 0.38629261199821485,
+      "reopen_s": 0.11844614100118633,
+      "uid": "13510dac-6832-4d1f-b31c-1fd49f4686bd",
+      "reopened": true,
+      "context": {
+        "objects": 154,
+        "counts": {
+          "building": 9,
+          "margin": 57,
+          "fence": 20,
+          "wall": 35,
+          "pole": 8,
+          "tree": 6,
+          "canopy": 19
+        },
+        "validated_snapshot": "faee3a025bca67f576667904db775f67cdd77334a4331df7e8a30d3c60079e27"
+      },
+      "validation_s": 1.3306720750006207
+    },
+    {
+      "file": "Property_1824_with_surroundings.FCStd",
+      "bytes": 6403089,
+      "objects": 183,
+      "generation_s": 3.1060950360006245,
+      "reopen_s": 0.7812989310004923,
+      "uid": "d41e55e7-576f-4b13-846a-fbf22b15a4bf",
+      "reopened": true,
+      "site": {
+        "buffers": {
+          "Orthophoto_Visualization": "bf53b943124622d13ca7789717f259d982dc9e853172a4db80b6ceda3849ac75",
+          "Above_Ground_Height_Reference": "63b1ca25d22c42e1d63a8600cf6491ae5d0ea0428e7d254cde8a3431bb09cac9",
+          "Boundary_Highlight": "8bb0b3b7e4fcebb7578355b48ef9d704b147323e16ae916dad4311bbb1208838",
+          "Surrounding_Parcel_Boundaries": "739a08c30efc16f2bc85ab2e966ed5112b7383600140bf0e6793bc08548bf358"
+        },
+        "terrain": {
+          "vertices": 57721,
+          "triangles": 114464,
+          "dimensions_mm": [
+            98000.0,
+            146000.0,
+            2432.67822265625
+          ],
+          "max_error_mm": 0.0,
+          "sha256": "21dbbb0f1544f4f0c5c83f01e38c52192f7771b6a663360c9c992b2947a03a33"
+        },
+        "surface": {
+          "vertices": 57721,
+          "triangles": 114464,
+          "dimensions_mm": [
+            98000.0,
+            146000.0,
+            19553.8935546875
+          ],
+          "max_error_mm": 0.0009765625,
+          "sha256": "d92747a9987701b23adafeb5f455504fdb55c08e035ff10cc14c7f0b4ab001ab"
+        },
+        "boundary_edges": 1096
+      },
+      "source_uid": "bd06763e-7789-40c1-bbce-048c28b447b1",
+      "context": {
+        "objects": 154,
+        "counts": {
+          "building": 9,
+          "margin": 57,
+          "fence": 20,
+          "wall": 35,
+          "pole": 8,
+          "tree": 6,
+          "canopy": 19
+        },
+        "validated_snapshot": "faee3a025bca67f576667904db775f67cdd77334a4331df7e8a30d3c60079e27"
+      },
+      "validation_s": 1.752124548998836,
+      "views": {
+        "method": "FreeCADGui / Coin / EGL offscreen",
+        "render_png_s": {
+          "complete": 0.5403053120026016,
+          "top": 0.1998265000001993,
+          "axonometric": 0.12592723100169678,
+          "buildings": 0.17700374799824203,
+          "vegetation": 0.2315090459997009,
+          "infrastructure": 0.15198792299997876
+        }
+      }
+    }
+  ],
+  "unresolved": {
+    "geb_188": "Insufficient ground or surface coverage",
+    "geb_244": "No convincing elevated majority",
+    "symbpkt1_354": "Weak or missing canopy return",
+    "symbpkt1_355": "Weak or missing canopy return"
+  },
+  "counts": {
+    "building": 9,
+    "margin": 57,
+    "fence": 20,
+    "wall": 35,
+    "pole": 8,
+    "tree": 6,
+    "canopy": 19
+  },
+  "geographic": {
+    "phase2": {
+      "terrain": {
+        "vertices": 57721,
+        "triangles": 114464,
+        "sample_max_error_mm": 0.0,
+        "min_normal_z": 0.7228831053137713,
+        "dimensions_m": [
+          98.0,
+          146.0,
+          2.43267822265625
+        ],
+        "elevation_m": [
+          576.5228881835938,
+          578.95556640625
+        ],
+        "interpolation_max_error_mm": 8.881215762812644e-09,
+        "round_trip_max_error_mm": 1.0477378964424133e-08
+      },
+      "surface": {
+        "vertices": 57721,
+        "triangles": 114464,
+        "sample_max_error_mm": 0.0,
+        "min_normal_z": 0.02616017114739851,
+        "dimensions_m": [
+          98.0,
+          146.0,
+          19.55389404296875
+        ],
+        "elevation_m": [
+          576.5531005859375,
+          596.1069946289062
+        ]
+      },
+      "boundary": {
+        "segments": 1096,
+        "area_m2": 1808.3138166831982,
+        "max_xy_error_m": 1.381569586379264e-11,
+        "max_z_error_mm": 9.29389898374211e-09,
+        "neighbour_parts": 15
+      },
+      "orthophoto": {
+        "width": 490,
+        "height": 730,
+        "max_uv_registration_m": 0.0
+      },
+      "difference": {
+        "negative_cells": 1219,
+        "range_m": [
+          -0.08843994140625,
+          19.05340576171875
+        ]
+      }
+    },
+    "vertices_checked": 10017,
+    "roundtrip_m": 0.0,
+    "positive_ATT2_minus_ground_m": {
+      "n": 269,
+      "min": -0.06319992672729313,
+      "p10": 0.02914240234715635,
+      "median": 0.07847065441421819,
+      "p75": 0.10736746828376909,
+      "p90": 0.1364556176699807,
+      "p95": 0.19196744626335657,
+      "max": 2.7748528808543824
+    }
+  }
+}
