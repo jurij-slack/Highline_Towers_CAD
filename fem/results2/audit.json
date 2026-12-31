@@ -1,0 +1,74 @@
+{
+  "maxima_and_counts": {
+    "states": 365,
+    "runs": 71,
+    "global_force_N": 1.5581093066430185e-05,
+    "global_moment_Nm": 0.0012615500018000603,
+    "free_component": 9.896260053210426e-06,
+    "updates": 12.0,
+    "guy_closure_m": 9.05663318439604e-12,
+    "line_force_N": 8.795495887170546e-09,
+    "line_closure_m": 2.1316282072803006e-14,
+    "target_error_N": 4.547473508864641e-13,
+    "reintegrated_force_N": 0.0,
+    "reintegrated_moment_Nm": 1.8189894035458565e-12,
+    "reintegrated_law_Pa": 9.313225746154785e-10,
+    "contact_Pa": 1.8189894035458565e-12,
+    "local_force_N": 4.078317537903331e-06,
+    "local_moment_Nm": 5.606388089329783e-07,
+    "slip_m": 0.0002038437511591862,
+    "sliding_area_m2": 0.016016666666666665
+  },
+  "variance_shares": {
+    "peak_MPa": {
+      "preload": 0.9601896216114176,
+      "EA": 0.019203352813006815,
+      "interaction": 0.020607025575575554
+    },
+    "inward_sum_mm": {
+      "preload": 0.48763054458365185,
+      "EA": 0.001798746804765676,
+      "interaction": 0.5105707086115825
+    },
+    "increment_sum_mm": {
+      "preload": 0.0001852807879913225,
+      "EA": 0.9995581891150919,
+      "interaction": 0.0002565300969168405
+    },
+    "closure_mm_per_kN": {
+      "preload": 0.0002208525275208429,
+      "EA": 0.9994357202371837,
+      "interaction": 0.00034342723529545705
+    },
+    "uplift_mm": {
+      "preload": 0.18037385547521234,
+      "EA": 0.3698288202375967,
+      "interaction": 0.44979732428719094
+    },
+    "pressure_kPa": {
+      "preload": 0.4013585495673785,
+      "EA": 0.4838702232884435,
+      "interaction": 0.11477122714417803
+    },
+    "tilt_mrad": {
+      "preload": 0.18805154473313446,
+      "EA": 0.6117457052857874,
+      "interaction": 0.20020274998107812
+    },
+    "vertical_m_per_kN": {
+      "preload": 0.036235837817503225,
+      "EA": 0.9251119541384843,
+      "interaction": 0.03865220804401248
+    },
+    "sag_m": {
+      "preload": 0.03985885056730846,
+      "EA": 0.9176669793269203,
+      "interaction": 0.04247417010577126
+    },
+    "tension_N": {
+      "preload": 0.0012837671760544626,
+      "EA": 0.9973466271703192,
+      "interaction": 0.0013696056536263157
+    }
+  }
+}

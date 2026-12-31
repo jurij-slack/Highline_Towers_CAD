@@ -7,8 +7,10 @@ from hashlib import sha256
 import numpy as np
 from scipy.sparse import coo_matrix
 from scipy.sparse.linalg import spsolve
+from scipy.spatial.transform import Rotation
 
 from .beam import Beams, rotate, spin
+from .foundation import Foot, Walls
 from .guys import Guys
 from .materials import ROOT, Aluminium, read
 from .rig import UP, Rig
@@ -68,6 +70,16 @@ class Installation:
         }
         if len(slaves) != 8:
             raise ValueError("Expected four plate-to-chord links per tower")
+        self.feet = {}
+        self.walls = {}
+        self.plate = geo["configuration"].get("bottom_plate")
+        self.bottom_mass = self.plate["mass_kg"] if self.plate else 0.0
+        for k in "AB":
+            if cfg["bases"][k] == "recessed":
+                if self.plate is None:
+                    raise ValueError("Recessed support needs bottom plate geometry")
+                for j in range(1, 5):
+                    slaves[names[f"{k}_Base_Chord_{j}"]] = names[k + "_Base_Centre"]
         self.ids, self.records, pairs, offsets, props = {}, [], [], [], []
 
         def index(key):
@@ -126,6 +138,15 @@ class Installation:
         locked = np.zeros((len(self.X), 6), bool)
         for k in "AB":
             self.base[k] = xyz[names[k + "_Base_Centre"]]
+            if cfg["bases"][k] == "recessed":
+                self.legs[k] = [self.ids[names[k + "_Base_Centre"]]]
+                tower = next(t for t in geo["configuration"]["towers"] if t["id"] == k)
+                foot = self.feet[k] = Foot(
+                    self.plate, cfg["foundation"], np.deg2rad(tower["rotation_deg"])
+                )
+                depth = geo["terrain_z_mm"][k] / 1000 - self.base[k][2]
+                self.walls[k] = Walls(self, k, foot, depth)
+                continue
             legs = self.legs[k] = [self.ids[names[f"{k}_Base_Chord_{j}"]] for j in range(1, 5)]
             locked[legs, : {"pin_each": 3, "fixed": 6}[cfg["bases"][k]]] = True
         self.free = ~locked.ravel()
@@ -152,12 +173,15 @@ class Installation:
             cfg, [(key, k, a) for key, k, _, a in records], self.X[self.gh] + self.guy_arm
         )
         self.cut = None
+        self.last_line = None
 
-    def solve(self, case):
+    def solve(self, case, *, prescribed=None, target=None):
         history, seed = [], None
+        if target is not None and self.last_line is not None:
+            seed = self.last_line
         if case == 3 and self.cut is None:
             raise ValueError("LC2 inventory required")
-        for _ in range(35):
+        for _ in range(55):
             X = self.X + self.u
             R = self.R[self.pair]
             r = np.einsum("neij,nej->nei", R, self.offset)
@@ -181,19 +205,49 @@ class Installation:
             accumulate(self.pair, r, load[:, :, :3], load[:, :, 3:])
             cg = self.R[self.head] @ self.cg
             accumulate(self.head, cg, np.tile(self.plate_mass * self.g * UP, (2, 1)))
+            contact, states, wall_K = {}, {}, []
+            for k, legs in self.legs.items():
+                resid[legs, 2] += self.g * self.bottom_mass / len(legs)
+                if k in self.feet:
+                    j = legs[0]
+                    wrench, tangent, info, states[k] = self.feet[k].evaluate(self.u[j], self.R[j])
+                    resid[j] += wrench
+                    correction[j] += tangent
+                    Ks, side = self.walls[k].evaluate(self, resid, correction)
+                    wall_K.append(Ks)
+                    info.update(side)
+                    info["reaction_N"] = -wrench[:3] + info["side_force_N"]
+                    info["moment_Nm"] = (
+                        -wrench[3:] - np.cross(self.u[j], wrench[:3]) + info["side_moment_Nm"]
+                    )
+                    contact[k] = info
             guys, line, weights = {}, None, []
+            applied = []
             if case >= 1:
                 ga = np.einsum("nij,nj->ni", self.R[self.gh], self.guy_arm)
                 pull, K, guys = self.guys.evaluate(X[self.gh] + ga)
                 accumulate(self.gh, ga, -pull, K=K)
-            if case >= 2:
+            if prescribed is not None:
+                la = np.einsum("nij,nj->ni", self.R[self.head], self.line_arm)
+                ends = X[self.head] + la
+                axis = ends[1] - ends[0]
+                axis /= np.linalg.norm(axis)
+                # Chord-following component plus equal downward end loads.
+                vertical = prescribed["vertical_fraction"]
+                along = prescribed["force_N"] * np.sqrt(1 - vertical**2) * axis
+                pulls = np.array([along, -along]) - UP * prescribed["force_N"] * vertical
+                accumulate(self.head, la, -pulls)
+                applied = [(p, f, 0.0) for p, f in zip(ends, pulls)]
+            elif case >= 2:
                 la = np.einsum("nij,nj->ni", self.R[self.head], self.line_arm)
                 line, weights, seed = self.rig.solve(
-                    X[self.head] + la, self.cut if case == 3 else None, seed
+                    X[self.head] + la, self.cut if case == 3 else None, seed, target=target
                 )
                 accumulate(self.head, la, -line["pulls_N"])
             free = resid.ravel()[self.free]
-            history.append(float(max(abs(free))))
+            history.append(float(np.max(abs(free))))
+            if not np.isfinite(history[-1]) or np.max(abs(self.u)) > 2:
+                raise ArithmeticError("Divergent frame or loss of restraint")
             if history[-1] < 1e-5:
                 break
             K = self.beams.tangent(delta, R)
@@ -203,6 +257,8 @@ class Installation:
             dofs = self.dofs
             I, J = np.broadcast_arrays(dofs[:, :, None], dofs[:, None, :])
             A = coo_matrix((K.ravel(), (I.ravel(), J.ravel())), shape=(resid.size,) * 2).tocsr()
+            for ks in wall_K:
+                A += ks
             ii, jj, kk = correction.nonzero()
             A += coo_matrix(
                 (correction[ii, jj, kk], (6 * ii + jj, 6 * ii + kk)), shape=A.shape
@@ -213,7 +269,9 @@ class Installation:
             self.R = rotate(step[:, 3:]) @ self.R
         else:
             raise ArithmeticError(("Frame solve failed", history))
-        if case == 2:
+        if line:
+            self.last_line = np.r_[seed[:6], line["walker_kg"]]
+        if case == 2 and line:
             self.cut = line["cut_m"]
         weights.extend(
             [
@@ -221,7 +279,14 @@ class Installation:
                 ((self.X0 + du).reshape(-1, 3), np.repeat(self.beams.mass / 2, 2)),
             ]
         )
-        supports = []
+        supports = list(applied)
+        if self.bottom_mass:
+            weights.append(
+                (
+                    np.array([X[legs].mean(0) for legs in self.legs.values()]),
+                    np.full(2, self.bottom_mass),
+                )
+            )
         for guy in guys.values():
             nodes = guy["nodes_m"]
             weights.append(
@@ -236,6 +301,10 @@ class Installation:
             legs = self.legs[k]
             f = resid[legs, :3].sum(0)
             m = (resid[legs, 3:] + np.cross(X[legs] - self.base[k], resid[legs, :3])).sum(0)
+            if k in contact:
+                f, m = contact[k]["reaction_N"], contact[k]["moment_Nm"]
+                contact[k]["local_force_residual_N"] = resid[legs[0], :3]
+                contact[k]["local_moment_residual_Nm"] = resid[legs[0], 3:]
             supports.append((self.base[k], f, m))
             towers[k].update(
                 base_m=self.base[k],
@@ -243,13 +312,26 @@ class Installation:
                 base_moment_Nm=m,
                 head_u_m=self.u[self.head[i]].copy(),
                 head_m=X[self.head[i]],
+                rotation_rad=Rotation.from_matrix(self.R[self.head[i]]).as_rotvec(),
                 AB_u_m=self.u[self.head[i]] + (self.R[self.head[i]] - np.eye(3)) @ self.line_arm[i],
             )
+        check = balance(weights, supports, self.g)
+        if (
+            np.max(abs(check["force_N"])) > 1e-4
+            or np.max(abs(check["moment_Nm"])) > 0.02
+            or (line and line["nodal_residual_N"] > 1e-5)
+            or any(t["contact_residual_Pa"] > 1e-5 for t in contact.values())
+        ):
+            raise ArithmeticError(("Equilibrium check failed", check))
+        for k, state in states.items():
+            self.feet[k].commit(state)
         return {
+            "contact": contact,
+            "applied": applied,
             "towers": towers,
             "guys": guys,
             "line": line,
-            "balance": balance(weights, supports, self.g),
+            "balance": check,
             "free_residual_history": history,
             "total_kg": sum(sum(m) for _, m in weights),
         }, members
@@ -257,6 +339,16 @@ class Installation:
     def recover(self, delta, forces, du):
         N, M, T, vm = self.beams.recover(delta, forces)
         towers, members = {}, []
+        # Signed normal stress on a fixed material generator of the tube.
+        # Spatial fibre direction follows each end section.
+        radial = np.einsum("neij,nj->nei", self.R[self.pair], self.beams.u)
+        axis = np.einsum("neij,nj->nei", self.R[self.pair], self.beams.n)
+        normal = N / self.beams.area
+        bend = (
+            (np.cross(M, radial) * axis).sum(2)
+            * np.array([-1.0, 1.0])
+            * (self.beams.radius / self.beams.I)[:, None]
+        )
         for i, (e, j, ends) in enumerate(self.records):
             kind = (
                 "chord"
@@ -277,6 +369,9 @@ class Installation:
                     "reference_m": self.X0[i],
                     "u_m": du[i],
                     "axial_N": N[i],
+                    "axial_Pa": normal[i],
+                    "fibre_bending_Pa": bend[i],
+                    "fibre_normal_Pa": normal[i] + bend[i],
                     "end_forces_N": forces[i].reshape(2, 6)[:, :3],
                     "bending_Nm": M[i],
                     "torsion_Nm": T[i],

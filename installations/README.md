@@ -188,3 +188,13 @@ PY
 Treat snapshots as read-only. `edit`, `moved`, `remove` and `duplicate` return new validated snapshots. `save(path)` persists the source record. `positions` includes tower bases and independent anchors. An unassigned position is None, and known XY may have a missing Z. `attachments` is keyed by tower then attachment. `lines` contains directed endpoint geometry, status of referenced points, and the separate `bases` segment for each highline. Topology and status remain in `data`. Inspect `issues` before using any coordinate. The generator uses the same `resolved()` snapshot as the JSON validator, with additional CAD diagnostics and display settings. No sag, loads or simulations are calculated.
 
 Imagery and elevation © Land Tirol, cadastre © BEV, CC BY 4.0. Screenshots show the Phase 2 crop with local axes, boundary and editor overlays. See [source records and limitations](../geodata/README.md#provenance-and-reuse).
+
+## Recessed towers for FEM 2
+
+The [recessed variant](configurations/fem2_permarig.json) keeps the original XY positions, yaw, anchor coordinates and full truss lengths. Both tower elevation offsets are −300 mm. Its optional `bottom_plate` object drives the H34V plate and connector geometry. [Open the assembly](cad/fem2_permarig.FCStd), inspect the [exposed foot](exports/fem2_permarig/recess.png) and [isolated plate](exports/fem2_permarig/bottom_plate.png), or see [FEM2.md](../FEM2.md) for bearing, clearance and contact assumptions. The source terrain remains intact. The close-ups hide terrain for inspection.
+
+```bash
+bash installations/scripts/generate_installation.sh installations/configurations/fem2_permarig.json --strict --screenshots
+```
+
+The original plan and default generator targets remain the FEM 1 reference.

@@ -61,14 +61,17 @@ class Rig:
         self.main, self.backup = (lib.webbing(c["outer_" + k]) for k in ("main", "backup"))
         self.hardware = sum(c["hardware_kg"].values())
 
-    def solve(self, ends, cut=None, seed=None):
+    def solve(self, ends, cut=None, seed=None, target=None):
         """Close all three chains. Missing cut selects the unloaded inverse problem."""
         a, b = np.asarray(ends)
         dx = b - a
         span = np.linalg.norm(dx[:2])
         along = (dx - dx[2] * UP) / span
         basis = np.array([along, UP])
-        target = self.c["pretension_N"]
+        controlled = target is not None
+        if controlled and (cut is None or target > self.bungee.y[-1]):
+            raise ValueError("Fixed inventory and in-domain end target required")
+        target = target if controlled else self.c["pretension_N"]
         walker = 0 if cut is None else self.c["walker_kg"]
         n, g = self.n, self.g
         fractions = (np.arange(n) + 0.5) / n
@@ -77,6 +80,7 @@ class Rig:
         def evaluate(q, report=False):
             H, V, ha, va, hb, vb = q[:6]
             length = q[6] if cut is None else cut
+            person = q[6] if controlled else walker
             extra = length * (1 + self.c["backup_extra"])
             if min(length, extra, H, ha, hb) <= 0 or H <= max(ha, hb):
                 raise ValueError("Nonpositive chain length or horizontal tension")
@@ -136,13 +140,13 @@ class Rig:
             d, left = chain("end_A", self.end, self.end_mass, H, v)
             advance(d, self.end_mass, True)
             outer("A", ha, va)
-            d, _ = chain("centre", self.centre, self.centre_mass, H, v, walker)
-            advance(d, self.centre_mass + walker)
+            d, _ = chain("centre", self.centre, self.centre_mass, H, v, person)
+            advance(d, self.centre_mass + person)
             outer("B", hb, vb)
             d, right = chain("end_B", self.end, self.end_mass, H, v)
             advance(d, self.end_mass)
             error = [*(start - [span, dx[2]]), *mismatch]
-            if cut is None:
+            if cut is None or controlled:
                 error.append((left[0] - target) / 1000)
             if not report:
                 return error
@@ -175,7 +179,7 @@ class Rig:
                 else:
                     nodal[idx * n : (idx + 1) * n + 1] += residual
             nodal[[n, 4 * n], 2] -= self.hardware * g
-            nodal[2 * n + middle, 2] -= g * walker
+            nodal[2 * n + middle, 2] -= g * person
             nodal[[0, -1]] -= pulls
             max_residual = max(
                 abs(nodal).max(),
@@ -191,10 +195,10 @@ class Rig:
                 "sag_m": sag(centre),
                 "max_sag_m": max(sag(main_nodes)),
                 "sections": sections,
-                "walker_kg": walker,
+                "walker_kg": person,
                 "mass_kg": sum(sum(w) for _, w in weights),
                 "closure_m": max(abs(np.array(error[:6]))),
-                "target_error_N": None if cut is not None else left[0] - target,
+                "target_error_N": None if cut is not None and not controlled else left[0] - target,
             }, weights
 
         if seed is None:
@@ -214,9 +218,14 @@ class Rig:
             ]
             if cut is None:
                 seed.append(guess)
+            if controlled:
+                seed[0] = target
+                seed.append(walker)
         result = root(evaluate, seed, tol=1e-11)
         data, weights = evaluate(result.x, True)
         data["evaluations"] = result.nfev
+        if data["walker_kg"] < -1e-5:
+            raise ValueError("Upward midpoint load required")
         if not np.max(abs(result.fun)) < 1e-9:
             raise ArithmeticError((result.message, result.fun))
         return data, weights, result.x

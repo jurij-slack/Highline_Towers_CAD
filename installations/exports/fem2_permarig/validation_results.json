@@ -1,0 +1,1084 @@
+{
+  "site": {
+    "buffers": {
+      "Orthophoto_Visualization": "bf53b943124622d13ca7789717f259d982dc9e853172a4db80b6ceda3849ac75",
+      "Above_Ground_Height_Reference": "63b1ca25d22c42e1d63a8600cf6491ae5d0ea0428e7d254cde8a3431bb09cac9",
+      "Boundary_Highlight": "8bb0b3b7e4fcebb7578355b48ef9d704b147323e16ae916dad4311bbb1208838",
+      "Surrounding_Parcel_Boundaries": "739a08c30efc16f2bc85ab2e966ed5112b7383600140bf0e6793bc08548bf358"
+    },
+    "terrain": {
+      "vertices": 57721,
+      "triangles": 114464,
+      "dimensions_mm": [
+        98000.0,
+        146000.0,
+        2432.67822265625
+      ],
+      "max_error_mm": 0.0,
+      "sha256": "21dbbb0f1544f4f0c5c83f01e38c52192f7771b6a663360c9c992b2947a03a33"
+    },
+    "surface": {
+      "vertices": 57721,
+      "triangles": 114464,
+      "dimensions_mm": [
+        98000.0,
+        146000.0,
+        19553.8935546875
+      ],
+      "max_error_mm": 0.0009765625,
+      "sha256": "d92747a9987701b23adafeb5f455504fdb55c08e035ff10cc14c7f0b4ab001ab"
+    },
+    "boundary_edges": 1096
+  },
+  "towers": {
+    "A": {
+      "base_mm": [
+        60789.158215843665,
+        56666.26906236384,
+        66.14922432136154
+      ],
+      "yaw_deg": 70.0,
+      "type": "legacy_12m",
+      "markers": 7,
+      "representation": "legacy_12m",
+      "bottom_plate": {
+        "model": "Litetruss H34V",
+        "width_mm": 310,
+        "plate_mm": 5,
+        "height_mm": 49,
+        "mass_kg": 1.597,
+        "material": "Aluminium, alloy unknown",
+        "estimated": {
+          "corner_radius_mm": 14,
+          "cone_base_mm": 40,
+          "cone_tip_mm": 30
+        }
+      },
+      "plate_bores_local_xyz_radius_mm": [
+        [
+          -149.0,
+          -149.0,
+          12000.0,
+          6.0
+        ],
+        [
+          -149.0,
+          149.0,
+          12000.0,
+          6.0
+        ],
+        [
+          149.0,
+          -149.0,
+          12000.0,
+          6.0
+        ],
+        [
+          149.0,
+          149.0,
+          12000.0,
+          6.0
+        ]
+      ],
+      "marker_distance_to_plate_mm": {
+        "guy_A1.0": 0.0,
+        "guy_A1.1": 0.0,
+        "guy_A2": 0.0,
+        "guy_A3": 0.0,
+        "guy_A4.0": 0.0,
+        "guy_A4.1": 0.0,
+        "highline_pos_x": 0.0
+      },
+      "solids": 138,
+      "nodes": 131,
+      "elements": 249
+    },
+    "B": {
+      "base_mm": [
+        76046.95338732141,
+        105372.68779153826,
+        -70.75876727064951
+      ],
+      "yaw_deg": 70.0,
+      "type": "legacy_12m",
+      "markers": 7,
+      "representation": "legacy_12m",
+      "bottom_plate": {
+        "model": "Litetruss H34V",
+        "width_mm": 310,
+        "plate_mm": 5,
+        "height_mm": 49,
+        "mass_kg": 1.597,
+        "material": "Aluminium, alloy unknown",
+        "estimated": {
+          "corner_radius_mm": 14,
+          "cone_base_mm": 40,
+          "cone_tip_mm": 30
+        }
+      },
+      "plate_bores_local_xyz_radius_mm": [
+        [
+          -149.0,
+          -149.0,
+          12000.0,
+          6.0
+        ],
+        [
+          -149.0,
+          149.0,
+          12000.0,
+          6.0
+        ],
+        [
+          149.0,
+          -149.0,
+          12000.0,
+          6.0
+        ],
+        [
+          149.0,
+          149.0,
+          12000.0,
+          6.0
+        ]
+      ],
+      "marker_distance_to_plate_mm": {
+        "guy_B1": 0.0,
+        "guy_B2": 0.0,
+        "guy_B3": 0.0,
+        "guy_B4": 0.0,
+        "guy_B5": 0.0,
+        "guy_B6": 0.0,
+        "highline_neg_x": 0.0
+      },
+      "solids": 138,
+      "nodes": 131,
+      "elements": 249
+    }
+  },
+  "tolerance_mm": 1e-05,
+  "passed_checks": [
+    "self-contained reopen",
+    "tree and styles",
+    "site meshes, boundary and embedded scenes",
+    "placement, solid dimensions and member references",
+    "structural nodes and edges",
+    "attachment and anchor markers",
+    "directed edges and schematic continuity"
+  ],
+  "counts": {
+    "towers": 2,
+    "planning_markers": 0,
+    "anchors": 12,
+    "highlines": 1,
+    "guy_lines": 12,
+    "attachments": 14,
+    "nodes": 262,
+    "elements": 498
+  },
+  "installation_id": "fem2_permarig",
+  "source": "installations/configurations/fem2_permarig.json",
+  "configuration_sha256": "994addb9ab8653428bf2b3d56bf45645ac3abdbd183cd9403a4f396af7c08290",
+  "issues": [
+    [
+      "warning",
+      "Guy_A1.0",
+      "Provisional attachment A / guy_A1.0"
+    ],
+    [
+      "warning",
+      "Guy_A1.1",
+      "Provisional attachment A / guy_A1.1"
+    ],
+    [
+      "warning",
+      "Guy_A2",
+      "Provisional attachment A / guy_A2"
+    ],
+    [
+      "warning",
+      "Guy_A3",
+      "Provisional attachment A / guy_A3"
+    ],
+    [
+      "warning",
+      "Guy_A4.0",
+      "Provisional attachment A / guy_A4.0"
+    ],
+    [
+      "warning",
+      "Guy_A4.1",
+      "Provisional attachment A / guy_A4.1"
+    ],
+    [
+      "warning",
+      "Guy_B1",
+      "Provisional attachment B / guy_B1"
+    ],
+    [
+      "warning",
+      "Guy_B2",
+      "Provisional attachment B / guy_B2"
+    ],
+    [
+      "warning",
+      "Guy_B3",
+      "Provisional attachment B / guy_B3"
+    ],
+    [
+      "warning",
+      "Guy_B4",
+      "Provisional attachment B / guy_B4"
+    ],
+    [
+      "warning",
+      "Guy_B5",
+      "Provisional attachment B / guy_B5"
+    ],
+    [
+      "warning",
+      "Guy_B6",
+      "Provisional attachment B / guy_B6"
+    ],
+    [
+      "warning",
+      "A",
+      "Signed height above DGM -300.000 mm"
+    ],
+    [
+      "warning",
+      "B",
+      "Signed height above DGM -300.000 mm"
+    ],
+    [
+      "warning",
+      "A",
+      "guy_A1.0 has no node in legacy A graph. Mechanical association unresolved. No link added."
+    ],
+    [
+      "warning",
+      "A",
+      "guy_A1.1 has no node in legacy A graph. Mechanical association unresolved. No link added."
+    ],
+    [
+      "warning",
+      "A",
+      "guy_A2 has no node in legacy A graph. Mechanical association unresolved. No link added."
+    ],
+    [
+      "warning",
+      "A",
+      "guy_A3 has no node in legacy A graph. Mechanical association unresolved. No link added."
+    ],
+    [
+      "warning",
+      "A",
+      "guy_A4.0 has no node in legacy A graph. Mechanical association unresolved. No link added."
+    ],
+    [
+      "warning",
+      "A",
+      "guy_A4.1 has no node in legacy A graph. Mechanical association unresolved. No link added."
+    ],
+    [
+      "warning",
+      "B",
+      "guy_B1 has no node in legacy B graph. Mechanical association unresolved. No link added."
+    ],
+    [
+      "warning",
+      "B",
+      "guy_B2 has no node in legacy B graph. Mechanical association unresolved. No link added."
+    ],
+    [
+      "warning",
+      "B",
+      "guy_B3 has no node in legacy B graph. Mechanical association unresolved. No link added."
+    ],
+    [
+      "warning",
+      "B",
+      "guy_B4 has no node in legacy B graph. Mechanical association unresolved. No link added."
+    ],
+    [
+      "warning",
+      "B",
+      "guy_B5 has no node in legacy B graph. Mechanical association unresolved. No link added."
+    ],
+    [
+      "warning",
+      "B",
+      "guy_B6 has no node in legacy B graph. Mechanical association unresolved. No link added."
+    ]
+  ],
+  "reopened": true,
+  "objects": 103,
+  "bytes": 6104994,
+  "generation_s": 4.703765863989247,
+  "reopen_s": 0.8957374560122844,
+  "validation_s": 0.9489196850045118,
+  "freecad": [
+    "26",
+    "3",
+    "0"
+  ],
+  "components": {
+    "AB": {
+      "start_bungee_mm": 2500,
+      "webbing_mm": 45690.88190025241,
+      "end_bungee_mm": 2500
+    }
+  },
+  "guy_display": {
+    "Guy_A1.0": {
+      "diameter_mm": 8.0,
+      "source": "display only"
+    },
+    "Guy_A1.1": {
+      "diameter_mm": 8.0,
+      "source": "display only"
+    },
+    "Guy_A2": {
+      "diameter_mm": 8.0,
+      "source": "display only"
+    },
+    "Guy_A3": {
+      "diameter_mm": 8.0,
+      "source": "display only"
+    },
+    "Guy_A4.0": {
+      "diameter_mm": 8.0,
+      "source": "display only"
+    },
+    "Guy_A4.1": {
+      "diameter_mm": 8.0,
+      "source": "display only"
+    },
+    "Guy_B1": {
+      "diameter_mm": 8.0,
+      "source": "display only"
+    },
+    "Guy_B2": {
+      "diameter_mm": 8,
+      "source": "legacy nominal"
+    },
+    "Guy_B3": {
+      "diameter_mm": 6,
+      "source": "legacy nominal"
+    },
+    "Guy_B4": {
+      "diameter_mm": 6,
+      "source": "legacy nominal"
+    },
+    "Guy_B5": {
+      "diameter_mm": 8,
+      "source": "legacy nominal"
+    },
+    "Guy_B6": {
+      "diameter_mm": 8.0,
+      "source": "display only"
+    }
+  },
+  "sources": {
+    "native": "models/models/Highline_Permarig.FCStd",
+    "geometry": "models/config/geometry.json",
+    "structural": "models/exports/",
+    "materials": "models/config/materials.json",
+    "site": "geodata/cad/Property_1824.FCStd"
+  },
+  "guy_solids": false,
+  "attachment_definitions": {
+    "A": {
+      "guy_A1.0": {
+        "label": "A1.0 · Upper left corner",
+        "role": "guy",
+        "xyz_mm": [
+          -175,
+          175,
+          12020
+        ],
+        "status": "provisional",
+        "source": "models/digital_twin/drawings/Lineplan.svg#path3"
+      },
+      "guy_A1.1": {
+        "label": "A1.1 · Top edge",
+        "role": "guy",
+        "xyz_mm": [
+          -19.99,
+          175,
+          12020
+        ],
+        "status": "provisional",
+        "source": "models/digital_twin/drawings/Lineplan.svg#path3-6"
+      },
+      "guy_A2": {
+        "label": "A2 · Upper right corner",
+        "role": "guy",
+        "xyz_mm": [
+          175,
+          175,
+          12020
+        ],
+        "status": "provisional",
+        "source": "models/digital_twin/drawings/Lineplan.svg#path6"
+      },
+      "guy_A3": {
+        "label": "A3 · Lower right corner",
+        "role": "guy",
+        "xyz_mm": [
+          175,
+          -175,
+          12020
+        ],
+        "status": "provisional",
+        "source": "models/digital_twin/drawings/Lineplan.svg#path7"
+      },
+      "guy_A4.0": {
+        "label": "A4.0 · Bottom edge",
+        "role": "guy",
+        "xyz_mm": [
+          -19.56,
+          -175,
+          12020
+        ],
+        "status": "provisional",
+        "source": "models/digital_twin/drawings/Lineplan.svg#path4-5"
+      },
+      "guy_A4.1": {
+        "label": "A4.1 · Lower left corner",
+        "role": "guy",
+        "xyz_mm": [
+          -175,
+          -175,
+          12020
+        ],
+        "status": "provisional",
+        "source": "models/digital_twin/drawings/Lineplan.svg#path4"
+      },
+      "highline_pos_x": {
+        "label": "Highline · Right edge centre",
+        "xyz_mm": [
+          175,
+          0,
+          12020
+        ],
+        "status": "legacy_cad",
+        "role": "highline",
+        "source": "models/config/geometry.json#highline_attachment_local_mm/A"
+      }
+    },
+    "B": {
+      "guy_B1": {
+        "label": "B1 · Upper left corner",
+        "role": "guy",
+        "xyz_mm": [
+          -175,
+          175,
+          12020
+        ],
+        "status": "provisional",
+        "source": "models/digital_twin/drawings/Lineplan.svg#path8"
+      },
+      "guy_B2": {
+        "label": "B2 · Upper right corner",
+        "role": "guy",
+        "xyz_mm": [
+          175,
+          175,
+          12020
+        ],
+        "status": "provisional",
+        "source": "models/digital_twin/drawings/Lineplan.svg#path10"
+      },
+      "guy_B3": {
+        "label": "B3 · Right edge, upper",
+        "role": "guy",
+        "xyz_mm": [
+          175,
+          32.62,
+          12020
+        ],
+        "status": "provisional",
+        "source": "models/digital_twin/drawings/Lineplan.svg#path11"
+      },
+      "guy_B4": {
+        "label": "B4 · Right edge, near centre",
+        "role": "guy",
+        "xyz_mm": [
+          175,
+          6.22,
+          12020
+        ],
+        "status": "provisional",
+        "source": "models/digital_twin/drawings/Lineplan.svg#path12"
+      },
+      "guy_B5": {
+        "label": "B5 · Lower right corner",
+        "role": "guy",
+        "xyz_mm": [
+          175,
+          -175,
+          12020
+        ],
+        "status": "provisional",
+        "source": "models/digital_twin/drawings/Lineplan.svg#path13"
+      },
+      "guy_B6": {
+        "label": "B6 · Lower left corner",
+        "role": "guy",
+        "xyz_mm": [
+          -175,
+          -175,
+          12020
+        ],
+        "status": "provisional",
+        "source": "models/digital_twin/drawings/Lineplan.svg#path9"
+      },
+      "highline_neg_x": {
+        "label": "Highline · Left edge centre",
+        "xyz_mm": [
+          -175,
+          0,
+          12020
+        ],
+        "status": "legacy_cad",
+        "role": "highline",
+        "source": "models/config/geometry.json#highline_attachment_local_mm/B"
+      }
+    }
+  },
+  "attachments_mm": {
+    "A": {
+      "guy_A1.0": [
+        60564.85848212414,
+        56561.6763788083,
+        12086.149224321362
+      ],
+      "guy_A1.1": [
+        60617.87502454105,
+        56707.33813195632,
+        12086.149224321362
+      ],
+      "guy_A2": [
+        60684.56553228812,
+        56890.56879608337,
+        12086.149224321362
+      ],
+      "guy_A3": [
+        61013.45794956319,
+        56770.861745919385,
+        12086.149224321362
+      ],
+      "guy_A4.0": [
+        60946.91451047775,
+        56588.035149619274,
+        12086.149224321362
+      ],
+      "guy_A4.1": [
+        60893.75089939921,
+        56441.969328644314,
+        12086.149224321362
+      ],
+      "highline_pos_x": [
+        60849.011740925656,
+        56830.715271001376,
+        12086.149224321362
+      ]
+    },
+    "B": {
+      "guy_B1": [
+        75822.65365360188,
+        105268.09510798272,
+        11949.24123272935
+      ],
+      "guy_B2": [
+        75942.36070376587,
+        105596.98752525779,
+        11949.24123272935
+      ],
+      "guy_B3": [
+        76076.15413911337,
+        105548.29069725108,
+        11949.24123272935
+      ],
+      "guy_B4": [
+        76100.96202430212,
+        105539.26136546729,
+        11949.24123272935
+      ],
+      "guy_B5": [
+        76271.25312104094,
+        105477.28047509381,
+        11949.24123272935
+      ],
+      "guy_B6": [
+        76151.54607087695,
+        105148.38805781874,
+        11949.24123272935
+      ],
+      "highline_neg_x": [
+        75987.09986223941,
+        105208.24158290074,
+        11949.24123272935
+      ]
+    }
+  },
+  "structural_associations": {
+    "A": {
+      "guy_A1.0": {
+        "coincident_node_ids": [],
+        "mechanical_association": null
+      },
+      "guy_A1.1": {
+        "coincident_node_ids": [],
+        "mechanical_association": null
+      },
+      "guy_A2": {
+        "coincident_node_ids": [],
+        "mechanical_association": null
+      },
+      "guy_A3": {
+        "coincident_node_ids": [],
+        "mechanical_association": null
+      },
+      "guy_A4.0": {
+        "coincident_node_ids": [],
+        "mechanical_association": null
+      },
+      "guy_A4.1": {
+        "coincident_node_ids": [],
+        "mechanical_association": null
+      },
+      "highline_pos_x": {
+        "coincident_node_ids": [
+          "A/N00127"
+        ],
+        "mechanical_association": null
+      }
+    },
+    "B": {
+      "guy_B1": {
+        "coincident_node_ids": [],
+        "mechanical_association": null
+      },
+      "guy_B2": {
+        "coincident_node_ids": [],
+        "mechanical_association": null
+      },
+      "guy_B3": {
+        "coincident_node_ids": [],
+        "mechanical_association": null
+      },
+      "guy_B4": {
+        "coincident_node_ids": [],
+        "mechanical_association": null
+      },
+      "guy_B5": {
+        "coincident_node_ids": [],
+        "mechanical_association": null
+      },
+      "guy_B6": {
+        "coincident_node_ids": [],
+        "mechanical_association": null
+      },
+      "highline_neg_x": {
+        "coincident_node_ids": [
+          "B/N00258"
+        ],
+        "mechanical_association": null
+      }
+    }
+  },
+  "incomplete": [],
+  "terrain_z_mm": {
+    "A": 366.14922432136154,
+    "B": 229.2412327293505,
+    "A1.0": 588.33206981069,
+    "A1.1": 666.9697007907871,
+    "A2": 437.7920427166373,
+    "A3": 374.7395534426232,
+    "A4.0": 483.60104240077817,
+    "A4.1": 443.84138803798123,
+    "B1": 548.5198395150519,
+    "B2": 281.8317792398375,
+    "B3": 268.90577084304823,
+    "B4": 196.065899770133,
+    "B5": 292.6833665923141,
+    "B6": 223.37509554870394
+  },
+  "positions_mm": {
+    "A": [
+      60789.158215843665,
+      56666.26906236384,
+      66.14922432136154
+    ],
+    "B": [
+      76046.95338732141,
+      105372.68779153826,
+      -70.75876727064951
+    ],
+    "A1.0": [
+      50018.0619015602,
+      49377.01000829701,
+      588.33206981069
+    ],
+    "A1.1": [
+      49065.582768844906,
+      48001.20681659712,
+      666.9697007907871
+    ],
+    "A2": [
+      58033.49448146845,
+      65928.64773055312,
+      437.7920427166373
+    ],
+    "A3": [
+      70860.03973789723,
+      63209.977812070916,
+      374.7395534426232
+    ],
+    "A4.0": [
+      64655.8955649507,
+      43482.19353180275,
+      483.60104240077817
+    ],
+    "A4.1": [
+      64167.92916932569,
+      43342.774561624174,
+      443.84138803798123
+    ],
+    "B1": [
+      66460.52711276604,
+      100993.01547915733,
+      548.5198395150519
+    ],
+    "B2": [
+      71760.91800067706,
+      117251.51786567087,
+      281.8317792398375
+    ],
+    "B3": [
+      77299.52870377508,
+      115226.64943658128,
+      268.90577084304823
+    ],
+    "B4": [
+      79979.50162462896,
+      114511.98999102024,
+      196.065899770133
+    ],
+    "B5": [
+      87006.9861726458,
+      112487.12156193065,
+      292.6833665923141
+    ],
+    "B6": [
+      80991.93583917376,
+      94203.7507463275,
+      223.37509554870394
+    ]
+  },
+  "lines": {
+    "AB": {
+      "start_mm": [
+        60849.011740925656,
+        56830.715271001376,
+        12086.149224321362
+      ],
+      "end_mm": [
+        75987.09986223941,
+        105208.24158290074,
+        11949.24123272935
+      ],
+      "horizontal_mm": 50690.69701658457,
+      "straight_mm": 50690.88190025241,
+      "dz_mm": -136.90799159201197,
+      "azimuth_deg": 17.375721556017673,
+      "inclination_deg": -0.15474695532030847,
+      "attachment_status": [
+        "legacy_cad",
+        "legacy_cad"
+      ],
+      "bases": {
+        "start_mm": [
+          60789.158215843665,
+          56666.26906236384,
+          66.14922432136154
+        ],
+        "end_mm": [
+          76046.95338732141,
+          105372.68779153826,
+          -70.75876727064951
+        ],
+        "horizontal_mm": 51040.332472628375,
+        "straight_mm": 51040.51608981442,
+        "dz_mm": -136.90799159201106,
+        "azimuth_deg": 17.39371078756469,
+        "inclination_deg": -0.15368691595032913
+      },
+      "base_delta_mm": 1040.3324726283754,
+      "installed_webbing_mm": null
+    },
+    "Guy_A1.0": {
+      "start_mm": [
+        60564.85848212414,
+        56561.6763788083,
+        12086.149224321362
+      ],
+      "end_mm": [
+        50018.0619015602,
+        49377.01000829701,
+        588.33206981069
+      ],
+      "horizontal_mm": 12761.439925312154,
+      "straight_mm": 17177.140282535707,
+      "dz_mm": -11497.81715451067,
+      "azimuth_deg": 235.73660935969903,
+      "inclination_deg": -42.01825660555718,
+      "attachment_status": [
+        "provisional"
+      ]
+    },
+    "Guy_A1.1": {
+      "start_mm": [
+        60617.87502454105,
+        56707.33813195632,
+        12086.149224321362
+      ],
+      "end_mm": [
+        49065.582768844906,
+        48001.20681659712,
+        666.9697007907871
+      ],
+      "horizontal_mm": 14465.551453065837,
+      "straight_mm": 18429.59141793206,
+      "dz_mm": -11419.179523530574,
+      "azimuth_deg": 232.9972963591644,
+      "inclination_deg": -38.28774094007423,
+      "attachment_status": [
+        "provisional"
+      ]
+    },
+    "Guy_A2": {
+      "start_mm": [
+        60684.56553228812,
+        56890.56879608337,
+        12086.149224321362
+      ],
+      "end_mm": [
+        58033.49448146845,
+        65928.64773055312,
+        437.7920427166373
+      ],
+      "horizontal_mm": 9418.866627264659,
+      "straight_mm": 14979.962402237274,
+      "dz_mm": -11648.357181604724,
+      "azimuth_deg": 343.65240498682334,
+      "inclination_deg": -51.04098125969367,
+      "attachment_status": [
+        "provisional"
+      ]
+    },
+    "Guy_A3": {
+      "start_mm": [
+        61013.45794956319,
+        56770.861745919385,
+        12086.149224321362
+      ],
+      "end_mm": [
+        70860.03973789723,
+        63209.977812070916,
+        374.7395534426232
+      ],
+      "horizontal_mm": 11765.091951520068,
+      "straight_mm": 16600.436895060153,
+      "dz_mm": -11711.409670878738,
+      "azimuth_deg": 56.81754912464738,
+      "inclination_deg": -44.86898547304453,
+      "attachment_status": [
+        "provisional"
+      ]
+    },
+    "Guy_A4.0": {
+      "start_mm": [
+        60946.91451047775,
+        56588.035149619274,
+        12086.149224321362
+      ],
+      "end_mm": [
+        64655.8955649507,
+        43482.19353180275,
+        483.60104240077817
+      ],
+      "horizontal_mm": 13620.558908272847,
+      "straight_mm": 17892.42156018909,
+      "dz_mm": -11602.548181920583,
+      "azimuth_deg": 164.19837409957955,
+      "inclination_deg": -40.42571272869069,
+      "attachment_status": [
+        "provisional"
+      ]
+    },
+    "Guy_A4.1": {
+      "start_mm": [
+        60893.75089939921,
+        56441.969328644314,
+        12086.149224321362
+      ],
+      "end_mm": [
+        64167.92916932569,
+        43342.774561624174,
+        443.84138803798123
+      ],
+      "horizontal_mm": 13502.190447760193,
+      "straight_mm": 17828.417726830725,
+      "dz_mm": -11642.30783628338,
+      "azimuth_deg": 165.96631065034057,
+      "inclination_deg": -40.769662455579414,
+      "attachment_status": [
+        "provisional"
+      ]
+    },
+    "Guy_B1": {
+      "start_mm": [
+        75822.65365360188,
+        105268.09510798272,
+        11949.24123272935
+      ],
+      "end_mm": [
+        66460.52711276604,
+        100993.01547915733,
+        548.5198395150519
+      ],
+      "horizontal_mm": 10292.022114211608,
+      "straight_mm": 15359.106988530126,
+      "dz_mm": -11400.721393214299,
+      "azimuth_deg": 245.4568763924848,
+      "inclination_deg": -47.925797037226246,
+      "attachment_status": [
+        "provisional"
+      ]
+    },
+    "Guy_B2": {
+      "start_mm": [
+        75942.36070376587,
+        105596.98752525779,
+        11949.24123272935
+      ],
+      "end_mm": [
+        71760.91800067706,
+        117251.51786567087,
+        281.8317792398375
+      ],
+      "horizontal_mm": 12381.944133892048,
+      "straight_mm": 17012.965170428113,
+      "dz_mm": -11667.409453489512,
+      "azimuth_deg": 340.2628967505313,
+      "inclination_deg": -43.298175411230304,
+      "attachment_status": [
+        "provisional"
+      ]
+    },
+    "Guy_B3": {
+      "start_mm": [
+        76076.15413911337,
+        105548.29069725108,
+        11949.24123272935
+      ],
+      "end_mm": [
+        77299.52870377508,
+        115226.64943658128,
+        268.90577084304823
+      ],
+      "horizontal_mm": 9755.371505618354,
+      "straight_mm": 15218.328085398512,
+      "dz_mm": -11680.335461886301,
+      "azimuth_deg": 7.204157644082542,
+      "inclination_deg": -50.131496626934705,
+      "attachment_status": [
+        "provisional"
+      ]
+    },
+    "Guy_B4": {
+      "start_mm": [
+        76100.96202430212,
+        105539.26136546729,
+        11949.24123272935
+      ],
+      "end_mm": [
+        79979.50162462896,
+        114511.98999102024,
+        196.065899770133
+      ],
+      "horizontal_mm": 9775.117821239843,
+      "straight_mm": 15286.924439742672,
+      "dz_mm": -11753.175332959217,
+      "azimuth_deg": 23.376832340217362,
+      "inclination_deg": -50.24969719926372,
+      "attachment_status": [
+        "provisional"
+      ]
+    },
+    "Guy_B5": {
+      "start_mm": [
+        76271.25312104094,
+        105477.28047509381,
+        11949.24123272935
+      ],
+      "end_mm": [
+        87006.9861726458,
+        112487.12156193065,
+        292.6833665923141
+      ],
+      "horizontal_mm": 12821.615975298395,
+      "straight_mm": 17328.276818674967,
+      "dz_mm": -11656.557866137035,
+      "azimuth_deg": 56.857680613900655,
+      "inclination_deg": -42.275018351963645,
+      "attachment_status": [
+        "provisional"
+      ]
+    },
+    "Guy_B6": {
+      "start_mm": [
+        76151.54607087695,
+        105148.38805781874,
+        11949.24123272935
+      ],
+      "end_mm": [
+        80991.93583917376,
+        94203.7507463275,
+        223.37509554870394
+      ],
+      "horizontal_mm": 11967.224364451378,
+      "straight_mm": 16754.414214057095,
+      "dz_mm": -11725.866137180645,
+      "azimuth_deg": 156.14204693751915,
+      "inclination_deg": -44.416356027768565,
+      "attachment_status": [
+        "provisional"
+      ]
+    }
+  },
+  "views": {
+    "method": "FreeCADGui / Coin / EGL offscreen",
+    "render_png_s": {
+      "top": 0.6638016419892665,
+      "axonometric": 0.29066660499665886,
+      "guys": 0.3254449309897609,
+      "tower": 0.19244771101512015,
+      "plate_A": 0.15378911700099707,
+      "plate_A_top": 0.11729426501551643,
+      "plate_A_diagram": 0.11919474400929175,
+      "plate_B": 0.1287860469892621,
+      "plate_B_top": 0.11790282098809257,
+      "plate_B_diagram": 0.11778483501984738,
+      "recess": 0.0805126850027591,
+      "bottom_plate": 0.0706586089800112,
+      "structure": 0.06128890099353157,
+      "interface": 0.06581079799798317
+    }
+  },
+  "output": "/home/jurij/Projects/Highline_Towers_CAD/installations/cad/fem2_permarig.FCStd",
+  "strict": true
+}

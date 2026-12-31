@@ -127,6 +127,21 @@ def structural(parent, uid, table, placement):
                        (.95,.28,.05), placement=placement), NodeIds=list(nodes))
 
 
+def bottom_plate(spec, table):
+    """Truss datum at plate upper face. Spigots enter the chord bores."""
+    w, t, h = (spec[k] for k in ("width_mm", "plate_mm", "height_mm"))
+    est = spec["estimated"]
+    blank = Part.makeBox(w, w, t, V(-w/2,-w/2,-t))
+    slab = blank.makeFillet(est["corner_radius_mm"], [e for e in blank.Edges if e.BoundBox.ZLength > 0])
+    centres = [V(*[float(n["local_"+k+"_mm"]) for k in "xyz"]) for n in table["nodes"]
+               if "_Base_Chord_" in n["legacy_references"]]
+    require(len(centres)==4 and 0 < est["cone_tip_mm"] < est["cone_base_mm"] < 42.3,
+            "Check H34V connector fit")
+    cones = [Part.makeCone(est["cone_base_mm"]/2, est["cone_tip_mm"]/2, h-t, c) for c in centres]
+    return (Part.makeCompound([slab,*cones]), ["A_Foot"]+[f"A_Cone_{j}" for j in range(1,5)],
+            "", spec["material"])
+
+
 def positions(doc, data, parts, tables):
     config = data["configuration"]
     towers = add(doc.Installation, "Towers")
@@ -151,6 +166,9 @@ def positions(doc, data, parts, tables):
             for name, (shape, members, section, material) in parts.items():
                 color = (.96,.66,.23) if name == "Top_Plate" else SILVER
                 obj = feature(group, uid+" "+name, shape, color, placement=placement)
+                if name == "Bottom_Plate":
+                    spec = config["bottom_plate"]
+                    properties(obj, PlateSpec=json.dumps(spec), TotalMassKg=float(spec["mass_kg"]))
                 properties(obj, Component=name, SourceMembers=members, SectionId=section, MaterialId=material,
                            MemberIds=[uid+"/"+side+member[1:] for member in members])
             structural(graphs, uid, tables[uid], placement)
@@ -242,6 +260,9 @@ def main(folder, cad, capture):
     parts = {}
     if "legacy_12m" in data["representations"].values():
         parts = template(ROOT/sources["native"], read(ROOT/sources["geometry"]), data["tower_types"]["legacy_12m"])
+    if "bottom_plate" in config:
+        # The two instances use the identical local H34V frame.
+        parts = {"Bottom_Plate":bottom_plate(config["bottom_plate"], next(iter(tables.values()))), **parts}
     selected = ROOT/sources["site"]
     require(selected in (CAD,CAD.with_name("Property_1824_with_surroundings.FCStd")), "Unexpected site model")
     if selected != CAD:

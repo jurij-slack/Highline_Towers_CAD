@@ -123,6 +123,18 @@ def towers(doc, data, tables, parts):
             require(shape.isValid() and obj.SourceMembers == names and len(shape.Solids) == len(names)
                     and obj.SectionId == section and obj.MaterialId == material, obj.Name+" invalid member data")
             solids += len(names)
+            if obj.Component == "Bottom_Plate":
+                spec = data["configuration"]["bottom_plate"]
+                close(obj.TotalMassKg, spec["mass_kg"], uid+" bottom mass")
+                close(shape.BoundBox.ZLength, spec["height_mm"], uid+" bottom height")
+                close(shape.BoundBox.ZMin, base[2]-spec["plate_mm"], uid+" underside")
+                centres = [[float(n[k+"_mm"]) for k in "xy"] for n in tables[uid]["nodes"]
+                           if "_Base_Chord_" in n["legacy_references"]]
+                require(len(centres)==4 and len(shape.Solids)==5, "Expected four cones")
+                for cone, xy in zip(shape.Solids[1:], centres):
+                    for actual, expected_xy in zip(list(cone.CenterOfMass)[:2], xy):
+                        close(actual, expected_xy, uid+" connector alignment")
+                result[uid]["bottom_plate"] = spec
             if obj.Component == "Top_Plate":
                 def bores(plate, inverse):
                     return sorted(tuple(round(n,5) for n in [*inverse.multVec(f.Surface.Center), f.Surface.Radius])

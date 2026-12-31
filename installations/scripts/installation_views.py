@@ -202,6 +202,15 @@ def screenshots(doc, folder):
             doc.Installation.Visibility = False
             for group in (doc.Cadastre, doc.Imagery, doc.Terrain):
                 group.Visibility = False
+            feet = [o for o in tower.Group if o.Component == "Bottom_Plate"]
+            if feet:
+                doc.Installation.Visibility = True
+                doc.Attachment_Points.Visibility = False
+                render("recess", base+[0,0,110], 630, 1.22, .58)
+                for obj in tower.Group:
+                    obj.Visibility = obj in feet
+                render("bottom_plate", base+[0,0,15], 405, .8, .57)
+                doc.Installation.Visibility = False
             doc.Structural_Reference.Visibility = True
             render("structure", base+[0,0,6000], 14200, 1.42, .5)
             render("interface", base+[0,0,7000], 2250, 1.25, .5)

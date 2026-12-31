@@ -1,0 +1,9 @@
+{
+  "installation": "installations/exports/fem2_permarig",
+  "bases": {"A": "recessed", "B": "recessed"},
+  "foundation": {
+    "cells": 24, "depth_cells": 8, "gap_m": 0.010,
+    "normal_N_m3": 150000000, "tangent_N_m3": 50000000,
+    "lateral_N_m3": 30000000, "mu": 0.40, "effective_width_m": 0.0483
+  }
+}
