@@ -32,7 +32,8 @@ def kernel():
         subprocess.run(["g++", "-std=c++17", "-O3", "-fPIC", "-shared",
                         str(HERE/"step.cpp"), "-o", str(so)], check=True)
         fn = ct.CDLL(str(so)).bounce
-    fn.argtypes = [ct.c_int]*6 + [ct.c_double]*5 + [ct.c_int] + [ct.c_void_p]*15
+    fn.argtypes = ([ct.c_int]*6 + [ct.c_double]*5 + [ct.c_int] + [ct.c_void_p]*16
+                   + [ct.c_int] + [ct.c_void_p]*2)
     fn.restype = ct.c_int
     return fn
 
@@ -141,12 +142,17 @@ class Run:
                     c["incoming"] or c["duration"]):
                 raise ValueError("Invalid periodic leg control")
             drive = np.empty((steps+1, 2))
+        tapes = getattr(self, 'tapes', None)
+        eyes = 0 if tapes is None else len(tapes)
+        contact = np.zeros((steps+1, 5)) if eyes else None
         arrays = (self.mass, self.nodes, self.laws, self.table, self.q, self.v,
-                  rows, states, tension, self.control, self.memory, self.off, heads, pump, drive)
+                  rows, states, tension, self.control, self.memory, self.off, heads, pump, drive,
+                  getattr(self, "rest", None))
         error = kernel()(len(self.mass), self.ring, self.n, len(PATHS), steps, stride or 1,
                          self.dt, self.rig.g, c["harness_m"]-c["com_m"],
                          c["leash_m"], c["EA_N"]/c["leash_m"], self.start,
-                         *(None if x is None else x.ctypes.data for x in arrays))
+                         *(None if x is None else x.ctypes.data for x in arrays), eyes,
+                         tapes.ctypes.data if eyes else None, contact.ctypes.data if eyes else None)
         if error >= 0 or not np.isfinite(rows).all():
             raise ArithmeticError(f"Bad trajectory in block starting at {self.start}, step {error}")
         self.start += steps
@@ -158,4 +164,9 @@ class Run:
             if not np.isfinite(drive).all():
                 raise ArithmeticError("Invalid pump state")
             history["reach_m"], history["release_W"] = drive.T
+        if eyes:
+            if not np.isfinite(contact).all():
+                raise ArithmeticError("Invalid tape state")
+            history.update(zip(("tape_J", "slip_loss", "main_work", "backup_work",
+                                "tape_N"), contact.T))
         return history, states, tension

@@ -12,7 +12,8 @@ def areas(m, width=.03, shield=1., body=.6):
     area[0,-1] = body
     for group, paths in enumerate(((3,7),(4,8),(5,),(0,),(9,)), 1):
         for j in paths:
-            half = .5*m.laws[j]['f2']*width*(shield if group==2 else 1.)
+            rest = m.rest[j] if hasattr(m, 'rest') else m.laws[j]['f2']
+            half = .5*rest*width*(shield if group==2 else 1.)
             area[group,m.nodes[j,:-1]] += half
             area[group,m.nodes[j,1:]] += half
     return area

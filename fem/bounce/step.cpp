@@ -1,5 +1,6 @@
 // Reuse the archived FEM 3.1 vector, constitutive and leash definitions.
 #include "../fall/step.cpp"
+#include "../tapes/contact.h"
 
 struct Control {
     double duration, incoming, leg_k, leg_start, stroke, push, rise;
@@ -58,7 +59,9 @@ extern "C" int bounce(int count, int ring, int n, int paths, int steps, int stri
                       const Interval* table, Vec* q, Vec* v, double* history,
                       Vec* states, double* tensions, const Control* c, double* memory,
                       double* off_time, const Vec* heads,
-                      const Pump* pump, double* drive) {
+                      const Pump* pump, double* drive, const double* rest,
+                      int eyes, Tape* tapes, double* contact) {
+    std::vector<Contact> prior(eyes);
     int a = count-3, b = a+1, w = b+1;
     std::vector<Vec> f(count);
     std::vector<double> field(n*paths);
@@ -107,14 +110,15 @@ extern "C" int bounce(int count, int ring, int n, int paths, int steps, int stri
                 Vec d = q[rnode]-q[lnode];
                 double l = std::sqrt(d.squared());
                 if (!(l>1e-12)) return t;
-                double e = l/law.rest-1, force = 0;
+                double L = rest ? rest[j*n+i] : law.rest;
+                double e = l/L-1, force = 0;
                 if (e>0) {
                     int h = law.first;
                     while (h<law.last && table[h+1].x<=e) ++h;
                     if (h==law.first) s.below = 1;
                     const auto& p = table[h];
                     force = p.force(e-p.x);
-                    s.elastic += law.rest*p.energy(e-p.x);
+                    s.elastic += L*p.energy(e-p.x);
                 }
                 if (K>0) {
                     double* m = memory+2*(j*n+i);
@@ -128,8 +132,8 @@ extern "C" int bounce(int count, int ring, int n, int paths, int steps, int stri
                     }
                     double x = std::max(0.,e-m[0]);
                     force += K*x;
-                    extra[rubber?3:4] += .5*law.rest*K*x*x;
-                    extra[rubber?5:6] += law.rest*K*x*x/tau;
+                    extra[rubber?3:4] += .5*L*K*x*x;
+                    extra[rubber?5:6] += L*K*x*x/tau;
                 }
                 if (force>0) {
                     Vec pull = d*(force/l);
@@ -145,6 +149,11 @@ extern "C" int bounce(int count, int ring, int n, int paths, int steps, int stri
             p[0]=s.min_force; p[1]=s.max_force; p[2]=s.length; p[3]=s.elastic;
             p[4]=s.below; p[5]=peak;
             p[6]=(j==3 || j==6 || j==7) ? gauge_peak(T,n,c->gauge/law.rest) : 0.;
+        }
+        for (int k=0; k<eyes; ++k) {
+            int path = int(tapes[k].path);
+            prior[k] = transfer(tapes[k],n,laws[path].rest,nodes+path*(n+1),
+                                q,f.data(),prior[k],v,t ? dt : 0.,contact+5*t);
         }
         if (save) std::copy(field.begin(),field.end(),tensions);
         // Sum all collinear terminal paths, including both limiter proxies.
