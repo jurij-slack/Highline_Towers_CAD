@@ -1,5 +1,5 @@
 {
-  "base": {"step_us": 500, "window": 1, "damping": 0.01},
+  "base": {"guy_rule": "trapezoid", "step_us": 500, "window": 1, "damping": 0.01},
   "cases": {
     "hold": {"source":"coarse", "hold":true},
     "standing": {"source":"standing"},

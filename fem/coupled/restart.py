@@ -6,11 +6,11 @@ import numpy as np
 
 from ..bounce.study import cases
 from .line import clone, install
-from .solver import Solver
+from .solver import Options, Solver
 from .verify import table
 
 
-def verify(name):
+def verify(name, rule="gradient"):
     ts, line = install(cases()[name])
     test = clone(line)
     test.control = test.control.copy()
@@ -29,7 +29,7 @@ def verify(name):
         for j, t in enumerate(ts)
     )
     assert residual < 1e-5 and structural < 2e-5 and gap < 1e-10
-    solver = Solver(ts, line)
+    solver = Solver(ts, line, Options(guy_rule=rule))
     for _ in range(600):
         solver.step()
     other = pickle.loads(pickle.dumps(solver))
@@ -56,4 +56,4 @@ def verify(name):
 
 
 if __name__ == "__main__":
-    table("restart", [verify(name) for name in ("standing", "both", "b150")])
+    table("restart", [verify(name, "trapezoid") for name in ("standing", "both", "b150")])

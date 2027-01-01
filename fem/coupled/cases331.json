@@ -1,0 +1,27 @@
+{
+  "base": {"guy_rule":"gradient", "structural_work_J":0.05},
+  "audit_coordinates": true,
+  "expected_failures": ["archive","old_zero","old_zero250","zero","zero250","micro500","micro250","B"],
+  "cases": {
+    "old_zero": {"source":"coarse","solver":{"damping":0,"guy_rule":"trapezoid"}},
+    "old_zero250": {"source":"coarse","solver":{"damping":0,"guy_rule":"trapezoid","step_us":250}},
+    "old_zero125": {"source":"medium","solver":{"damping":0,"guy_rule":"trapezoid","step_us":125}},
+    "zero": {"source":"coarse","solver":{"damping":0}},
+    "zero250": {"source":"coarse","solver":{"damping":0,"step_us":250}},
+    "micro500": {"source":"medium","solver":{"damping":0}},
+    "micro250": {"source":"medium","solver":{"damping":0,"step_us":250}},
+    "zero125": {"source":"medium","solver":{"damping":0,"step_us":125}},
+    "hold": {"source":"coarse","hold":true},
+    "old_standing": {"source":"standing","solver":{"guy_rule":"trapezoid"}},
+    "standing": {"source":"standing"},
+    "fine": {"source":"standing","solver":{"step_us":250}},
+    "fine125": {"source":"standing","solver":{"step_us":125}},
+    "old_both": {"source":"both","solver":{"guy_rule":"trapezoid"}},
+    "both": {"source":"both"},
+    "old_bounce": {"source":"b150","solver":{"guy_rule":"trapezoid"}},
+    "bounce": {"source":"b150"},
+    "old_fine": {"source":"standing","solver":{"step_us":250,"guy_rule":"trapezoid"}},
+    "B250": {"source":"coarse","layout":"B","solver":{"step_us":250}},
+    "B": {"source":"coarse","layout":"B"}
+  }
+}

@@ -30,8 +30,8 @@ def geometry(layout, n, entry, hardware, ring, walker):
     return install(c, layout, hardware)[0]
 
 
-def read(name):
-    folder = RUNS / name
+def read(name, root=RUNS):
+    folder = root / name
     info = json.loads((folder / "run.json").read_text())
     c = info["settings"]
     ts = geometry(

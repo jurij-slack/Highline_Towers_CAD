@@ -38,12 +38,17 @@ def kernel():
                 "-I" + str(headers),
                 "-I/usr/include/eigen3",
                 Path(__file__).with_name("residual.cpp"),
+                Path(__file__).with_name("guy.cpp"),
                 "-o",
                 so,
             ],
             check=True,
         )
-        fn = ct.CDLL(str(so)).evaluate
+        lib = ct.CDLL(str(so))
+        fn = lib.evaluate
+        fn.guy_step = lib.guy_step
+        fn.guy_step.argtypes = [ct.c_void_p] * 10
+        fn.guy_step.restype = ct.c_int
     fn.argtypes = [ct.c_void_p] * 14 + [ct.c_int, ct.c_void_p]
     fn.restype = ct.c_double
     return fn
@@ -217,6 +222,19 @@ class Tower:
             raise ArithmeticError("Invalid trial geometry or guy outside tensile chart")
         return r, new, out
 
+    def guy_step(self, start, end, audit=False):
+        """Twice the DG correction, mean anchor correction and optional interval work."""
+        q0, q1 = (np.ascontiguousarray(q, float) for q in (start, end))
+        if q0.shape != (self.nd,) or q1.shape != (self.nd,):
+            raise ValueError("Check guy coordinate dimensions")
+        change, anchor = np.empty(self.nd), np.empty(3)
+        data = np.empty((self.ng, self.ns, 5)) if audit else None
+        size, cfg, nodes, _, guys, poly, *_ = self.inputs
+        args = size, cfg, nodes, guys, poly, q0, q1, change, anchor, data
+        if kernel().guy_step(*(x.ctypes.data if x is not None else None for x in args)):
+            raise ArithmeticError("Invalid guy geometry or strain")
+        return change, anchor, data
+
     def unpack(self, y):
         a, b = 9 * self.nb, self.ng * (self.ns + 3)
         return (
@@ -280,15 +298,20 @@ class Tower:
             for i in range(color.max() + 1)
         ]
 
-    def tangent(self, q, force, history, freeze=True, h=3e-7):
+    def tangent(self, q, force, history, freeze=True, h=3e-7, *, guy_start=None):
         K = np.zeros((self.nd, self.nd))
         for ids, row, col in self.S:
             d = self.zero.copy()
             d[ids] = h
             pos = self.evaluate(q + d, force, history, freeze, False)[0]
             neg = self.evaluate(q - d, force, history, freeze, False)[0]
+            if guy_start is not None:
+                # Differentiate the whole doubled mean residual, including
+                # moving attachment transport. The old endpoint is fixed.
+                pos += self.guy_step(guy_start, q + d)[0]
+                neg += self.guy_step(guy_start, q - d)[0]
             K[row, col] = (pos[row] - neg[row]) / (2 * h)
-        if freeze:
+        if freeze and guy_start is None:
             self.asymmetry = np.max(abs(K - K.T)) / np.max(abs(K))
             K = (K + K.T) / 2
         return sparse.csc_matrix(K)

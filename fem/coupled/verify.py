@@ -88,9 +88,9 @@ def oscillator(mass=1.0, stiffness=1.0, resolution=100, sub=8):
     }
 
 
-def table(name, rows):
-    OUT.mkdir(exist_ok=True)
-    with (OUT / (name + ".csv")).open("w") as file:
+def table(name, rows, root=OUT):
+    root.mkdir(exist_ok=True)
+    with (root / (name + ".csv")).open("w") as file:
         w = csv.DictWriter(file, list(rows[0]), lineterminator="\n")
         w.writeheader()
         for row in rows:

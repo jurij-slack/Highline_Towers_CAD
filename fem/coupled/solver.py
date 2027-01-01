@@ -24,6 +24,7 @@ class Options:
     retries: int = 4
     rigid_replay: bool = False
     structural_work_J: float | None = 0.05
+    guy_rule: str = "gradient"
 
 
 @dataclass
@@ -37,11 +38,16 @@ class State:
     parts: np.ndarray
     applied: np.ndarray
     error: float = 0
+    work_change: float = 0
+    anchor_change: np.ndarray | None = None
 
 
 class Block:
     def __init__(self, t, mass, opt):
         self.t, self.opt = t, opt
+        if opt.guy_rule not in ("gradient", "trapezoid"):
+            raise ValueError("Unknown guy integration rule")
+        self.gradient = opt.guy_rule == "gradient" and getattr(t, "ng", 0) > 0
         alpha, beta = rayleigh(opt.damping)
         self.C = alpha * t.M + beta * t.K
         B = t.port[:, :6]
@@ -65,7 +71,7 @@ class Block:
         return State(t.q0, t.zero, t.zero, h, r, y, parts, t.port[:, :6].T @ t.force)
 
     def solve(self, s, dt, force, guess):
-        # 2 M (v1-v0)/dt + C (v0+v1) + R0+R1 = 2 mean(B^T F)
+        # 2 M (v1-v0)/dt + C (v0+v1) + R0+R1 + change = 2 mean(B^T F)
         # Freeze the line response except for the leading terminal inertia.
         t = self.t
         if dt not in self.cache:
@@ -82,14 +88,21 @@ class Block:
         for it in range(32):
             r, h, y = t.evaluate(x, np.zeros(3), s.soil, parts=parts)
             residual = r + rhs + A @ (x - pred)
+            anchor = None
+            if self.gradient:
+                change, anchor, _ = t.guy_step(s.q, x)
+                residual += change
             err = np.max(abs(residual)) * 0.5
             if err < self.opt.newton:
                 acc = (2 / dt**2) * (x - pred)
                 v = s.v + dt * acc
                 applied = force + self.add @ (guess[:6] - acc[:6])
-                return State(x, v, acc, h, r, y, parts, applied, err), it
+                work = 0.5 * change @ (x - s.q) if self.gradient else 0.0
+                return State(x, v, acc, h, r, y, parts, applied, err, work, anchor), it
             if it in (9, 18, 26):
-                effective = A + t.tangent(x, np.zeros(3), s.soil, False, 3e-8)
+                effective = A + t.tangent(
+                    x, np.zeros(3), s.soil, False, 3e-8, guy_start=s.q if self.gradient else None
+                )
                 lu = splu(effective)
                 self.cache[dt] = A, effective, lu
             x -= lu.solve(residual)
@@ -188,6 +201,7 @@ class Solver:
                         for p, s in zip(start, end):
                             delta = s.y[-6] + s.y[-5] - p.y[-6] - p.y[-5]
                             defect = delta + s.y[-4] - 0.5 * (s.r + p.r) @ (s.q - p.q)
+                            defect -= s.work_change
                             if abs(defect) > opt.structural_work_J:
                                 raise ArithmeticError(("Structural work", line.start, defect))
                         start = end

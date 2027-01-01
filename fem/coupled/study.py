@@ -51,6 +51,8 @@ class Account:
             return self.m @ x[t.nn * 6 :].reshape(t.ng, -1, 3)[:, -1] / 6
 
         ground, anchor = (np.array(self.reactions(s)) + self.reactions(p)) * 0.5
+        if s.anchor_change is not None:
+            anchor += s.anchor_change
         anchor += eliminated(s.acc)
         drag = -self.T.T @ cv
         mv = t.M @ s.v
@@ -151,6 +153,8 @@ def collect(line, states, accounts, files, events, result=None):
         files, ([s.q for s in states], [s.y for s in states], line.origin + line.q @ line.basis)
     ):
         file.write(np.asarray(data, dtype=np.float32).tobytes())
+    if len(files) == 4:
+        files[3].write(np.asarray([s.q for s in states], dtype=np.float64).tobytes())
     # Do not keep views into entire microstep histories.
     return {
         k: v.copy() if isinstance(v, np.ndarray) and v.base is not None else v
@@ -217,6 +221,8 @@ def run(name, spec, root=RUNS, seconds=None):
     events = []
     start = perf_counter()
     files = [(dest / k).open("wb") for k in ("q", "output", "position")]
+    if spec.get("audit_coordinates"):
+        files.append((dest / "q64").open("wb"))
     try:
         rows.append(collect(l, solver.states, accounts, files, events))
         for i in range(count):

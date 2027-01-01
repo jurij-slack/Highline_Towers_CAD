@@ -86,3 +86,7 @@ Thumbs.db
 # FEM 3.3a coupled histories, figures and films
 /fem/results33a/runs/
 /fem/results33a/figures/
+
+# FEM 3.3a.1 integration histories and media
+/fem/results33a1/runs/
+/fem/results33a1/figures/

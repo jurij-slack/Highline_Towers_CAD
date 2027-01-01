@@ -1,0 +1,13 @@
+first,second,screen_first,screen_second,com_rms_mm,early_A_rms_N,full_A_rms_N
+old_zero,zero,FAIL,FAIL,13.3703896,41.7540386,496.053969
+old_zero250,zero250,FAIL,FAIL,9.66218464,49.3893602,492.994359
+old_zero125,zero125,pass,pass,7.75083453,32.3810044,495.882361
+old_standing,standing,pass,pass,13.7018584,36.7113313,480.160441
+old_both,both,pass,pass,5.67183545,18.0826681,269.931167
+old_bounce,bounce,pass,pass,2.85734432,0.00841970636,96.1843164
+old_fine,fine,pass,pass,9.13099506,32.8318114,476.787729
+standing,fine,pass,pass,14.8973416,49.3790213,487.911913
+fine,fine125,pass,pass,9.51509982,48.1573378,493.727368
+micro500,micro250,FAIL,FAIL,15.1548288,67.3040084,489.775367
+micro250,zero125,FAIL,pass,9.56532427,47.1490477,506.173306
+B,B250,FAIL,pass,7.10091156,45.4398888,550.247331
