@@ -32,7 +32,7 @@ def kernel():
         subprocess.run(["g++", "-std=c++17", "-O3", "-fPIC", "-shared",
                         str(HERE/"step.cpp"), "-o", str(so)], check=True)
         fn = ct.CDLL(str(so)).bounce
-    fn.argtypes = [ct.c_int]*6 + [ct.c_double]*5 + [ct.c_int] + [ct.c_void_p]*13
+    fn.argtypes = [ct.c_int]*6 + [ct.c_double]*5 + [ct.c_int] + [ct.c_void_p]*15
     fn.restype = ct.c_int
     return fn
 
@@ -117,7 +117,7 @@ class Run:
         self.off = np.array([-1. if c["incoming"] else c["duration"]])
         self.start = 0
 
-    def advance(self, steps, stride=None, *, heads=None):
+    def advance(self, steps, stride=None, *, heads=None, pump=None):
         """Optional moving boundaries use the same local convention as Model.integrate."""
         if heads is not None:
             heads = np.ascontiguousarray(heads, dtype=float)
@@ -132,8 +132,17 @@ class Run:
             samples = steps//stride+1
             states = np.empty((samples, 2, *self.q.shape))
             tension = np.empty((samples, len(PATHS), self.n))
+        drive = None
+        if pump is not None:
+            pump = np.ascontiguousarray(pump, dtype=float)
+            if (pump.shape != (7,) or not np.isfinite(pump).all() or
+                    min(pump[:4]) <= 0 or pump[4] < 0 or pump[5] <= 0 or
+                    pump[1]*2 > pump[0] or not 0 <= pump[6] < c["leg_start"] or
+                    c["incoming"] or c["duration"]):
+                raise ValueError("Invalid periodic leg control")
+            drive = np.empty((steps+1, 2))
         arrays = (self.mass, self.nodes, self.laws, self.table, self.q, self.v,
-                  rows, states, tension, self.control, self.memory, self.off, heads)
+                  rows, states, tension, self.control, self.memory, self.off, heads, pump, drive)
         error = kernel()(len(self.mass), self.ring, self.n, len(PATHS), steps, stride or 1,
                          self.dt, self.rig.g, c["harness_m"]-c["com_m"],
                          c["leash_m"], c["EA_N"]/c["leash_m"], self.start,
@@ -144,4 +153,9 @@ class Run:
         for i in (3,10,13,20):
             width = 2 if i==3 else 3
             rows[:,i:i+width] = rows[:,i:i+width] @ self.basis[:width,:width]
-        return dict(zip(self.columns, rows.T)), states, tension
+        history = dict(zip(self.columns, rows.T))
+        if drive is not None:
+            if not np.isfinite(drive).all():
+                raise ArithmeticError("Invalid pump state")
+            history["reach_m"], history["release_W"] = drive.T
+        return history, states, tension

@@ -61,7 +61,7 @@ class Rig:
         self.main, self.backup = (lib.webbing(c["outer_" + k]) for k in ("main", "backup"))
         self.hardware = sum(c["hardware_kg"].values())
 
-    def solve(self, ends, cut=None, seed=None, target=None):
+    def solve(self, ends, cut=None, seed=None, target=None, *, end_B=None):
         """Close all three chains. Missing cut selects the unloaded inverse problem."""
         a, b = np.asarray(ends)
         dx = b - a
@@ -143,7 +143,7 @@ class Rig:
             d, _ = chain("centre", self.centre, self.centre_mass, H, v, person)
             advance(d, self.centre_mass + person)
             outer("B", hb, vb)
-            d, right = chain("end_B", self.end, self.end_mass, H, v)
+            d, right = chain("end_B", self.end if end_B is None else end_B, self.end_mass, H, v)
             advance(d, self.end_mass)
             error = [*(start - [span, dx[2]]), *mismatch]
             if cut is None or controlled:

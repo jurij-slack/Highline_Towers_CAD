@@ -6,6 +6,33 @@ struct Control {
     double rubber_K, rubber_tau, web_K, web_tau, gauge;
 };
 
+// Optional periodic reach for fixed-support pumping. Start extended, shorten
+// at the upper turn and lengthen half a period later. The first cycle seeds
+// motion from rest. Slip progressively removes load-bearing contact area.
+struct Pump {
+    double period, rise, limit, fade, release, delay, stroke;
+};
+
+static double ramp(double u) { return u*u*(3-2*u); }
+
+static void pumping(const Pump& p, const Control& c, double time, double gap,
+                    double& foot, double& leg, double& speed, double* output) {
+    double phase = std::fmod(std::max(0., time-p.delay), p.period);
+    bool extend = phase >= .5*p.period;
+    double u = std::clamp((phase-(extend ? .5*p.period : 0.))/p.rise,0.,1.);
+    double reach = c.leg_start-p.stroke*(extend ? 1-ramp(u) : ramp(u));
+    speed = (extend ? 1 : -1)*p.stroke*6*u*(1-u)/p.rise;
+    double compression = std::max(0.,reach-gap);
+    double force = std::min(p.limit, c.leg_k*compression);
+    // Exact primitive including the constant-force plateau.
+    double stored = force*(compression-.5*force/c.leg_k);
+    double slip = std::clamp((time-p.release)/p.fade,0.,1.);
+    foot = (1-ramp(slip))*force;
+    leg = (1-ramp(slip))*stored;
+    output[0] = reach;
+    output[1] = 6*slip*(1-slip)*stored/p.fade;
+}
+
 // Piecewise constant stress per rest interval. A sliding box reaches its
 // maximum with at least one edge at a knot. Examine both fractional ends.
 static double gauge_peak(const double* t, int n, double width) {
@@ -30,7 +57,8 @@ extern "C" int bounce(int count, int ring, int n, int paths, int steps, int stri
                       int start, const double* mass, const int* nodes, const Path* laws,
                       const Interval* table, Vec* q, Vec* v, double* history,
                       Vec* states, double* tensions, const Control* c, double* memory,
-                      double* off_time, const Vec* heads) {
+                      double* off_time, const Vec* heads,
+                      const Pump* pump, double* drive) {
     int a = count-3, b = a+1, w = b+1;
     std::vector<Vec> f(count);
     std::vector<double> field(n*paths);
@@ -46,7 +74,9 @@ extern "C" int bounce(int count, int ring, int n, int paths, int steps, int stri
         double time = (start+t)*dt;
         double gap = q[w].z-q[ring].z;
         double foot = 0, leg = 0, speed = 0;
-        if (c->incoming>0) {
+        if (pump) {
+            pumping(*pump,*c,time,gap,foot,leg,speed,drive+2*t);
+        } else if (c->incoming>0) {
             double u = std::clamp((time-c->push)/c->rise,0.,1.);
             double reach = c->leg_start+c->stroke*u*u*(3-2*u);
             if (*off_time<0 && v[w].z>0 && gap>=reach) *off_time=time;
@@ -158,7 +188,7 @@ extern "C" int bounce(int count, int ring, int n, int paths, int steps, int stri
         row[23] = .5*mass[w]*row[6]*row[6];
         row[24] = mass[w]*g*row[5];
         row[25] = f[ring].z;
-        extra[9] = foot*(c->incoming>0 ? speed : row[6]-row[9]);
+        extra[9] = foot*(pump || c->incoming>0 ? speed : row[6]-row[9]);
         extra[10] = foot*row[6];
         if (save) {
             states += 2*count;
