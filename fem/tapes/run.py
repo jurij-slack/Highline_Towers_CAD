@@ -57,40 +57,56 @@ def simulate(case,kind,name,n=40,us=10,shield=1.,freq=0.,elastic=False,seconds=N
     wave = kind=='wave'
     release = CLOCK.get(kind,100.)
     count = integer(1000*(seconds or (8. if wave else release+14)))
-    stride = integer(.001/m.dt)
     control = [3.3,.55,2600.,.010,release,.1,0. if wave else .35]
-    drag = Air(m,shield=shield)
-    initial = m.tapes.copy()
     # Smooth patch on A main. Set pulse energy exactly or normalize applied force.
     ids = m.nodes[3,1:-1]
     patch = np.exp(-.5*((np.arange(1,n)*CUT/n-6.2)/1.)**2)
     if wave and not freq:
         m.v[ids,1] = patch*np.sqrt(1./(m.mass[ids] @ patch**2))
+    def drive(start):
+        dp = (.002*.8*np.sin(2*np.pi*freq*start*.001))*patch/patch.sum()
+        return ids,dp[:,None]*[0,1,0]
+
+    fields = integrate(m,count,control,air=not wave,shield=shield,
+                       sample=2 if wave else 10,drive=drive if freq else None)
+    store(RUNS,dict(case=case,kind=kind,name=name,n=n,us=us,shield=shield,freq=freq,
+                    elastic=elastic,release=release),fields)
+
+
+def integrate(m,count,control,*,air,shield=1.,sample=10,drive=None,vectors=False):
+    """Even millisecond duration, optional external impulses at 2 ms boundaries."""
+    release = control[4]
+    stride = integer(.001/m.dt)
+    drag = Air(m,shield=shield)
+    initial = m.tapes.copy()
+    keys = ['cell_A_N','cell_B_N','A_N_N']
+    if vectors:
+        keys.extend(['A_E_N','A_U_N','B_E_N','B_N_N','B_U_N','leash_N','foot_N'])
     impulse = m.mass @ m.v
     work = dict.fromkeys(POWERS,0.)
     positive = lost = worst = momentum = limiter = web = contact = 0.
     forced = friction = main = backup = 0.
     gap = np.inf
     low, high = np.inf, -np.inf
-    data = np.empty((count,3))
+    data = np.empty((count,len(keys)))
     frames, labels, history = [], [], []
     step_ms = 2
     for start in range(0,count,step_ms):
-        if wave or start%10==0:
+        if start%sample==0:
             frames.append(np.array([m.q,m.v],dtype='f4'))
             labels.append(m.tapes[:,[2,7,8]].copy())
         stage = int(start>=round(release*1000))+int(start>=round(release*1000)+3000)
-        if freq:
-            dp = (.002*.8*np.sin(2*np.pi*freq*start*.001))*patch/patch.sum()
-            dv = dp/m.mass[ids]
-            forced += dp @ (m.v[ids,1]+.5*dv)
-            impulse[1] += dp.sum()
-            m.v[ids,1] += dv
-        if not wave:
+        if drive:
+            ids,dp = drive(start)
+            dv = dp/m.mass[ids,None]
+            forced += np.sum(dp*(m.v[ids]+.5*dv))
+            impulse += dp.sum(axis=0)
+            m.v[ids] += dv
+        if air:
             impulse[2] += drag.step(m,.001,stage)[0]
         h = m.advance(step_ms*stride,pump=control)[0]
         if start==0:
-            zero = sum(v[0] for k,v in h.items() if k.endswith('_J'))
+            zero = sum(v[0] for k,v in h.items() if k.endswith('_J')) + drag.loss - forced
             tape0 = h['tape_J'][0] if len(initial) else 0.
         ledger(m,h,impulse,work,zero)
         positive = integral(np.maximum(0,h['muscle_W']),m.dt,positive)[-1]
@@ -115,28 +131,31 @@ def simulate(case,kind,name,n=40,us=10,shield=1.,freq=0.,elastic=False,seconds=N
         if on.any():
             gap = min(gap,(h['com_z_m']-h['ring_z_m'])[on].min())
         low,high = min(low,h['cell_A_N'].min()),max(high,h['cell_A_N'].max())
-        for j,key in enumerate(('cell_A_N','cell_B_N','A_N_N')):
+        for j,key in enumerate(keys):
             y = h[key]
             data[start:start+step_ms,j] = (.5*(y[:-1]+y[1:])).reshape(-1,stride).mean(1)
         total = h['total_J'][-1]
-        if not wave:
+        if air:
             dp,de = drag.step(m,.001,stage)
             impulse[2] += dp
             total -= de
         history.append([total,work['muscle'],positive,work['web'],work['rubber'],lost,
                         drag.loss,forced,friction,main,backup,tape,h['error_J'][-1]])
-    spatial = list(drag.rows())
-    report = dict(case=case,kind=kind,name=name,n=n,us=us,shield=shield,freq=freq,
-                  elastic=elastic,release=release,zero=zero,tape0=tape0,error_J=worst,
+    report = dict(zero=zero,tape0=tape0,error_J=worst,
                   momentum_Ns=momentum,contact_J=contact,min_A_N=low,max_A_N=high,
                   web_N=web,limiter_N=limiter,gap_m=gap,
                   passed=bool(worst<=2.5 and momentum<=.001 and gap>0))
-    meta = json.dumps([report,spatial],default=float,allow_nan=False)
-    np.savez(RUNS/f'{case}.npz',meta=meta,history=history,cell=data,frames=frames,
+    return report,list(drag.rows()),dict(history=history,cell=data,frames=frames,
              labels=labels,initial=initial,tapes=m.tapes,nodes=m.nodes,rest=m.rest,
              mass=m.mass,ring=m.ring)
-    print(case,round(worst,7),round(contact,7),round(momentum,9),round(friction,6),
-          round(high),report['passed'],flush=True)
+
+
+def store(dest,config,fields):
+    report,spatial,arrays = fields
+    case = config['case']
+    meta = json.dumps([config|report,spatial],default=float,allow_nan=False)
+    np.savez(dest/f'{case}.npz',meta=meta,**arrays)
+    print(case,report,flush=True)
 
 
 def execute(item):

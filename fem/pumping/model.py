@@ -7,8 +7,8 @@ OUT = PRIOR.parent/'results33c'
 RUNS = OUT/'runs'
 
 
-def occupied(n=8, us=10, scale=1., cut=None, rubber_K=4400., web_K=120000.):
-    rig = tree(n=n, scale=scale)
+def occupied(n=8, us=10, scale=1., cut=None, rubber_K=4400., web_K=120000., extra=.025):
+    rig = tree(n=n, scale=scale, extra=extra)
     c = defaults() | dict(walker_kg=74., leash_m=1.25, elements=n, step_us=us,
                           installation=dict(ends_m=ENDS, cut_m=cut),
                           rubber_K=rubber_K, web_K=web_K, leg_start=1.08, stroke=0.)

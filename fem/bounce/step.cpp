@@ -60,7 +60,7 @@ extern "C" int bounce(int count, int ring, int n, int paths, int steps, int stri
                       Vec* states, double* tensions, const Control* c, double* memory,
                       double* off_time, const Vec* heads,
                       const Pump* pump, double* drive, const double* rest,
-                      int eyes, Tape* tapes, double* contact) {
+                      int eyes, Tape* tapes, double* contact, double shear) {
     std::vector<Contact> prior(eyes);
     int a = count-3, b = a+1, w = b+1;
     std::vector<Vec> f(count);
@@ -77,8 +77,26 @@ extern "C" int bounce(int count, int ring, int n, int paths, int steps, int stri
         double time = (start+t)*dt;
         double gap = q[w].z-q[ring].z;
         double foot = 0, leg = 0, speed = 0;
+        double side = 0;
         if (pump) {
             pumping(*pump,*c,time,gap,foot,leg,speed,drive+2*t);
+            if (shear>=0) {
+                // Undo the inherited lateral guide (including during leash loading).
+                f[w].y = -row[4];
+                row[4] = 0;
+                // Potential b * k_y * dy^2/2 * S(compression/0.04).
+                // Its normal derivative enters both muscle work and contact.
+                double dy = q[w].y-q[ring].y;
+                double u = std::clamp((drive[2*t]-gap)/.04,0.,1.);
+                double slip = std::clamp((time-pump->release)/pump->fade,0.,1.);
+                double b = 1-ramp(slip), energy = .5*shear*dy*dy;
+                foot += b*energy*6*u*(1-u)/.04;
+                leg += b*energy*ramp(u);
+                drive[2*t+1] += 6*slip*(1-slip)*energy*ramp(u)/pump->fade;
+                side = -b*shear*dy*ramp(u);
+                f[w].y += side;
+                f[ring].y -= side;
+            }
         } else if (c->incoming>0) {
             double u = std::clamp((time-c->push)/c->rise,0.,1.);
             double reach = c->leg_start+c->stroke*u*u*(3-2*u);
@@ -160,7 +178,7 @@ extern "C" int bounce(int count, int ring, int n, int paths, int steps, int stri
         extra[7] = field[0]+field[n]+field[2*n];
         extra[8] = field[10*n-1]+field[11*n-1]+field[12*n-1];
         Vec momentum{};
-        double kinetic = 0, gravity = 0;
+        double kinetic = 0, gravity = 0, walker_y = 0;
         for (int i=0; i<count; ++i) {
             bool free = i<a || i==w;
             Vec kick = free ? f[i]*(.5*dt/mass[i]) : Vec{};
@@ -175,6 +193,7 @@ extern "C" int bounce(int count, int ring, int n, int paths, int steps, int stri
                 gravity += mass[i]*g*q[i].z;
             }
             if (i==w) {
+                walker_y = v[i].y;
                 row[5] = q[i].z; row[6] = v[i].z; row[7] = f[i].z/mass[i];
             }
             if (i==ring) { row[8] = q[i].z; row[9] = v[i].z; }
@@ -194,11 +213,11 @@ extern "C" int bounce(int count, int ring, int n, int paths, int steps, int stri
         row[17] = std::sqrt(f[b].squared());
         row[18] = kinetic; row[19] = gravity;
         row[20] = momentum.x; row[21] = momentum.y; row[22] = momentum.z;
-        row[23] = .5*mass[w]*row[6]*row[6];
+        row[23] = .5*mass[w]*(row[6]*row[6]+walker_y*walker_y);
         row[24] = mass[w]*g*row[5];
         row[25] = f[ring].z;
         extra[9] = foot*(pump || c->incoming>0 ? speed : row[6]-row[9]);
-        extra[10] = foot*row[6];
+        extra[10] = foot*row[6]+side*walker_y;
         if (save) {
             states += 2*count;
             tensions += paths*n;

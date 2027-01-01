@@ -33,7 +33,7 @@ def kernel():
                         str(HERE/"step.cpp"), "-o", str(so)], check=True)
         fn = ct.CDLL(str(so)).bounce
     fn.argtypes = ([ct.c_int]*6 + [ct.c_double]*5 + [ct.c_int] + [ct.c_void_p]*16
-                   + [ct.c_int] + [ct.c_void_p]*2)
+                   + [ct.c_int] + [ct.c_void_p]*2 + [ct.c_double])
     fn.restype = ct.c_int
     return fn
 
@@ -125,6 +125,8 @@ class Run:
             if heads.shape != (steps+1, 3, 2, 3) or not np.isfinite(heads).all():
                 raise ValueError("Check prescribed head histories")
         c = self.c
+        if self.mass[-1] <= 0:
+            raise ValueError("Cannot advance a static-only unloaded mesh")
         if not 0 <= steps <= 1000000 or (stride is not None and stride<1):
             raise ValueError("Invalid step count or stride")
         rows = np.empty((steps+1, len(self.columns)))
@@ -142,6 +144,9 @@ class Run:
                     c["incoming"] or c["duration"]):
                 raise ValueError("Invalid periodic leg control")
             drive = np.empty((steps+1, 2))
+        shear = c.get("foot_shear_N_m", -1.)
+        if "foot_shear_N_m" in c and (pump is None or shear < 0 or not np.isfinite(shear)):
+            raise ValueError("Lateral walker requires pump and nonnegative shear stiffness")
         tapes = getattr(self, 'tapes', None)
         eyes = 0 if tapes is None else len(tapes)
         contact = np.zeros((steps+1, 5)) if eyes else None
@@ -152,7 +157,7 @@ class Run:
                          self.dt, self.rig.g, c["harness_m"]-c["com_m"],
                          c["leash_m"], c["EA_N"]/c["leash_m"], self.start,
                          *(None if x is None else x.ctypes.data for x in arrays), eyes,
-                         tapes.ctypes.data if eyes else None, contact.ctypes.data if eyes else None)
+                         tapes.ctypes.data if eyes else None, contact.ctypes.data if eyes else None, shear)
         if error >= 0 or not np.isfinite(rows).all():
             raise ArithmeticError(f"Bad trajectory in block starting at {self.start}, step {error}")
         self.start += steps

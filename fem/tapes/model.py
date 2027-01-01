@@ -40,21 +40,27 @@ def layout(seed=None, **props):
     return tuple(sides)
 
 
-def install(sides=((), ()), n=40, us=10, elastic=False):
+def install(sides=((), ()), n=40, us=10, elastic=False, *,
+            cut=CUT, excess=.025, unloaded=False):
+    """Unloaded is a static-only state with a zero-mass walker placeholder."""
     K = dict(web_K=0., rubber_K=0.) if elastic else {}
-    m = occupied(n=n, us=us, cut=CUT, scale=SCALED, **K)
+    m = occupied(n=n, us=us, cut=cut, scale=SCALED, extra=excess, **K)
+    if unloaded:
+        m.q[:] = m.q0
+        m.mass[-1] = 0.
+    m.cut = cut
     m.rest = np.repeat(m.laws['f2'], n).reshape(-1, n)
     m.bays = []
     contacts = []
     if len(sides) != 2:
         raise ValueError('Specify both outer pairs')
     for j, tapes in zip((3, 7), sides):
-        lengths = np.diff([0., *(t.backup for t in tapes), CUT*EXTRA])
-        if (not np.isfinite(lengths).all() or min(lengths) <= 0 or min(np.diff([0., *(t.main for t in tapes), CUT])) <= 0
+        lengths = np.diff([0., *(t.backup for t in tapes), cut*(1+excess)])
+        if (not np.isfinite(lengths).all() or min(lengths) <= 0 or min(np.diff([0., *(t.main for t in tapes), cut])) <= 0
                 or any(min(t.mu,t.clearance)<0 or t.k<=0 for t in tapes)):
             raise ValueError('Check labels and contact law')
         # Conform only the backup mesh. Preserve its exact cut, density and area.
-        edges = np.rint(np.r_[0., lengths.cumsum()] * n/(CUT*EXTRA)).astype(int)
+        edges = np.rint(np.r_[0., lengths.cumsum()] * n/(cut*(1+excess))).astype(int)
         if np.diff(edges).min() < 4:
             raise ValueError('Refine the shortest bay')
         nodes = m.nodes[j+1]
@@ -86,7 +92,7 @@ def equilibrium(m):
     End forces include the half weights. At each tape the difference in
     adjacent pulls determines both the connector vector and the main load.
     """
-    g, n, rig = m.rig.g, m.n, m.rig
+    g, n, rig, cut = m.rig.g, m.n, m.rig, m.cut
     paths = [0,3,5,7,9]
     spine = np.r_[np.concatenate([m.nodes[j,:-1] for j in paths]),m.nodes[9,-1]]
     loads = np.zeros((len(spine),2))
@@ -108,8 +114,8 @@ def equilibrium(m):
     left = np.arange(len(path))+(path==7)
     mobile = fixed==0
     lengths = np.array([r.sum() for _,r in bays])
-    pitch = CUT/n
-    zero = -m.standing['pulls_N'][1,[0,2]]
+    pitch = cut/n
+    zero = -(m.standing if m.mass[-1] else m.unloaded)['pulls_N'][1,[0,2]]
     zero[1] -= g*m.mass.sum()
     # Forces increasing by the lumped weights give each bay's polygon.
     bay_index = np.repeat(np.arange(len(bays)), [len(r) for _,r in bays])
@@ -136,7 +142,7 @@ def equilibrium(m):
         pull = x[:2]-load[:-1].cumsum(axis=0)
         norm = np.linalg.norm(pull,axis=1)
         rubber, main, centre, other, end = norm.reshape(5,n)
-        outer = CUT*(1+rig.main.strain(np.r_[main,other])[0])
+        outer = cut*(1+rig.main.strain(np.r_[main,other])[0])
         elastic = rig.bungee.rest_m*(1+rig.bungee.strain(np.r_[rubber,end])[0])
         size = np.r_[elastic[:n],outer[:n],parallel(centre,rig.centre)[0],
                      outer[n:],elastic[n:]]/n
@@ -174,5 +180,5 @@ def equilibrium(m):
         raise ArithmeticError((result.message,abs(result.fun).max()))
     residual(result.x,True)
     for j in (3,7):
-        if min(np.diff(np.r_[0.,m.tapes[m.tapes[:,0]==j,2],CUT]))<=0:
+        if min(np.diff(np.r_[0.,m.tapes[m.tapes[:,0]==j,2],cut]))<=0:
             raise ArithmeticError('Static solution outside ordered outer path')
