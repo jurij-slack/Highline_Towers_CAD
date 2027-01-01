@@ -41,7 +41,7 @@ class Run:
     """Own mutable integration state and reuse FEM 3.1's exact mesh builder."""
     _mesh = Model._mesh
 
-    def __init__(self, c):
+    def __init__(self, c, *, fixed_rig=None):
         for k in settings():
             if not np.isfinite(c[k]) or c[k] <= 0:
                 raise ValueError(f"Expected positive finite {k}")
@@ -51,17 +51,26 @@ class Run:
                 c["bandwidth_Hz"]<=0):
             raise ValueError("Check body, leg, leash and instrument parameters")
         self.c = c.copy()
-        d = baseline()
-        lc2, cfg = d["states"]["LC2"]["line"], d["source"]["config"]
-        cfg["mesh"]["line"] = self.n = c["elements"]
-        cfg["gravity_m_s2"] = c["gravity_m_s2"]
         inst = c["installation"]
-        cfg["rig"].update(inst.get("rig", {}))
-        self.rig = rig = Rig(cfg)
+        self.n = c["elements"]
+        if fixed_rig is None:
+            d = baseline()
+            lc2, cfg = d["states"]["LC2"]["line"], d["source"]["config"]
+            cfg["mesh"]["line"] = self.n
+            cfg["gravity_m_s2"] = c["gravity_m_s2"]
+            cfg["rig"].update(inst.get("rig", {}))
+            rig = Rig(cfg)
+            ends = np.array(inst.get("ends_m", lc2["ends_m"]), float)
+            cut = inst.get("cut_m", lc2["cut_m"])
+        else:
+            # Explicit inventory and supports, independent of tower installation files.
+            rig = fixed_rig
+            if rig.n != self.n or rig.g != c["gravity_m_s2"]:
+                raise ValueError("Inconsistent mesh or gravity")
+            ends, cut = np.array(inst["ends_m"], float), inst["cut_m"]
+        self.rig = rig
         if c.get("split") and self.n < 4:
             raise ValueError("Need interior nodes to split the centre")
-        ends = np.array(inst.get("ends_m", lc2["ends_m"]), float)
-        cut = inst.get("cut_m", lc2["cut_m"])
         if cut is None:
             cut = rig.solve(ends)[0]["cut_m"]
         self.origin = ends[0]

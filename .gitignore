@@ -90,3 +90,6 @@ Thumbs.db
 # FEM 3.3a.1 integration histories and media
 /fem/results33a1/runs/
 /fem/results33a1/figures/
+
+# FEM 3.3b decimated histories. Keep compact evidence and overlay plots.
+/fem/results33b/runs/

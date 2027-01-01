@@ -1,0 +1,206 @@
+{
+  "span_m": 50,
+  "anchors": "trees",
+  "bungee_each_end": "B_4_56",
+  "date": "2027-01-01",
+  "units": "kN",
+  "method": "Zero-based data indices after 15 header rows. Approximate time = index * plot duration / (N-1). Selected peaks are unconfirmed events. Amplitude = half of peak minus subsequent minimum before next peak. OLS log amplitude vs cycle index from second rebound onward. System force decay only.",
+  "runs": [
+    {
+      "file": "LineScale_51BA87_1798814769283.csv",
+      "label": "12:02:32",
+      "N": 6368,
+      "plot_duration_s": 256,
+      "min_kN": 1.39,
+      "max_kN": 3.54,
+      "selected_peaks": [
+        {
+          "index": 5487,
+          "approx_s": 220.62,
+          "peak": 3.54,
+          "previous_min": 1.42,
+          "next_peak": 2.85
+        },
+        {
+          "index": 5651,
+          "approx_s": 227.21,
+          "peak": 3.45,
+          "previous_min": 1.44,
+          "next_peak": 2.86
+        }
+      ]
+    },
+    {
+      "file": "LineScale_51BA87_1798814706794.csv",
+      "label": "12:05:53",
+      "N": 4590,
+      "plot_duration_s": 192,
+      "min_kN": 1.23,
+      "max_kN": 3.76,
+      "selected_peaks": [
+        {
+          "index": 475,
+          "approx_s": 19.87,
+          "peak": 3.76,
+          "previous_min": 1.29,
+          "next_peak": 3.26
+        },
+        {
+          "index": 2787,
+          "approx_s": 116.61,
+          "peak": 3.69,
+          "previous_min": 1.23,
+          "next_peak": 3.13
+        },
+        {
+          "index": 3822,
+          "approx_s": 159.91,
+          "peak": 3.71,
+          "previous_min": 1.23,
+          "next_peak": 3.1
+        }
+      ]
+    },
+    {
+      "file": "LineScale_51BA87_1798814625827.csv",
+      "label": "12:09:41",
+      "N": 5414,
+      "plot_duration_s": 223,
+      "min_kN": 1.55,
+      "max_kN": 3.12,
+      "selected_peaks": [
+        {
+          "index": 861,
+          "approx_s": 35.47,
+          "peak": 3.12,
+          "previous_min": 1.6,
+          "next_peak": 2.68
+        }
+      ],
+      "decay": {
+        "reference_peak_index": 861,
+        "rebound_peak_indices": [
+          939,
+          1021,
+          1107,
+          1189,
+          1271,
+          1350,
+          1430,
+          1510,
+          1590,
+          1665,
+          1746,
+          1822,
+          1904,
+          1984,
+          2066,
+          2145
+        ],
+        "amplitudes_kN": [
+          0.405,
+          0.275,
+          0.245,
+          0.205,
+          0.18,
+          0.16,
+          0.15,
+          0.125,
+          0.115,
+          0.095,
+          0.085,
+          0.075,
+          0.065,
+          0.055,
+          0.05
+        ],
+        "log_decrement": 0.13115836402712167,
+        "fit_log_intercept": -1.0285655536502472,
+        "half_life_cycles": 5.284811118996669,
+        "approx_period_s": 3.307540049088174
+      }
+    },
+    {
+      "file": "LineScale_51BA87_1798814580167.csv",
+      "label": "12:14:01",
+      "N": 5964,
+      "plot_duration_s": 255,
+      "min_kN": 1.23,
+      "max_kN": 3.45,
+      "selected_peaks": [
+        {
+          "index": 725,
+          "approx_s": 31.0,
+          "peak": 3.33,
+          "previous_min": 1.28,
+          "next_peak": 2.8
+        },
+        {
+          "index": 1746,
+          "approx_s": 74.67,
+          "peak": 3.43,
+          "previous_min": 1.25,
+          "next_peak": 2.93
+        },
+        {
+          "index": 4248,
+          "approx_s": 181.66,
+          "peak": 3.45,
+          "previous_min": 1.23,
+          "next_peak": 2.92
+        }
+      ]
+    },
+    {
+      "file": "LineScale_51BA87_1798814527097.csv",
+      "label": "12:17:23",
+      "N": 4591,
+      "plot_duration_s": 195,
+      "min_kN": 1.19,
+      "max_kN": 3.61,
+      "selected_peaks": [
+        {
+          "index": 847,
+          "approx_s": 35.98,
+          "peak": 3.61,
+          "previous_min": 1.21,
+          "next_peak": 2.86
+        }
+      ],
+      "decay": {
+        "reference_peak_index": 847,
+        "rebound_peak_indices": [
+          926,
+          1006,
+          1085,
+          1163,
+          1239,
+          1318,
+          1395,
+          1473,
+          1550,
+          1627,
+          1704,
+          1780
+        ],
+        "amplitudes_kN": [
+          0.605,
+          0.47,
+          0.42,
+          0.365,
+          0.32,
+          0.3,
+          0.275,
+          0.25,
+          0.235,
+          0.2,
+          0.185
+        ],
+        "log_decrement": 0.10069153968311224,
+        "fit_log_intercept": -0.5851123759105752,
+        "half_life_cycles": 6.883867132644495,
+        "approx_period_s": 3.288235294117648
+      }
+    }
+  ]
+}
