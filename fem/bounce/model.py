@@ -33,7 +33,7 @@ def kernel():
                         str(HERE/"step.cpp"), "-o", str(so)], check=True)
         fn = ct.CDLL(str(so)).bounce
     fn.argtypes = ([ct.c_int]*6 + [ct.c_double]*5 + [ct.c_int] + [ct.c_void_p]*16
-                   + [ct.c_int] + [ct.c_void_p]*2 + [ct.c_double])
+                   + [ct.c_int] + [ct.c_void_p]*2 + [ct.c_double] + [ct.c_void_p]*2)
     fn.restype = ct.c_int
     return fn
 
@@ -153,11 +153,19 @@ class Run:
         arrays = (self.mass, self.nodes, self.laws, self.table, self.q, self.v,
                   rows, states, tension, self.control, self.memory, self.off, heads, pump, drive,
                   getattr(self, "rest", None))
+        mount = getattr(self, "mount", None)
+        if mount is not None:
+            if pump is None or heads is not None or shear < 0:
+                raise ValueError("Remount requires fixed supports and lateral pumping model")
+            state = mount.checked(self)
+            support = np.zeros((steps+1, 9))
         error = kernel()(len(self.mass), self.ring, self.n, len(PATHS), steps, stride or 1,
                          self.dt, self.rig.g, c["harness_m"]-c["com_m"],
                          c["leash_m"], c["EA_N"]/c["leash_m"], self.start,
                          *(None if x is None else x.ctypes.data for x in arrays), eyes,
-                         tapes.ctypes.data if eyes else None, contact.ctypes.data if eyes else None, shear)
+                         tapes.ctypes.data if eyes else None, contact.ctypes.data if eyes else None, shear,
+                         state.ctypes.data if mount is not None else None,
+                         support.ctypes.data if mount is not None else None)
         if error >= 0 or not np.isfinite(rows).all():
             raise ArithmeticError(f"Bad trajectory in block starting at {self.start}, step {error}")
         self.start += steps
@@ -174,4 +182,9 @@ class Run:
                 raise ArithmeticError("Invalid tape state")
             history.update(zip(("tape_J", "slip_loss", "main_work", "backup_work",
                                 "tape_N"), contact.T))
+        if mount is not None:
+            if not np.isfinite(support).all():
+                raise ArithmeticError("Invalid hand or seat state")
+            history.update(zip(("hand_N", "seat_N", "seat_J", "pull_W", "grip_W",
+                                "cushion_W", "active_N", "seat_y_N", "lateral_W"), support.T))
         return history, states, tension

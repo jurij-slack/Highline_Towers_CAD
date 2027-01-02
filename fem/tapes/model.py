@@ -41,10 +41,10 @@ def layout(seed=None, **props):
 
 
 def install(sides=((), ()), n=40, us=10, elastic=False, *,
-            cut=CUT, excess=.025, unloaded=False):
+            cut=CUT, excess=.025, unloaded=False, scale=SCALED):
     """Unloaded is a static-only state with a zero-mass walker placeholder."""
     K = dict(web_K=0., rubber_K=0.) if elastic else {}
-    m = occupied(n=n, us=us, cut=cut, scale=SCALED, extra=excess, **K)
+    m = occupied(n=n, us=us, cut=cut, scale=scale, extra=excess, **K)
     if unloaded:
         m.q[:] = m.q0
         m.mass[-1] = 0.

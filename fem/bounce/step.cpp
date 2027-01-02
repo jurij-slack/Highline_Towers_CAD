@@ -16,6 +16,8 @@ struct Pump {
 
 static double ramp(double u) { return u*u*(3-2*u); }
 
+#include "../remount/contact.h"
+
 static void pumping(const Pump& p, const Control& c, double time, double gap,
                     double& foot, double& leg, double& speed, double* output) {
     double phase = std::fmod(std::max(0., time-p.delay), p.period);
@@ -60,7 +62,8 @@ extern "C" int bounce(int count, int ring, int n, int paths, int steps, int stri
                       Vec* states, double* tensions, const Control* c, double* memory,
                       double* off_time, const Vec* heads,
                       const Pump* pump, double* drive, const double* rest,
-                      int eyes, Tape* tapes, double* contact, double shear) {
+                      int eyes, Tape* tapes, double* contact, double shear,
+                      Mount* mount, double* support) {
     std::vector<Contact> prior(eyes);
     int a = count-3, b = a+1, w = b+1;
     std::vector<Vec> f(count);
@@ -79,7 +82,9 @@ extern "C" int bounce(int count, int ring, int n, int paths, int steps, int stri
         double foot = 0, leg = 0, speed = 0;
         double side = 0;
         if (pump) {
-            pumping(*pump,*c,time,gap,foot,leg,speed,drive+2*t);
+            bool passive = mount && mount->stage<0;
+            if (passive) drive[2*t]=drive[2*t+1]=0;
+            else pumping(*pump,*c,time,gap,foot,leg,speed,drive+2*t);
             if (shear>=0) {
                 // Undo the inherited lateral guide (including during leash loading).
                 f[w].y = -row[4];
@@ -89,10 +94,10 @@ extern "C" int bounce(int count, int ring, int n, int paths, int steps, int stri
                 double dy = q[w].y-q[ring].y;
                 double u = std::clamp((drive[2*t]-gap)/.04,0.,1.);
                 double slip = std::clamp((time-pump->release)/pump->fade,0.,1.);
-                double b = 1-ramp(slip), energy = .5*shear*dy*dy;
+                double b = passive ? 0 : 1-ramp(slip), energy = .5*shear*dy*dy;
                 foot += b*energy*6*u*(1-u)/.04;
                 leg += b*energy*ramp(u);
-                drive[2*t+1] += 6*slip*(1-slip)*energy*ramp(u)/pump->fade;
+                if (!passive) drive[2*t+1] += 6*slip*(1-slip)*energy*ramp(u)/pump->fade;
                 side = -b*shear*dy*ramp(u);
                 f[w].y += side;
                 f[ring].y -= side;
@@ -173,6 +178,8 @@ extern "C" int bounce(int count, int ring, int n, int paths, int steps, int stri
             prior[k] = transfer(tapes[k],n,laws[path].rest,nodes+path*(n+1),
                                 q,f.data(),prior[k],v,t ? dt : 0.,contact+5*t);
         }
+        if (mount) remount(*mount,time,pump->release+pump->fade,t ? .5*dt : 0.,
+                           row[1],q,v,f.data(),mass,w,ring,support+9*t);
         if (save) std::copy(field.begin(),field.end(),tensions);
         // Sum all collinear terminal paths, including both limiter proxies.
         extra[7] = field[0]+field[n]+field[2*n];

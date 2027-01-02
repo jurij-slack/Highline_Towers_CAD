@@ -15,6 +15,14 @@
     "installed_bungee_lengths_m": null,
     "approx_combined_main_backup_area_m2": 2
   },
+  "post_arrest_context": {
+    "source": "Walker practice clarified after recording, applies to all five files",
+    "usual_sequence": "Use the first upward rebound after a freestyle leashfall to grasp the mainline and actively remount into a seated position.",
+    "interpretation": "Post-arrest cycles may mix active repositioning and approximately passive seated motion. Hanging, later grabs and further activity remain possible. Decay describes the system.",
+    "synchronized_video": false,
+    "confirmed_contact_times": null,
+    "follow_up": "Synchronized video and LineScale measurements planned"
+  },
   "date": "2027-01-01",
   "units": "kN",
   "method": "Zero-based data indices after 15 header rows. Approximate time = index * plot duration / (N-1). Selected peaks are unconfirmed events. Amplitude = half of peak minus subsequent minimum before next peak. OLS log amplitude vs cycle index from second rebound onward. System force decay only.",

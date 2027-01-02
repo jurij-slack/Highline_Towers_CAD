@@ -27,8 +27,8 @@ def save(name, rows):
 
 
 def build(seed=0, bays=5, law='low', excess=.025, preload=1460, empty=False,
-          shear=CFG['shear_N_m'], n=CFG['intervals'], us=10, elastic=True):
-    cut = CUT if preload==1460 else tree(scale=SCALED, preload=preload).solve(ENDS)[0]['cut_m']
+          shear=CFG['shear_N_m'], n=CFG['intervals'], us=10, elastic=True, scale=SCALED):
+    cut = CUT if preload==1460 and scale==SCALED else tree(scale=scale, preload=preload).solve(ENDS)[0]['cut_m']
     rng = np.random.default_rng(seed)
     if seed and not 3*bays < cut < 5*bays:
         raise ValueError('Infeasible random pitches')
@@ -43,7 +43,7 @@ def build(seed=0, bays=5, law='low', excess=.025, preload=1460, empty=False,
                     break
         props = dict(free=dict(mu=0.),low={},fixed=dict(fixed=True))[law]
         sides.append([Tape(s,s*(1+excess),**props) for s in gaps.cumsum()[:-1]])
-    m = install(sides,n,us,elastic,cut=cut,excess=excess,unloaded=empty)
+    m = install(sides,n,us,elastic,cut=cut,excess=excess,unloaded=empty,scale=scale)
     if shear is not None:
         m.c['foot_shear_N_m'] = shear
     return m
