@@ -4,11 +4,11 @@
 
 **Vertical pumping amplified a lateral perturbation near twice the walker frequency.** At 2.14 s per stroke cycle, the walker amplitude grew by a factor of about 3.5 in 128 s. The B475 command at 3.3 s gave little sustained growth. The lateral contact stiffness sets the frequency of this effect and is unmeasured.
 
-[Installation and tangent](fem/vibration/model.py) · [Study inputs](fem/vibration/study.json) · [Linear study](fem/vibration/response.py) · [Nonlinear runs](fem/vibration/run.py) · [Tests](fem/test_vibration.py) · [Reproduction](#reproduction)
+[Installation and tangent](../fem/vibration/model.py) · [Study inputs](../fem/vibration/study.json) · [Linear study](../fem/vibration/response.py) · [Nonlinear runs](../fem/vibration/run.py) · [Tests](../fem/test_vibration.py) · [Reproduction](#reproduction)
 
 ## Watching the motion
 
-[Walker modes](fem/results33e/walker.gif) · [Local lateral and mixed in-plane modes](fem/results33e/loops.gif) · [Regular and irregular pulse](fem/results33e/pulse.gif)
+[Walker modes](../fem/results33e/walker.gif) · [Local lateral and mixed in-plane modes](../fem/results33e/loops.gif) · [Regular and irregular pulse](../fem/results33e/pulse.gif)
 
 Each panel pairs an oblique perspective with an orthographic plan. Blue denotes the backbone, orange the outer backup and green the end assemblies. Purple marks each tape, including its endpoints when separated. The dark dot and hollow red circle track ring and COM. Blue includes the common centre and green includes the co-moving slack limiter nodes. The two modes in each movie advance by equal **phase**, one cycle per 3 s, normalized independently to 1.30 m maximum nodal displacement for visibility. The pulse uses actual clock time at half speed with all displacement components relative to each equilibrium multiplied by 35. Its eyes follow the recorded material labels. Marker sizes are symbolic. All use 25 frames/s.
 
@@ -23,7 +23,7 @@ Keep the [3.3b reconstruction](FEM3.3b.md), [3.3c actuation](FEM3.3c.md) and [3.
 
 ### Remaining guides and work
 
-The [native step](fem/bounce/step.cpp) already resolved arbitrary path directions and Euclidean leash extension. The old guide removed both horizontal COM forces. Retain the x guide through the initial COM and offer the original y guide by omitting `foot_shear_N_m`. With it set, restore lateral leash force, remove that guide reaction and include lateral COM kinetic energy and foot power. The 1.25 m leash pulls only in extension from ring to a harness 50 mm below the COM. The guide and upright-body assumption can supply constraint reactions and moments. The model has no balance controller or body rotation.
+The [native step](../fem/bounce/step.cpp) already resolved arbitrary path directions and Euclidean leash extension. The old guide removed both horizontal COM forces. Retain the x guide through the initial COM and offer the original y guide by omitting `foot_shear_N_m`. With it set, restore lateral leash force, remove that guide reaction and include lateral COM kinetic energy and foot power. The 1.25 m leash pulls only in extension from ring to a harness 50 mm below the COM. The guide and upright-body assumption can supply constraint reactions and moments. The model has no balance controller or body rotation.
 
 For commanded reach L define compression x₊ = max(0,L − zCOM + zring), lateral offset d = yCOM − yring and b the remaining support fraction during the 10 ms withdrawal. Use the existing capped vertical primitive U₀ and clamped cubic S from 3.3c. Set
 
@@ -33,11 +33,11 @@ For commanded reach L define compression x₊ = max(0,L − zCOM + zring), later
 
 Apply the opposite pair to the ring. Include Fz L̇ as active power and the full bracket times −ḃ as withdrawal loss. The shear spring models small lateral compliance of a planted, adhering foot, with no residual traction on opening. The extra normal term follows from the same potential. The 2600 N cap applies to the primary vertical spring alone. The 40 mm transition and ky = 3000 N/m are assumptions. There is no friction bound or prediction of a sideways miss. These forces are appropriate only for small offsets. The equilibrated compression is 80.66 mm. For d = 0 the original vertical law is recovered exactly.
 
-Keep the [sliding return](fem/tapes/contact.h) in three dimensions. At a fixed backup label and a moving main interpolation point, the eye stores ½ k [|r| − c]₊² with k = 2000 N/m and c = 5 mm. The vector force on the main uses the instantaneous shape weights. Normal bearing is the norm perpendicular to the local tangent. Slide locally through knots under the Coulomb rule, or fix the main label. Use material velocities for nodal work and current travel for slip loss. The loaded trusses, eye pairs and leash are central in their own endpoint coordinates. Gravity and prescribed body axes break arbitrary rotational symmetry of the complete experiment.
+Keep the [sliding return](../fem/tapes/contact.h) in three dimensions. At a fixed backup label and a moving main interpolation point, the eye stores ½ k [|r| − c]₊² with k = 2000 N/m and c = 5 mm. The vector force on the main uses the instantaneous shape weights. Normal bearing is the norm perpendicular to the local tangent. Slide locally through knots under the Coulomb rule, or fix the main label. Use material velocities for nodal work and current travel for slip loss. The loaded trusses, eye pairs and leash are central in their own endpoint coordinates. Gravity and prescribed body axes break arbitrary rotational symmetry of the complete experiment.
 
 ## Conservative tangent
 
-[Mode table](fem/results33e/modes.csv) · [Shape checks](fem/results33e/convergence.csv) · [Participation](fem/results33e/participation.png)
+[Mode table](../fem/results33e/modes.csv) · [Shape checks](../fem/results33e/convergence.csv) · [Participation](../fem/results33e/participation.png)
 
 For length l, rest length L₀, direction t and force T assemble the two-node difference form with relative block
 
@@ -53,7 +53,7 @@ The first term in g includes the change in force weights. This assumes a loaded 
 
 Remove fixed rows, mass-normalize and solve by sparse shift-invert until both blocks exceed the cutoff. Reflection through the gravity plane separates y exactly from x,z even with asymmetric tapes. In-plane slopes mix x and z. Finite changes of length, direction, support and sliding couple all three in time. Keep restrained rows for −Ksupport Φ, the incremental forces per modal coordinate at both anchors. Fixed anchor displacement participation is zero. Mode signs use the largest component positive. Direction and walker shares are mass fractions. Main and backup shares use half-element masses of the outer paths, so the remaining fraction includes ends, hardware and centre. Bay numbers run along A then B. The table also gives ring norm, signed generalized loads and signed reaction vectors.
 
-![Participation and localization](fem/results33e/participation.png)
+![Participation and localization](../fem/results33e/participation.png)
 
 The left marker area increases with lateral patch participation and the right orange area with vertical participation. Compare regular and seed 11 at n = 60.
 
@@ -63,7 +63,7 @@ The left marker area increases with lateral patch participation and the right or
 
 ## Frequency response
 
-[All 310 cases and six inputs](fem/results33e/response.csv) · [Complex transfer samples](fem/results33e/spectra.csv) · [Paired ensembles](fem/results33e/statistics.csv)
+[All 310 cases and six inputs](../fem/results33e/response.csv) · [Complex transfer samples](../fem/results33e/spectra.csv) · [Paired ensembles](../fem/results33e/statistics.csv)
 
 Apply 1 N at the ring or distribute it over interior A-main nodes with a Gaussian centred 6.2 rest metres from the end of the assembly, standard deviation 1 m. Use y, z and equal in-phase y,z components of unit resultant. With exp(iωt), sum mass-normalized modal residues divided by ωᵢ² − ω² + 2iζωᵢω. Add the exact static flexibility minus retained static residues. Apply the same operation to reaction rows. These reaction FRFs use the elastic terminal pull only. Modal damping is a response assumption with no separate physical support force. No contact transitions are simulated in this calculation.
 
@@ -71,7 +71,7 @@ Scan 0.1–15 Hz and continue to 18 Hz to cover the participating higher modes a
 
 Sample 15, 30, 55 and 80% of each outer rest path. The response is the spatial RMS magnitude of the three-component complex displacement at eight main stations. DAF divides its maximum by the corresponding static RMS. Width uses the connected half-power interval with interpolated crossings. Count peaks above 5% of the maximum in prominence. Integrate squared RMS over Hz by trapezoids. `local` denotes the largest response within 3–5 Hz. For main and backup phasor arrays a,b at the main maximum, report ‖b‖/‖a‖, |aᴴb|/(‖a‖‖b‖) and arg(aᴴb). This measures spatial alignment. Single-source deterministic magnitude-squared coherence would be trivial. Separate maxima for each support component from values and phases at the main maximum. The compact spectra sample 0.1 Hz increments plus the two walker modes. Use the refined table for maxima.
 
-![Receptances and resonance maps at 60 intervals, low friction](fem/results33e/response.png)
+![Receptances and resonance maps at 60 intervals, low friction](../fem/results33e/response.png)
 
 | Low friction, n = 60 | Peak Hz | mm/N | DAF | Width Hz | Backup ratio | Alignment | Phase ° |
 |---|---:|---:|---:|---:|---:|---:|---:|
@@ -84,7 +84,7 @@ Sample 15, 30, 55 and 80% of each outer rest path. The response is the spatial R
 
 For low alignment a single phase poorly describes the field. The broadened empty seed 11 peak coexists with stronger relative backup displacement there. Empty untaped gives 45.59 mm/N at 1.511 Hz, below both taped examples. For occupied patch y, ζ = .003, .01 and .03 give 158.2, 47.5 and 15.9 mm/N. A unit receptance is a derivative. Directly imposing the predicted displacement at a full newton could leave the linear contact regime.
 
-![Distributions on the finer ensemble mesh](fem/results33e/distribution.png)
+![Distributions on the finer ensemble mesh](../fem/results33e/distribution.png)
 
 | Mean irregular / regular, n = 120 | Peak | Integral | Smaller integral out of 24 |
 |---|---:|---:|---:|
@@ -102,7 +102,7 @@ Black ticks show medians. At n = 60 the empty patch-y peak ratios average .813, 
 
 ## Nonlinear checks and redistribution
 
-[Work and settings](fem/results33e/energy.csv) · [Motion](fem/results33e/motion.csv) · [Modal energy projections](fem/results33e/projection.csv) · [Reduction](fem/vibration/compare.py)
+[Work and settings](../fem/results33e/energy.csv) · [Motion](../fem/results33e/motion.csv) · [Modal energy projections](../fem/results33e/projection.csv) · [Reduction](../fem/vibration/compare.py)
 
 Use the shared Verlet kernel with a 10 µs step and 40 intervals per section unless indicated. Apply prescribed patch impulses every 2 ms, charging the exact kinetic increment and vector impulse. Hold leg reach constant on wave tests. Use the 3.3c web and rubber branches without air for waves, and the same branches with the 2 ms vertical still-air split for pumping and falls. The reference air model uses 1.2 kg/m³, 0.03 m effective width and 0.6 m² walker area with no lateral drag. Elastic controls use free eyes, no branches and no air. They also change the settled configuration slightly. No modal damping enters time integration.
 
@@ -124,7 +124,7 @@ Use the shared Verlet kernel with a 10 µs step and 40 intervals per section unl
 
 The regular 4.089 Hz velocity rises by a factor of 13 for a 20-fold force increase. At .8 N the purely lateral input also produces .287 m/s vertical main RMS. Seed 11 absorbs 7.28 J against 5.46 J regular. More response can reflect increased input work. These are finite trains with switching, modal beats and slow transients. The two tones cannot locate a steady-state nonlinear backbone or resolve the much closer symmetric loop doublet.
 
-![Spatial kinetic energy, projected energy and time-frequency response](fem/results33e/transient.png)
+![Spatial kinetic energy, projected energy and time-frequency response](../fem/results33e/transient.png)
 
 Top panels use 0.2 s averages of ½ρₗvᵧ² on the two outer mains. The lower right shows 2 s Hann short-time Fourier amplitudes of A-y with 0.1 s hop, referenced to 1 N, and the imposed sweep in white. Persistent horizontal bands and the drive coexist. For the lower left use ½[(ΦᵀMv)² + ω²(ΦᵀMΔq)²] per lateral mode below 25 Hz, sampled every .1 s. The exact nonlinear ledger includes all frequencies and directions.
 
@@ -134,11 +134,11 @@ Top panels use 0.2 s averages of ½ρₗvᵧ² on the two outer mains. The lower
 
 ## Pumping, parametric excitation and release
 
-[Stability calculation](fem/vibration/parametric.py) · [Reduced growth rates](fem/results33e/parametric.csv) · [Anchor histories](fem/results33e/anchors.csv) · [Force bands](fem/results33e/bands.csv) · [B475 scores](fem/results33e/falls.csv)
+[Stability calculation](../fem/vibration/parametric.py) · [Reduced growth rates](../fem/results33e/parametric.csv) · [Anchor histories](../fem/results33e/anchors.csv) · [Force bands](../fem/results33e/bands.csv) · [B475 scores](../fem/results33e/falls.csv)
 
 Seed the first lateral mode with 0.01 m/s maximum component, then command only vertical reach. Use 0.55 s smooth ramps beginning at 0.1 s, 24 cycles for periods 2.05–2.23 s and 15 for 3.3 s. Define the walker amplitude proxy as √(y² + (vᵧ/ω₀)²), with ω₀ from the first equilibrium mode. Divide its last 8 s mean by its initial value. Fit log amplitude over the whole run as a separate finite-time growth diagnostic.
 
-![Gain, long perturbations and simultaneous pulls](fem/results33e/pumping.png)
+![Gain, long perturbations and simultaneous pulls](../fem/results33e/pumping.png)
 
 | Period s | Frequency Hz | Regular gain .15 / .35 m | Seed 11 gain .15 / .35 m |
 |---|---:|---:|---:|
@@ -149,7 +149,7 @@ Seed the first lateral mode with 0.01 m/s maximum component, then command only v
 
 The stationary controls give unity. At 2.14 s and .35 m, removing material relaxation, air and friction leaves 1.495 / 1.504 gain. With baseline losses and a tenfold smaller velocity, regular gain is 1.660 over 24 cycles. Extend to 60 cycles (128.4 s) and the factors are 3.55 regular and 3.42 seed 11, log slopes .0101 and .0098 s⁻¹. Starting regular in displacement quadrature at the same linear modal energy gives 3.70. No lateral force is applied after initialization. The first 24-cycle regular trial keeps the foot loaded above 575 N in 1 ms means. These results support an instability in this model over the tested time, without establishing indefinite growth, saturation or its occurrence on a real rig.
 
-![First instability region of a single-mode surrogate](fem/results33e/stability.png)
+![First instability region of a single-mode surrogate](../fem/results33e/stability.png)
 
 **Mechanism check.** Estimate horizontal pull H from (Ax − Bx)/2. A slightly deflected taut span has midpoint stiffness 4H/50. Put it in series with ky to obtain k(t). Scale the measured equilibrium eigenfrequency by √(mean k / initial k) and extract relative first harmonic h of k. For the surrogate
 
@@ -159,7 +159,7 @@ advance two fundamental solutions for one command period by 400 exact constant-s
 
 ### Experimental constraint
 
-Use the [original exports](data/50mRigwith4_56bungees) and prior static calibration without refitting. The empty and occupied regular A cells are 1459.7 and 2210.2 N. Retain 3.3c's B475 choice, 3.3 s and .35 m, with 19.468 s ascent or 20.400 s upper release and 14 s follow-through. Use the A scalar, 1 ms means, centred 41 ms filter and B clock of 192/4589 s per sample. Register B395 to bin 18667 and score the first 396 samples and following eight seconds separately. Apply the inherited 0.9–3.0 s arrest search and 2.6–4.0 s rebound search after arrest.
+Use the [original exports](../data/50mRigwith4_56bungees) and prior static calibration without refitting. The empty and occupied regular A cells are 1459.7 and 2210.2 N. Retain 3.3c's B475 choice, 3.3 s and .35 m, with 19.468 s ascent or 20.400 s upper release and 14 s follow-through. Use the A scalar, 1 ms means, centred 41 ms filter and B clock of 192/4589 s per sample. Register B395 to bin 18667 and score the first 396 samples and following eight seconds separately. Apply the inherited 0.9–3.0 s arrest search and 2.6–4.0 s rebound search after arrest.
 
 | Trial | Pre-fall / forecast RMS N | Arrest / rebound N | Peak walker / ring y mm | Max abs A / B y N |
 |---|---:|---:|---:|---:|
@@ -188,7 +188,7 @@ Sum all momentum components including the COM against initial momentum plus grav
 
 ## Reproduction
 
-From the repository root with [Python dependencies](fem/requirements.txt), Pillow, DejaVu Sans and g++ with C++17, allow about 3 GiB for ignored histories. Use single-threaded BLAS inside the parallel studies. The full historical suite needs earlier local archives.
+From the repository root with [Python dependencies](../fem/requirements.txt), Pillow, DejaVu Sans and g++ with C++17, allow about 3 GiB for ignored histories. Use single-threaded BLAS inside the parallel studies. The full historical suite needs earlier local archives.
 
 ```bash
 export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MPLBACKEND=Agg MPLCONFIGDIR=/tmp/fem33empl

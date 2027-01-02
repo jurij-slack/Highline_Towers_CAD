@@ -4,17 +4,17 @@
 
 **The numerical evidence supports a change in load path.** Neither smaller displacement nor converged equilibrium establishes structural safety. The most important uncertainties here are low-force polyester stretch, actual pretensions, the loop seat and local joint behaviour. All intermediate segments in the updated baseline, even on the 5 kN branch, are below the first positive webbing data point.
 
-[FreeCAD assembly](installations/cad/fem21_permarig.FCStd) · [Plan](installations/configurations/fem21_permarig.json) · [Solver settings](fem/fem21.json) · [Results by stage](fem/results21/summary.csv) · [Structural response](fem/results21/response.csv) · [Grid](fem/results21/grid.csv) · [Numerical audit](fem/results21/audit.json)
+[FreeCAD assembly](../installations/cad/fem21_permarig.FCStd) · [Plan](../installations/configurations/fem21_permarig.json) · [Solver settings](../fem/fem21.json) · [Results by stage](../fem/results21/summary.csv) · [Structural response](../fem/results21/response.csv) · [Grid](../fem/results21/grid.csv) · [Numerical audit](../fem/results21/audit.json)
 
-![Reopened FreeCAD assembly, all four A loops and close-ups of the two seat types](fem/results21/figures/assembly.png)
+![Reopened FreeCAD assembly, all four A loops and close-ups of the two seat types](../fem/results21/figures/assembly.png)
 
-[Full installation](installations/exports/fem21_permarig/axonometric.png) · [Plan view](installations/exports/fem21_permarig/top.png) · [Tower A](installations/exports/fem21_permarig/loops_A.png) · [Tower B](installations/exports/fem21_permarig/loops_B.png) · [Reopened validation](installations/exports/fem21_permarig/validation_results.json). Imagery and elevation © Land Tirol, cadastre © BEV, CC BY 4.0. [Source information](geodata/README.md#provenance-and-reuse).
+[Full installation](../installations/exports/fem21_permarig/axonometric.png) · [Plan view](../installations/exports/fem21_permarig/top.png) · [Tower A](../installations/exports/fem21_permarig/loops_A.png) · [Tower B](../installations/exports/fem21_permarig/loops_B.png) · [Reopened validation](../installations/exports/fem21_permarig/validation_results.json). Imagery and elevation © Land Tirol, cadastre © BEV, CC BY 4.0. [Source information](../geodata/README.md#provenance-and-reuse).
 
 ## Geometry and evidence
 
 The [FEM 1](FEM1.md) and [FEM 2](FEM2.md) inputs, assemblies and result directories remain separate. The new installation keeps the FEM 2 tower XY positions, 70° yaw, 300 mm truss embedment, 310 × 310 × 5 mm plates with estimated 14 mm corner radii and four connectors, 1.597 kg per base and all twelve ground positions. AB still spans 50.690882 m between nominal attachment points. Site coordinates are east, north, up. Tower-local coordinates rotate with the nominal yaw.
 
-The [line plan](models/digital_twin/drawings/Lineplan.svg) identifies the upper plate exits. Its corner paths and the signs of both tower-local ground coordinates give the following correspondence. The drawing alone does not establish a second set of guys. Those connections come from the supplied installation description.
+The [line plan](../models/digital_twin/drawings/Lineplan.svg) identifies the upper plate exits. Its corner paths and the signs of both tower-local ground coordinates give the following correspondence. The drawing alone does not establish a second set of guys. Those connections come from the supplied installation description.
 
 | A anchor / SVG path | B anchor / SVG path | X34V chord | Local x, y (mm) | Restraining tubes | Centre above base / terrain (m) |
 |---|---|---:|---|---|---:|
@@ -27,40 +27,40 @@ The [line plan](models/digital_twin/drawings/Lineplan.svg) identifies the upper 
 
 ### Loop elevations and graph
 
-The 7.0 m / 6.7 m nominal heights locate the section change. [The resolver](installations/scripts/tower_reference.py) follows each selected 51 mm OD X34V chord to its first secondary-member joint at 7100 mm. The horizontal 16 mm tubes extend to 7108 mm. Half-Marathon is 20 mm wide and 2.6 mm thick. A closed horizontal band on the chord has an outer radius of 28.1 mm. For an incident rising brace of centreline slope s and radius r, its upper envelope there is
+The 7.0 m / 6.7 m nominal heights locate the section change. [The resolver](../installations/scripts/tower_reference.py) follows each selected 51 mm OD X34V chord to its first secondary-member joint at 7100 mm. The horizontal 16 mm tubes extend to 7108 mm. Half-Marathon is 20 mm wide and 2.6 mm thick. A closed horizontal band on the chord has an outer radius of 28.1 mm. For an incident rising brace of centreline slope s and radius r, its upper envelope there is
 
     z_top = z_joint + 28.1 s + r √(1 + s²)    [mm]
 
 Use the highest incident surface plus half the band width and the individual clearance (zero by default). At chords 1 and 3, s = 480/240 = 2. A band centred at 7118 mm there would intersect the diagonals. The two resolved levels describe a possible taut circular seat. A real bowline can tilt, bunch, bridge welds and change its bearing patch.
 
-The [native generator](installations/scripts/build_cad.py) draws eight annular solids and outgoing flat strips. Analytical lines start on the chord axes. The reopened checks cover band centre, volume, brace interference, strip seating, ground endpoint, excavation geometry and the placed graph. The original property mesh stays intact. The excavations are transparent solids representing voids. Hide the site layers for a clear view. The separate **Foundation Sections** group holds actual plane cuts.
+The [native generator](../installations/scripts/build_cad.py) draws eight annular solids and outgoing flat strips. Analytical lines start on the chord axes. The reopened checks cover band centre, volume, brace interference, strip seating, ground endpoint, excavation geometry and the placed graph. The original property mesh stays intact. The excavations are transparent solids representing voids. Hide the site layers for a clear view. The separate **Foundation Sections** group holds actual plane cuts.
 
-[270 nodes](installations/exports/fem21_permarig/structural_nodes.csv) and [506 tower elements](installations/exports/fem21_permarig/structural_elements.csv) include eight extra nodes and eight net extra beams. Each second X34V chord segment splits into two parts with the same physical member ID and section, totalling 480 mm. The shorter parts are 18 or 84.089 mm. The 18 original rigid references are unchanged. The [20-row cable incidence table](installations/exports/fem21_permarig/structural_guys.csv) separates the 12 rotating plate offsets from the eight direct translation loads. Legacy warnings about upper markers refer to the lack of coincident graph nodes. The solver retains their FEM 2 offsets.
+[270 nodes](../installations/exports/fem21_permarig/structural_nodes.csv) and [506 tower elements](../installations/exports/fem21_permarig/structural_elements.csv) include eight extra nodes and eight net extra beams. Each second X34V chord segment splits into two parts with the same physical member ID and section, totalling 480 mm. The shorter parts are 18 or 84.089 mm. The 18 original rigid references are unchanged. The [20-row cable incidence table](../installations/exports/fem21_permarig/structural_guys.csv) separates the 12 rotating plate offsets from the eight direct translation loads. Legacy warnings about upper markers refer to the lack of coincident graph nodes. The solver retains their FEM 2 offsets.
 
 ## Quasi-static formulation
 
 ### Guys, highline and load sequence
 
-[Guy chains](fem/guys.py) use eight lumped-weight segments per guy. Upper guys retain EA 400 kN and 35 g/m. The intermediate law is [Slacktivity Half-Marathon, ID 65](materials/webbings.json), 48.5 g/m of unstretched webbing, using the existing [monotone cubic interpolator](fem/materials.py) for force versus engineering strain. The positive data cover 1–28 kN. Strains at 1, 2 and 3 kN are 0.003, 0.005 and 0.008. Compression gives zero force. The imposed origin supplies the unmeasured interval below 1 kN. No upper extrapolation is allowed. The catalogue curve does not measure a knotted assembly.
+[Guy chains](../fem/guys.py) use eight lumped-weight segments per guy. Upper guys retain EA 400 kN and 35 g/m. The intermediate law is [Slacktivity Half-Marathon, ID 65](../materials/webbings.json), 48.5 g/m of unstretched webbing, using the existing [monotone cubic interpolator](../fem/materials.py) for force versus engineering strain. The positive data cover 1–28 kN. Strains at 1, 2 and 3 kN are 0.003, 0.005 and 0.008. Compression gives zero force. The imposed origin supplies the unmeasured interval below 1 kN. No upper extrapolation is allowed. The catalogue curve does not measure a knotted assembly.
 
 Each guy has its own rest length L₀ = distance / (1 + ε(Tnom)), unless given an explicit cut. Gravity acts on L₀ times density, half an element mass at each neighbouring node. Loop tails and knot take-up are excluded. The eight additions supply 5.317 kg at baseline. In each frame iteration solve for the three components of a chain force. Segment forces differ by the intervening weights. For force vector F of length T with direction n, the segment displacement per unit rest length is (1 + ε(T)) n. Its force derivative is
 
     (1 + ε)/T (I − n nᵀ) + (dε/dT) n nᵀ.
 
-The inverse of the integrated flexibility supplies the endpoint stiffness. Use the actual inverse of the interpolant and its tangent. An unloaded slack strand has zero stiffness. A weighted strand can carry small positive force from its own weight. The [frame solver](fem/installation.py) applies the full resultant, including terminal gravity, directly to each selected chord node, with zero lever arm and no couple. The model fixes the seat against migration while allowing the cable direction to rotate freely. It introduces no links to the neighbouring chords. Ground positions are fixed. Sum the individual ground support vectors by shared ID, including each terminal half weight once. The reported reactions act **on the installation**. Reverse the sign for the force on an anchor.
+The inverse of the integrated flexibility supplies the endpoint stiffness. Use the actual inverse of the interpolant and its tangent. An unloaded slack strand has zero stiffness. A weighted strand can carry small positive force from its own weight. The [frame solver](../fem/installation.py) applies the full resultant, including terminal gravity, directly to each selected chord node, with zero lever arm and no couple. The model fixes the seat against migration while allowing the cable direction to rotate freely. It introduces no links to the neighbouring chords. Ground positions are fixed. Sum the individual ground support vectors by shared ID, including each terminal half weight once. The reported reactions act **on the installation**. Reverse the sign for the force on an anchor.
 
 * **LC0** applies tube and plate gravity on the seated, free-to-rock foundations.
 * **LC1** activates all selected guys together, including their weights and imposed shortening. Nominal tension is an input to cutting, not a constraint on the final force.
 * **LC2** sizes equal outer main cuts in coupled equilibrium at 2000 N on the A-end line element. Each configuration has its own installed cut.
 * **LC3** locks the inventory and adds a 72 kg walker at the material midpoint via 36 kg and 72 kg equilibria. Gravity is 9.81 m/s². Accepted steps advance the friction history.
 
-The [FreestyleV1 inputs](fem/config.json) and [rig solver](fem/rig.py) retain B_4_60_m2, both hardware sets, 2.88 kg per rubber assembly, Dyneemite PRO outer paths, 2.5% extra outer backups and the 5 m coupled centre with both sleeves. The embedded rigid 50 m regression still gives a 20.469123 m outer cut, 3.636799 m standing sag and 2528.482 N at A. Highline sag is positive down from the current AB chord. It is not a terrain clearance.
+The [FreestyleV1 inputs](../fem/config.json) and [rig solver](../fem/rig.py) retain B_4_60_m2, both hardware sets, 2.88 kg per rubber assembly, Dyneemite PRO outer paths, 2.5% extra outer backups and the 5 m coupled centre with both sleeves. The embedded rigid 50 m regression still gives a 20.469123 m outer cut, 3.636799 m standing sag and 2528.482 N at A. Highline sag is positive down from the current AB chord. It is not a terrain clearance.
 
 ### Wall geometry and contact
 
-![Dimensioned native cut through the foot and detail of the lower edge](fem/results21/figures/section.png)
+![Dimensioned native cut through the foot and detail of the lower edge](../fem/results21/figures/section.png)
 
-[Native cross-section](installations/exports/fem21_permarig/section.png) · [Excavation envelope](installations/exports/fem21_permarig/recess.png) · [Contact implementation](fem/foundation.py)
+[Native cross-section](../installations/exports/fem21_permarig/section.png) · [Excavation envelope](../installations/exports/fem21_permarig/recess.png) · [Contact implementation](../fem/foundation.py)
 
 The excavation bottom is at the **plate underside**, 305 mm below the terrain sample. Its centred, yaw-aligned square has half-width b₀ = 155 + 10 = 165 mm. With z measured upwards from that fixed plane, b(z) = b₀ + z cot α. Thus the clearance beyond the nominal plate outline is 10 + z cot α mm per face. At 70° the opening grows from 330.0 to 552.0 mm. The 48.3 mm OD H34V chords extend to 144.15 mm from the axis. At the truss base, z = 5 mm, they have 22.67 mm of horizontal clearance. At 90° their gap is 20.85 mm. The original FEM 2 effective 10 mm **chord** gap and omission of edge springs remain a separate legacy setting.
 
@@ -79,7 +79,7 @@ The FEM 2 underside calculation is unchanged. A 24 × 24 midpoint grid on the sq
 | C | 20 | 90°, split graph | 19.755 / 18.968 | 27.23 / 27.07 | 16.928 | 65.50 | 0 |
 | D | 20 | 70°, split graph | 19.755 / 18.968 | 27.23 / 27.07 | 16.928 | 65.50 | 0 |
 
-Head travel is positive towards the opposite tower along the original AB unit vector. Added closure sums both heads' LC3 minus LC2 projections. The [stage summary](fem/results21/summary.csv) includes both towers at every step. A and B differ in discretisation as well as excavation. The additional `vertical_off` run uses the split graph, new vertical pit and upper guys only. Its response matches B, as C matches D. All 10 mm cases have zero lateral reaction. Even at 5 kN, the smallest sampled normal clearance in a 70° nominal pit is 8.77 mm. The wall angle has no resolved influence along these paths. That conclusion depends on the opening, seating and soil model.
+Head travel is positive towards the opposite tower along the original AB unit vector. Added closure sums both heads' LC3 minus LC2 projections. The [stage summary](../fem/results21/summary.csv) includes both towers at every step. A and B differ in discretisation as well as excavation. The additional `vertical_off` run uses the split graph, new vertical pit and upper guys only. Its response matches B, as C matches D. All 10 mm cases have zero lateral reaction. Even at 5 kN, the smallest sampled normal clearance in a 70° nominal pit is 8.77 mm. The wall angle has no resolved influence along these paths. That conclusion depends on the opening, seating and soil model.
 
 | D stage | Total mass (kg) | A / B travel (mm) | A / B peak (MPa) | Upper range (N) | Intermediate range (N) | A tension (N) | Sag (m) |
 |---|---:|---:|---:|---:|---:|---:|---:|
@@ -90,13 +90,13 @@ Head travel is positive towards the opposite tower along the original AB unit ve
 
 Tower-end guy forces are shown. Standing tension at the B end of the line is 2522.04 N. From B to D the effective horizontal support compliance, added closure divided by the increase in A-end tension, falls from 37.87 to 32.29 mm/kN. Change in sag divided by the 0.70632 kN added weight falls only from 5.050 to 5.048 m/kN. The line dominates that vertical response.
 
-![Standing deflection of both frames, initial geometry grey](fem/results21/figures/frames.png)
+![Standing deflection of both frames, initial geometry grey](../fem/results21/figures/frames.png)
 
 ### Load redistribution
 
-![Displacement, sectional bending, axial compression and signed stress](fem/results21/figures/profiles.png)
+![Displacement, sectional bending, axial compression and signed stress](../fem/results21/figures/profiles.png)
 
-[Section cuts](fem/results21/sections.csv) sum the full upper-side wrenches of **all** crossing members about the current centre of the four chords at each half panel. Report horizontal moment magnitude √(Mx² + My²) and upward Fz on the upper part as sectional compression. The individual tube forces use tension positive. Section peaks are sampled, particularly near the two closely spaced load elevations. Member bending excludes torsion. Peak beam stress is the FEM 1 extreme-fibre von Mises measure. The signed comparison follows the same initially north-facing material generator of each upward chord, rotated at each end, using the FEM 2 axial and bending recovery. Values on opposite sides of a joint may differ.
+[Section cuts](../fem/results21/sections.csv) sum the full upper-side wrenches of **all** crossing members about the current centre of the four chords at each half panel. Report horizontal moment magnitude √(Mx² + My²) and upward Fz on the upper part as sectional compression. The individual tube forces use tension positive. Section peaks are sampled, particularly near the two closely spaced load elevations. Member bending excludes torsion. Peak beam stress is the FEM 1 extreme-fibre von Mises measure. The signed comparison follows the same initially north-facing material generator of each upward chord, rotated at each end, using the FEM 2 axial and bending recovery. Values on opposite sides of a joint may differ.
 
 | LC3 envelope across towers | B | D |
 |---|---:|---:|
@@ -107,11 +107,11 @@ Tower-end guy forces are shown. Standing tension at the B end of the line is 252
 | Maximum absolute LC3 minus LC2 signed change (MPa) | 1.006 | 3.716 |
 | Largest fixed-location range over LC0, LC1, LC2, LC3 (MPa) | 7.392 | 19.504 |
 
-![Lower-panel cuts and fixed chord stress through both attachment elevations](fem/results21/figures/transition.png)
+![Lower-panel cuts and fixed chord stress through both attachment elevations](../fem/results21/figures/transition.png)
 
 At A the intermediate pulls sum to (−109, −413, −1158) N. Above the seats the upper part carries the imbalance of the line pull and upper guys. Below them the intermediate horizontal pulls change the shear and hence the bending gradient. At the 7.151 m cut the moment rises from about 7 N m in B to 1186 N m in D. Downward through the seats, sectional compression grows from 3521 N at 7.382 m to 4687 N at 7.109 m, consistent with the downward guy resultant plus local weight. A peak in section bending and a peak in individual tube bending need not coincide. With D, individual chord forces on tower A span −3822 to +1517 N. The additional restraint creates substantial differential chord forces even while the plate rocks less.
 
-The [signed results](fem/results21/signed.csv) locate the D peak near A chord 3 at the 7100 mm joint. The signed stress at the upper end of its first X34V segment goes from −16.586 to −19.745 MPa under the walker. At the start of the segment just above its loop the change is larger, −6.641 to −10.357 MPa. At the same two locations B gives −2.501 to −3.087 and −2.254 to −2.795 MPa. These are comparisons at matching material points. Subtracting two moving stress maxima would give a different quantity.
+The [signed results](../fem/results21/signed.csv) locate the D peak near A chord 3 at the 7100 mm joint. The signed stress at the upper end of its first X34V segment goes from −16.586 to −19.745 MPa under the walker. At the start of the segment just above its loop the change is larger, −6.641 to −10.357 MPa. At the same two locations B gives −2.501 to −3.087 and −2.254 to −2.795 MPa. These are comparisons at matching material points. Subtracting two moving stress maxima would give a different quantity.
 
 | D, LC3 in site axes | Tower A | Tower B |
 |---|---:|---:|
@@ -125,13 +125,13 @@ The [signed results](fem/results21/signed.csv) locate the D peak near A chord 3 
 
 The pressure centre moves towards the middle of the plate despite the higher vertical force. The peak pressure falls 37.1%. B has 89.1% and 87.5% positive area, D has 100% on both plates. In the 42 two-level settings the model reports no corner opening or sliding at LC0–LC3. The largest tilt there is 2.16 mrad at LC1 with both levels at 3000 N.
 
-![Pressure distributions and corner uplift on common scales](fem/results21/figures/pressure.png)
+![Pressure distributions and corner uplift on common scales](../fem/results21/figures/pressure.png)
 
 ### Individual guys and shared anchors
 
-![Tower-end tensions and combined reaction vectors](fem/results21/figures/forces.png)
+![Tower-end tensions and combined reaction vectors](../fem/results21/figures/forces.png)
 
-[Individual forces, cuts and displacements](fem/results21/guys.csv) · [Summed ground vectors](fem/results21/anchors.csv)
+[Individual forces, cuts and displacements](../fem/results21/guys.csv) · [Summed ground vectors](../fem/results21/anchors.csv)
 
 | D at LC3 | Intermediate tension at tower (N) | Seat movement east, north, up (mm) |
 |---|---:|---|
@@ -148,7 +148,7 @@ The largest standing ground resultant changes from B4 at 1136 N in B to A4.1 at 
 
 ## Pretension interaction
 
-Each cell has its own LC0–LC3 loading sequence with fixed EA on the upper level. The [grid](fem/results21/grid.csv) includes six separate upper-only controls. The 600 N upper row gives the one-dimensional study, using the same equilibria as the two-dimensional study.
+Each cell has its own LC0–LC3 loading sequence with fixed EA on the upper level. The [grid](../fem/results21/grid.csv) includes six separate upper-only controls. The 600 N upper row gives the one-dimensional study, using the same equilibria as the two-dimensional study.
 
 | Intermediate (N) | Added closure (mm) | Peak (MPa) | Max fixed-point change (MPa) | Section bending (N m) | Chord compression (N) | Max anchor (N) |
 |---|---:|---:|---:|---:|---:|---:|
@@ -161,7 +161,7 @@ Each cell has its own LC0–LC3 loading sequence with fixed EA on the upper leve
 | 2500 | 17.071 | 47.66 | 3.582 | 1467 | 5489 | 3526 |
 | 3000 | 17.033 | 55.58 | 3.598 | 1586 | 5969 | 4006 |
 
-![Heatmaps with upper-only controls](fem/results21/figures/grid.png)
+![Heatmaps with upper-only controls](../fem/results21/figures/grid.png)
 
 * **Travel.** All 42 two-level cases reduce walker-induced closure relative to the same upper pretension. The range is 16.383–17.148 mm. The minimum occurs at 1500 / 1500 N. The nonmonotone response is consistent with the changing slope of the polyester curve and load redistribution. At 3000 N upper only, the combined LC3 travel is −69.44 mm while the walker still closes the heads by 19.39 mm.
 * **Stress and bending.** Every pair increases peak beam stress, maximum individual member bending and maximum absolute LC3 minus LC2 signed change. Eight pairs reduce maximum **sectional** bending. For instance, 2500 / 3000 N reduces it from 326 to 321 N m, but member bending rises from 12.39 to 137.30 N m. The lowest two-level standing peak is 12.10 MPa at 1500 / 300 N. That case already reaches 18.81 MPa during guy installation. The largest standing peak is 55.58 MPa at 600 / 3000 N.
@@ -172,7 +172,7 @@ For the 42 cells with both levels present, divide the variance of the row and co
 
 ## Fixed-cut loading to 5 kN
 
-![Peak stress, head movement, rocking and unloading at fixed material lengths](fem/results21/figures/paths.png)
+![Peak stress, head movement, rocking and unloading at fixed material lengths](../fem/results21/figures/paths.png)
 
 A, B, D, 600 / 2000 and 2000 / 2000 N continue from LC3. Solve for a downward midpoint force as an additional unknown for each A-end target from 2750 to 5000 N at 250 N intervals. The two upper-only curves coincide at plot resolution, so B represents both. Every path retains its own LC2 inventory. The archive field `walker_kg` beyond LC3 encodes applied force divided by gravity. These are quasi-static load points.
 
@@ -190,7 +190,7 @@ All accepted rubber elements remain inside the selected 1270–5200 N measuremen
 
 ## Numerical verification and limits
 
-[Audit](fem/results21/audit.json) · [FEM 2 regression](fem/results21/regression.json) · [Mechanics tests](fem/test_intermediate.py) · [Geometry tests](installations/tests/test_loops.py)
+[Audit](../fem/results21/audit.json) · [FEM 2 regression](../fem/results21/regression.json) · [Mechanics tests](../fem/test_intermediate.py) · [Geometry tests](../installations/tests/test_loops.py)
 
 * All **56 runs and 336 states** passed. These comprise 42 pretension pairs, six upper-only inclined controls, A, C, the vertical upper-only control, two refinements and three zero-gap probes. D and B are reused grid entries. Five runs include continuation. The largest free force or moment component was 9.80 × 10⁻⁶ N or N m after at most six Newton updates. The largest global imbalance components were 1.87 × 10⁻⁵ N and 0.00152 N m about the site origin. Largest base residuals were 2.19 × 10⁻⁶ N and 1.85 × 10⁻⁷ N m.
 * Reintegrating pressures, shears and side reactions with their current arms reproduces the reported support moments within 2 × 10⁻¹² N m. The maximum guy endpoint error was 9.37 × 10⁻¹² m. Reconstructing polyester force from the exported segment lengths agrees within 5.45 × 10⁻⁹ N. The line's largest nodal force residual was 8.08 × 10⁻⁹ N. All shared vector sums agree. Tests also recover the local force and zero applied moment from both adjacent chord ends and check the condensed cable tangent by finite differences.
@@ -202,7 +202,7 @@ All accepted rubber elements remain inside the selected 1270–5200 N measuremen
 
 ## Reproduction and data access
 
-Run from the repository root with [the pinned numerical environment](fem/requirements.txt). The optional native step uses system Python, the existing site inputs and the `freecad_env` Conda environment. The solver can use the supplied exports directly.
+Run from the repository root with [the pinned numerical environment](../fem/requirements.txt). The optional native step uses system Python, the existing site inputs and the `freecad_env` Conda environment. The solver can use the supplied exports directly.
 
 ```bash
 export OPENBLAS_NUM_THREADS=1 MPLCONFIGDIR=/tmp/fem21mpl
@@ -217,11 +217,11 @@ python3 -B -m fem.study --case all --jobs 6 --output /tmp/reference21
 python3 -B -m fem.regression21 /tmp/reference21
 ```
 
-[Study definitions](fem/study21.py) use the existing [atomic case writer](fem/study.py). Completed cases require matching input and solver hashes, mode and array digest. The restart reused 56 of 56. Use `--force` to replace the selected results. The historical FEM 2 analysis also checks solver hashes, so use a separate checkout if regenerating its standard directory. For a single custom study use `python3 -B -m fem.study21 --config fem/fem21.json --output /tmp/custom21`. The JSON replaces top-level sections of `fem/config.json`. Copy full sections when overriding.
+[Study definitions](../fem/study21.py) use the existing [atomic case writer](../fem/study.py). Completed cases require matching input and solver hashes, mode and array digest. The restart reused 56 of 56. Use `--force` to replace the selected results. The historical FEM 2 analysis also checks solver hashes, so use a separate checkout if regenerating its standard directory. For a single custom study use `python3 -B -m fem.study21 --config fem/fem21.json --output /tmp/custom21`. The JSON replaces top-level sections of `fem/config.json`. Copy full sections when overriding.
 
 * Edit each plan guy's anchor, loop chord, webbing ID or vertical clearance and regenerate CAD. The solver reads the geometry and default loop material from that export. The CAD angle and bottom gap are in degrees and mm. The analysis uses `foundation.angle_deg` and `gap_m` for independent comparisons. Keep those consistent with the plan when changing the physical baseline. Omitting the angle selects the legacy FEM 2 law.
 * Set `intermediate.enabled` and `intermediate.preload_N` independently of the upper `guy` settings. Individual `guy_overrides` accept e.g. `{"Mid_A2":{"preload_N":1000},"Mid_B1":{"webbing_id":65}}`. An explicit positive `rest_m` supersedes nominal shortening. Keep the nominal field as a seed and label in that case. Shared anchors must remain fixed. Material changes in solver overrides alone do not redraw the bands.
-* Each [compressed state record](fem/results21/D.json.gz) includes inputs, element ordering, translations, rotations, cuts, guy and highline chains, residuals, support histories, pressure, shear and side samples. Grid rows run from negative to positive local y, columns from negative to positive x. The [matching NumPy archive](fem/results21/D.npz) holds member forces, bending vectors, torsion, displacements and signed stress at the same ends for all stages. The [extractor](fem/analysis21.py) verifies fingerprints and generates the CSVs. The [plotter](fem/figures21.py) uses these archives and the reopened FreeCAD views.
+* Each [compressed state record](../fem/results21/D.json.gz) includes inputs, element ordering, translations, rotations, cuts, guy and highline chains, residuals, support histories, pressure, shear and side samples. Grid rows run from negative to positive local y, columns from negative to positive x. The [matching NumPy archive](../fem/results21/D.npz) holds member forces, bending vectors, torsion, displacements and signed stress at the same ends for all stages. The [extractor](../fem/analysis21.py) verifies fingerprints and generates the CSVs. The [plotter](../fem/figures21.py) uses these archives and the reopened FreeCAD views.
 
 ```python
 import numpy as np

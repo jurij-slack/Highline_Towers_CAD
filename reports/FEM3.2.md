@@ -6,26 +6,26 @@
 
 These are **conditional numerical experiments**. The reflected waves came from fixed heads. Real moving heads could remove or supply considerable energy. The quoted forces, accelerations, soil motions and stresses have no experimental calibration and establish no design load, life or capacity.
 
-[Response by case and tower](fem/results32/response.csv) · [Material locations](fem/results32/fibres.csv) · [Modes](fem/results32/modes.csv) · [Amplification](fem/results32/amplification.csv) · [Local figure book](fem/results32/figures/study.pdf) · [Reproduction](#reproduction)
+[Response by case and tower](../fem/results32/response.csv) · [Material locations](../fem/results32/fibres.csv) · [Modes](../fem/results32/modes.csv) · [Amplification](../fem/results32/amplification.csv) · [Local figure book](../fem/results32/figures/study.pdf) · [Reproduction](#reproduction)
 
 ## Installation and linearisation
 
-[The structural adapter](fem/dynamics/model.py) reruns [FEM 2.1](FEM2.1.md) B and D using the exported 70° pit installation, aluminium properties, welded graph, rigid offsets and original static solver. Each tower has 244 beam segments and 122 independent frame nodes. The 3 m and 4 m H34V and 5 m X34V sections retain their respective tubes, joints and short split segments. Each base is recessed 300 mm. The upper exits rotate with the head, and intermediate loads act directly on four X34V chord nodes at 7.118 and 7.18409 m. The AB exits are 175 mm off centre in plan. ENU denotes east, north, up. L points horizontally towards the other tower, T is up cross L, U is up. L and T reverse at B.
+[The structural adapter](../fem/dynamics/model.py) reruns [FEM 2.1](FEM2.1.md) B and D using the exported 70° pit installation, aluminium properties, welded graph, rigid offsets and original static solver. Each tower has 244 beam segments and 122 independent frame nodes. The 3 m and 4 m H34V and 5 m X34V sections retain their respective tubes, joints and short split segments. Each base is recessed 300 mm. The upper exits rotate with the head, and intermediate loads act directly on four X34V chord nodes at 7.118 and 7.18409 m. The AB exits are 175 mm off centre in plan. ENU denotes east, north, up. L points horizontally towards the other tower, T is up cross L, U is up. L and T reverse at B.
 
 1. Seat the frame under gravity, then install all active guys at the original 600 N nominal shortening (LC1). The six upper strands per tower retain EA 400 kN and 35 g/m. D adds four Half-Marathon strands at 48.5 g/m with the original monotone cubic law. The origin-to-1 kN branch is still poorly constrained.
 2. Solve the installed line at 2 kN unloaded A-end axial tension (LC2). Lock the cut and apply the 72 kg walker via 36 kg (LC3). Carry forward accepted contact history. Reconstruct the interior nodes from the equilibrated weighted chains. Verify the unconstrained residual with the original gravity and pulls before adding any mass allowance.
 3. For each modal branch hold its equilibrated ENU traction fixed, zero for LC1. For each transient branch start instead from LC3 for standing and LC2 for entry, and re-equilibrate the structure with the exact first vector of that recording. This includes the small change from the rigid source, ring and terminal quadrature. For example, standing A starts at (746.77, 2386.45, −407.03) N. No step from a mismatched standing preload is applied.
 4. Include **0.10 kg per internal chord splice** at 3 and 7 m, 0.80 kg per tower. This configurable allowance for unlisted couplers is an assumption. Its gravity enters the final structural re-equilibration after the legacy sequence, so the FEM 2.1 cut and earlier slip history remain reproducible. The estimated 6.859 kg perforated head plate and 1.597 kg bottom plate with connectors are already included. The two 0.431 kg line hardware sets, ring and terminal half weights belong to the supplied pulls. No line inertia, walker mass, gravity load or line stiffness is added again.
 
-The static frame formulation is suitable for the restoring forces. Its condensed guys, absence of an inertia operator and incremental spatial rotations required extensions for dynamics. [The residual](fem/dynamics/residual.cpp) uses translations and rotation vectors θ relative to the installed frame, R = exp([θ]×) R₀. Spatial moments, including current lever arms, are pulled back by the transpose of the SO(3) left Jacobian. The AB load contributes −F and −Jᵀ(r × F) to the resisting residual. The derivative of the force arm remains even with prescribed F. This is a conservative dead force at a moving point.
+The static frame formulation is suitable for the restoring forces. Its condensed guys, absence of an inertia operator and incremental spatial rotations required extensions for dynamics. [The residual](../fem/dynamics/residual.cpp) uses translations and rotation vectors θ relative to the installed frame, R = exp([θ]×) R₀. Spatial moments, including current lever arms, are pulled back by the transpose of the SO(3) left Jacobian. The AB load contributes −F and −Jᵀ(r × F) to the resisting residual. The derivative of the force arm remains even with prescribed F. This is a conservative dead force at a moving point.
 
 For a tube of current length l and direction n, define hᵢ = Rᵢ n₀ − n. The inherited energy is
 
     EA (l−L)²/(2L) + (2EI/L)(h₁² + h₁·h₂ + h₂²) + GJ s²/(2L)
 
-where h² means h·h and s is the antisymmetric relative twist measure in [Beams](fem/beam.py). Small elastic strain and round cross-sections are assumed. For each of eight free-to-move intervals per guy, use strain l/L₀ − 1, force T ≥ 0 along n and potential L₀ ∫T dε. Slack intervals have zero force and tangent. Positive tension contributes both (dT/dε) nnᵀ/L₀ and T(I−nnᵀ)/l. Interior nodes have three translations, ground positions are fixed. The native implementation integrates the original polyester polynomials and stops outside their upper limit.
+where h² means h·h and s is the antisymmetric relative twist measure in [Beams](../fem/beam.py). Small elastic strain and round cross-sections are assumed. For each of eight free-to-move intervals per guy, use strain l/L₀ − 1, force T ≥ 0 along n and potential L₀ ∫T dε. Slack intervals have zero force and tangent. Positive tension contributes both (dT/dε) nnᵀ/L₀ and T(I−nnᵀ)/l. Interior nodes have three translations, ground positions are fixed. The native implementation integrates the original polyester polynomials and stops outside their upper limit.
 
-The 24 × 24 compression-only underside springs retain 150/50 MN/m³ normal/tangential stiffness and μ = 0.40. Each trial starts from accepted gap, tangential reference and accumulated slip. Interpolate landing, return trial shear to the Coulomb disk, release open cells and commit only upon convergence. [FEM 2.1 side samples](fem/foundation.py) retain their 10 mm nominal gap, inclined normals, rotated surface offsets, interpolation weights and 30 MN/m³ penalty. Negative reported wall clearance means numerical penetration into a compliant spring. Centimetre-scale penetration calls the uncapped soil law into question.
+The 24 × 24 compression-only underside springs retain 150/50 MN/m³ normal/tangential stiffness and μ = 0.40. Each trial starts from accepted gap, tangential reference and accumulated slip. Interpolate landing, return trial shear to the Coulomb disk, release open cells and commit only upon convergence. [FEM 2.1 side samples](../fem/foundation.py) retain their 10 mm nominal gap, inclined normals, rotated surface offsets, interpolation weights and 30 MN/m³ penalty. Negative reported wall clearance means numerical penetration into a compliant spring. Centimetre-scale penetration calls the uncapped soil law into question.
 
 For infinitesimal vibration freeze compression and stick on initially closed cells and omit open cells. There are 504–576 closed patches per tower, zero at the slip limit, no engaged walls and no slack initial intervals across the twelve modal blocks. Large cycles violate this active set. Differentiate the complete residual by centred differences of 3 × 10⁻⁷ m or rad with disjoint sparse column groups, including material, geometric, gravity, contact and transport terms. Symmetrise only the conservative tangent. Maximum skew relative to the largest entry is below 7 × 10⁻¹².
 
@@ -33,7 +33,7 @@ The consistent reference mass integrates linear axial and cubic Hermite transver
 
 ## Modes and forced response
 
-[Full eigensystem implementation](fem/dynamics/modal.py) · [Active sets, participation totals and errors](fem/results32/eigen.csv) · [Spatial sensitivity](fem/results32/spatial.csv) · [Resonance table](fem/results32/resonance.csv)
+[Full eigensystem implementation](../fem/dynamics/modal.py) · [Active sets, participation totals and errors](../fem/results32/eigen.csv) · [Spatial sensitivity](../fem/results32/spatial.csv) · [Resonance table](../fem/results32/resonance.csv)
 
 Solve Kφ = ω²Mφ by dense symmetric definite decomposition for **every** mode of each independent tower, 858 in B and 942 in D. These are tower–guy–foundation frequencies. The one-way operator is block diagonal, so a mode on A has zero B displacement. Fully coupled modes could involve both towers and the highline. There were no nonpositive eigenvalues, rigid mechanisms or near-zero branches. The lowest mode has almost all its kinetic participation on the guy interiors. Between 310 and 387 modes per block fall below 600 Hz. Very high eigenvalues from short elements are numerical resolution scales.
 
@@ -50,13 +50,13 @@ Use φᵀMφ = 1. For uniform free-coordinate translation r along each axis, Γ 
 
 For output derivative C, sum (Cφ)b/(ω²−Ω²+2iζωΩ) at forcing angular frequency Ω. The complex archives cover 0–600 Hz with extra samples at eigenfrequencies and 0.02 Hz spacing through 30 Hz. Output maps cover head translations and rotations, four signed X34V fibre probes, every guy at the tower, foundation force and moment about the original base and plate rotation. Tables give the strongest sampled interior maximum per channel at 1% modal damping. A's standing L compliance falls from 20.42 to 16.85 µm/N, but its resonant value falls only from 464 to 433 µm/N. The T peaks are 1033 and 795 µm/N. Vertical peaks are 7.98 and 7.63 µm/N. These gains apply only to small harmonic loads.
 
-![Modal flexibility and receptance](fem/results32/figures/frequency.png)
+![Modal flexibility and receptance](../fem/results32/figures/frequency.png)
 
-[Other transfer functions](fem/results32/figures/transfer.png) · [Mode shapes](fem/results32/figures/shapes.png) · [Mode animation](fem/results32/figures/modes.mp4)
+[Other transfer functions](../fem/results32/figures/transfer.png) · [Mode shapes](../fem/results32/figures/shapes.png) · [Mode animation](../fem/results32/figures/modes.mp4)
 
 ## Excitation, bandwidth and damping
 
-[Force adapter](fem/dynamics/loads.py) · [Spectral table](fem/results32/spectra.csv) · [Time, band and truncation checks](fem/results32/bandwidth.csv) · [Damping sweep](fem/results32/linear.csv)
+[Force adapter](../fem/dynamics/loads.py) · [Spectral table](../fem/results32/spectra.csv) · [Time, band and truncation checks](../fem/results32/bandwidth.csv) · [Damping sweep](../fem/results32/linear.csv)
 
 Reintegrate [FEM 3.1b](FEM3.1b.md) at the original 1 or 2 µs step. Record all six simultaneous pulls on the towers. The 32-element standing replay matches all 600,001 archived 10 µs vectors of [FEM 3.1](FEM3.1.md) exactly here. All 13 histories match their 1 ms vector snapshots within 10⁻⁷ N. The bounce baselines use 16 elements per section and 2 µs. The standing loss controls also use 16/2, so compare them to `coarse`. The available loss variants are rubber, webbing and both for standing and 5 m/s. The high bounce has a refined conservative recording only. Each tower pair sees the same rigid-D input for B and D. The highline has zero transverse excitation in its own vertical plane, but the tower geometry, attachments and support reactions give transverse response.
 
@@ -64,9 +64,9 @@ Use cascaded symmetric Kaiser FIR resampling (β = 10) to an intermediate rate a
 
 The spectral table uses 10 kHz samples, f = 3 kHz, component means removed, a Hann window, twice FFT magnitude divided by window sum, and the Euclidean norm across components. Power fractions are sums of squared amplitudes divided by the full windowed sum. The bin spacing is 1/6 Hz. Standing A has strong content at 4.17 and 10.67 Hz near the tower families. About 25% of its squared amplitude lies in 100–400 Hz and 0.118% in 400–3000 Hz. For 5 and 7.18 m/s about 88% and 87% lies below 2 Hz excluding DC. The leading 10–30 Hz bins are 14.17 and 12.33 Hz. A vector spectrum need not peak at the inline tension frequency. Proximity is suggestive only, since a finite transient drives multiple directions and changing constraints.
 
-![Forcing spectra and modal frequencies](fem/results32/figures/spectra.png)
+![Forcing spectra and modal frequencies](../fem/results32/figures/spectra.png)
 
-[The linear control](fem/dynamics/linear.py) uses the matched tangent, all modes, incremental pulls and the average-acceleration bilinear transfer. First assign the same provisional ζ to every mode. Standing Tower A in D gives the following sensitivity.
+[The linear control](../fem/dynamics/linear.py) uses the matched tangent, all modes, incremental pulls and the average-acceleration bilinear transfer. First assign the same provisional ζ to every mode. Standing Tower A in D gives the following sensitivity.
 
 | Modal ζ | Peak absolute L increment (mm) | Chord 3 first-brace amplitude (MPa) |
 |---|---:|---:|
@@ -82,7 +82,7 @@ For direct nonlinear integration and the matched linear comparison use C = αM +
 
 ## Nonlinear replay and energy
 
-[Integrator](fem/dynamics/transient.py) · [Energy results](fem/results32/energy.csv) · [Restart checks](fem/results32/restart.csv)
+[Integrator](../fem/dynamics/transient.py) · [Energy results](../fem/results32/energy.csv) · [Restart checks](../fem/results32/restart.csv)
 
 Advance M a + C v + R(q, history, F) = 0, where R already includes gravity, soil and the **absolute** simultaneous force including offset moment. Start from rest in the matched equilibrium. For step h use
 
@@ -96,11 +96,11 @@ Work increments are the endpoint-average pull dotted with the change in the actu
 
 D on A in standing receives 677.7 J net, dissipates 457.0 J viscously and 196.7 J by sliding, with 1.38 J maximum absolute imbalance. B on B reaches 5.22 J against 816.4 J input. In the 7.18 m/s baseline all residuals are below 0.28 J. Rigid-head source simulations exchange zero boundary work. This **additional structural work has no equal debit in the driving simulation**, a significant limitation for long resonant sequences.
 
-![Energy accounting](fem/results32/figures/balance.png)
+![Energy accounting](../fem/results32/figures/balance.png)
 
 ## Structural response
 
-Absolute L peaks include the installed displacement. VM is the largest tube-end von Mises stress, and amplitude is the largest half-range on the fixed angular grid. Pressure refers to the underside. Times and locations can differ between columns. [Complete results](fem/results32/response.csv) include both head translation components in plan, elevation, rotation vector norm, acceleration norm, individual tube compression and bending, signed normal extrema, support motions and slack. The six seconds cover the source record without a free-decay extension.
+Absolute L peaks include the installed displacement. VM is the largest tube-end von Mises stress, and amplitude is the largest half-range on the fixed angular grid. Pressure refers to the underside. Times and locations can differ between columns. [Complete results](../fem/results32/response.csv) include both head translation components in plan, elevation, rotation vector norm, acceleration norm, individual tube compression and bending, signed normal extrema, support motions and slack. The six seconds cover the source record without a free-decay extension.
 
 | Input    | Layout |   L A/B (mm) | VM A/B (MPa) | Amplitude A/B (MPa) | Lift A/B (mm) | Pressure A/B (kPa) |
 | -------- | ------ | -----------: | -----------: | ------------------: | ------------: | -----------------: |
@@ -113,15 +113,15 @@ Absolute L peaks include the installed displacement. VM is the largest tube-end 
 
 In standing the D pair reaches 19.79 kN individual tube compression, 174 N m member bending and 360 m/s² head acceleration. The high acceleration is a local model output at a rigid plate. In the highest bounce, adding the loops increases A's maximum tube bending from 59.4 to 80.1 N m. For the 5 m/s entry D leaves at least 87.5% contact on both plates. In standing its transverse peaks grow from B's 16.0/14.0 to 19.1/25.3 mm. On B's second tower the maximum horizontal plate movement is 32.1 mm, but the most travelled spring accumulates 215 mm slip through reversals. Wall penetration reaches 22.5 mm. The ground parameters and the continued validity of the idealised excavation at such motion are major uncertainties.
 
-[Guy histories and durations](fem/results32/guys.csv) count zero-tension samples times the step, separately for the tower interval and for any interval along the guy. Upper A2 unloads at the tower for 90.5, 264.5 and 248.5 ms in B versus 62, 121.5 and 208 ms in D, ordered as above. Intermediate A2 still reaches 50 N in the high bounce. The [anchor table](fem/results32/anchors.csv) gives peak norm and simultaneous ENU components acting on the installation. Sum final interval force vectors and terminal half weights by shared ground ID, adding the eliminated consistent mass row (last interval mass times adjacent acceleration divided by six). The provisional damping operator acts on free coordinates only. The high-bounce largest combined norm rises from 2.28 to 2.98 kN.
+[Guy histories and durations](../fem/results32/guys.csv) count zero-tension samples times the step, separately for the tower interval and for any interval along the guy. Upper A2 unloads at the tower for 90.5, 264.5 and 248.5 ms in B versus 62, 121.5 and 208 ms in D, ordered as above. Intermediate A2 still reaches 50 N in the high bounce. The [anchor table](../fem/results32/anchors.csv) gives peak norm and simultaneous ENU components acting on the installation. Sum final interval force vectors and terminal half weights by shared ground ID, adding the eliminated consistent mass row (last interval mass times adjacent acceleration divided by six). The provisional damping operator acts on free coordinates only. The high-bounce largest combined norm rises from 2.28 to 2.98 kN.
 
-![Motion and signed stresses](fem/results32/figures/histories.png)
+![Motion and signed stresses](../fem/results32/figures/histories.png)
 
-[Guy and soil evolution](fem/results32/figures/contact.png) · [Member fields](fem/results32/figures/fields.png)
+[Guy and soil evolution](../fem/results32/figures/contact.png) · [Member fields](../fem/results32/figures/fields.png)
 
 ### Material points and preliminary cycles
 
-[Recovery and rainflow](fem/dynamics/results.py) · [Signed extrema, times and counts](fem/results32/fibres.csv)
+[Recovery and rainflow](../fem/dynamics/results.py) · [Signed extrema, times and counts](../fem/results32/fibres.csv)
 
 Project each end moment onto the current chord for torsion T and remove that component to obtain bending M. Use N/A ± |M|r/I for the continuous normal envelope and combine extreme normal magnitude with shear Tr/J by the von Mises formula. Transverse shear, weld geometry and local stress concentrations are unresolved. For a fixed angle ψ, rotate the original beam pair u,v with the end section. The signed value is N/A + (−1,+1) r (M × [u cos ψ + v sin ψ])·d / I for ends 0,1, with d the rotated material axis. Opposite sides of a joint remain distinct.
 
@@ -137,15 +137,15 @@ Standing D on A reaches peak VM on X34V chord 2 at 1.341 s. The largest fixed am
 
 ## Static references and amplification
 
-The [FEM 2.1 5 kN branch](fem/results21/summary.csv) follows a particular cut and downward midpoint load. Its B peak is 14.09 MPa and D peak 37.49 MPa. Compare to the replay table with care. Even at 5.00 m/s both dynamic envelopes exceed these values. The vectors and trajectories differ, so division by this earlier stress would conflate load and response.
+The [FEM 2.1 5 kN branch](../fem/results21/summary.csv) follows a particular cut and downward midpoint load. Its B peak is 14.09 MPa and D peak 37.49 MPa. Compare to the replay table with care. Even at 5.00 m/s both dynamic envelopes exceed these values. The vectors and trajectories differ, so division by this earlier stress would conflate load and response.
 
-[Nonlinear static checks](fem/results32/ramps.csv) independently ramp from the matched start to the simultaneous filtered vector at each tower's greatest resultant, in six increments with bisection on failed equilibrium. The times of the two towers' maxima differ. No contact history from the intervening shaking is carried into these ramps. In standing the B ramp peaks across the towers at 13.60 MPa and D at 33.01 MPa. At 7.18 m/s D gives 41.01 and 43.35 MPa, with A's ramp reaching 83.14 mm. Its actual dynamic stress peak occurs at 4.5785 s, before A's maximum pull at 4.604 s.
+[Nonlinear static checks](../fem/results32/ramps.csv) independently ramp from the matched start to the simultaneous filtered vector at each tower's greatest resultant, in six increments with bisection on failed equilibrium. The times of the two towers' maxima differ. No contact history from the intervening shaking is carried into these ramps. In standing the B ramp peaks across the towers at 13.60 MPa and D at 33.01 MPa. At 7.18 m/s D gives 41.01 and 43.35 MPa, with A's ramp reaching 83.14 mm. Its actual dynamic stress peak occurs at 4.5785 s, before A's maximum pull at 4.604 s.
 
-The [complete quasi-static control](fem/dynamics/linear.py) uses the matched tangent inverse for every vector increment. A full history of nonlinear static equilibria would require over 600,000 path-dependent solves, including ill-conditioned intervals near slack. Nonlinear statics are confined to the selected ramps. Linear quasi-statics can predict negative cable tension or bearing. Use the following ratios as comparisons to a common small-signal reference.
+The [complete quasi-static control](../fem/dynamics/linear.py) uses the matched tangent inverse for every vector increment. A full history of nonlinear static equilibria would require over 600,000 path-dependent solves, including ill-conditioned intervals near slack. Nonlinear statics are confined to the selected ramps. Linear quasi-statics can predict negative cable tension or bearing. Use the following ratios as comparisons to a common small-signal reference.
 
     DAF = max over time |y(t) − y(0)| / max over time |C K₀⁻¹ Bᵀ (F(t) − F(0))|
 
-Use the same signed output in both terms. The linear ratio isolates inertia and damping for that tangent. The nonlinear ratio also includes changes in geometry, stiffness and contact. Peaks need not be simultaneous. [All ratios and denominators](fem/results32/amplification.csv) include the second upper guy in export order (A1.1 or B2) and vertical foundation reaction. The table shows Tower A.
+Use the same signed output in both terms. The linear ratio isolates inertia and damping for that tangent. The nonlinear ratio also includes changes in geometry, stiffness and contact. Peaks need not be simultaneous. [All ratios and denominators](../fem/results32/amplification.csv) include the second upper guy in export order (A1.1 or B2) and vertical foundation reaction. The table shows Tower A.
 
 | Input | Layout | L linear / nonlinear | Brace linear / nonlinear | Guy nonlinear | Base nonlinear |
 |---|---|---:|---:|---:|---:|
@@ -158,11 +158,11 @@ Use the same signed output in both terms. The linear ratio isolates inertia and 
 
 The large B brace factor partly reflects its small quasi-static denominator, 3.11 MPa versus 12.74 MPa for D in standing. Both exhibit about 29 MPa signed amplitude there. Lower amplification can coincide with greater absolute stress.
 
-[Amplification plots](fem/results32/figures/amplification.png)
+[Amplification plots](../fem/results32/figures/amplification.png)
 
 ## Verification and uncertainties
 
-[Automated checks](fem/test_dynamics.py) · [Archive audit](fem/dynamics/audit.py) · [Mesh and mass study](fem/dynamics/spatial.py) · [Transient refinements](fem/dynamics/refine.py)
+[Automated checks](../fem/test_dynamics.py) · [Archive audit](../fem/dynamics/audit.py) · [Mesh and mass study](../fem/dynamics/spatial.py) · [Transient refinements](../fem/dynamics/refine.py)
 
 * All 57 tests across six FEM modules passed. The expanded residual at the legacy states is below 0.00015 N or N m per component, including reconstruction from site coordinates. Recovery gives 19.754765 MPa at D LC3 A. A separate random-direction difference checks the assembled frozen tangent to relative norm below 10⁻⁷. The tests also differentiate non-equilibrium potential, exit work and trial velocity and acceleration.
 * Twelve beam elements recover the first cantilever angular frequency 1.875104² √(EI/ρA)/L² within 0.002%. The small sectional rotary term is retained. A 64-interval taut string recovers √(T/μ)/(2L) within 0.011%. Across all coarse tower modes the maximum |ΦᵀMΦ−I| is below 4 × 10⁻¹⁵, stiffness orthogonality error after dividing each column by ω is below 2.4 × 10⁻⁸ and relative eigen-residual below 2.5 × 10⁻⁷.
@@ -190,7 +190,7 @@ At matched standing 16/2, D A peaks are 50.26, 45.61, 44.70 and 51.46 MPa for no
 
 ## Reproduction
 
-Run from the repository root with [the pinned numerical packages](fem/requirements.txt), Python 3.14, g++ with C++17 and Eigen headers (tested with Eigen 5.0.1). Set `EIGEN_INCLUDE_DIR` to the directory containing `Eigen/Geometry` if outside /usr/include/eigen3 or the local freecad_env include/eigen3 directory. The kernel builds in a temporary directory. Rendering uses Pillow, DejaVu Sans and FFmpeg with libx264. Native CAD is optional.
+Run from the repository root with [the pinned numerical packages](../fem/requirements.txt), Python 3.14, g++ with C++17 and Eigen headers (tested with Eigen 5.0.1). Set `EIGEN_INCLUDE_DIR` to the directory containing `Eigen/Geometry` if outside /usr/include/eigen3 or the local freecad_env include/eigen3 directory. The kernel builds in a temporary directory. Rendering uses Pillow, DejaVu Sans and FFmpeg with libx264. Native CAD is optional.
 
 Keep the FEM 2.1 structural exports. If missing, regenerate D's compressed equilibrium per [FEM 2.1](FEM2.1.md), the 10 µs loads per [FEM 3.1](FEM3.1.md) and the original 1 ms histories per [FEM 3.1b](FEM3.1b.md). The reference archives are read-only inputs. The following commands overwrite the selected **3.2** products. Allow about 29 GiB plus working space. The numerical archives and media are ignored under `fem/results32/runs` and `fem/results32/figures`. Git contains the scripts, report and compact CSVs.
 
@@ -211,13 +211,13 @@ python3 -m fem.dynamics.movie --ffmpeg "$HOME/miniconda3/envs/freecad_env/bin/ff
 QT_QPA_PLATFORM=offscreen XDG_CACHE_HOME=/tmp/fem32cache LIBGL_ALWAYS_SOFTWARE=1 conda run -n freecad_env --no-capture-output python -Bu fem/dynamics/cad.py
 ```
 
-[Mode film](fem/results32/figures/modes.mp4) · [Standing B](fem/results32/figures/BA_standing.mp4) · [Standing D](fem/results32/figures/DA_standing.mp4) · [High bounce B](fem/results32/figures/BA_b300.mp4) · [High bounce D](fem/results32/figures/DA_b300.mp4)
+[Mode film](../fem/results32/figures/modes.mp4) · [Standing B](../fem/results32/figures/BA_standing.mp4) · [Standing D](../fem/results32/figures/DA_standing.mp4) · [High bounce B](../fem/results32/figures/BA_b300.mp4) · [High bounce D](../fem/results32/figures/DA_b300.mp4)
 
-The films project the solved CAD centreline graph. They show physical geometry beside displacement from rest at ×18, or arbitrarily normalised modes with stated factors. The 30 fps quarter-speed playback samples the motion and may alias rapid vibration. Use the computed histories for peaks. [Standing](fem/results32/runs/DA_standing.FCStd) and [high bounce](fem/results32/runs/DA_b300.FCStd) native documents show D on A at its respective peak VM instant. They use local mm, ×1 coordinates, solid tube envelopes and strand polylines. Each member carries instantaneous endpoint maximum VM (blue to red, 0–60 MPa) and whole-record maximum grid amplitude properties. They are visualisations without the terrain or detailed hardware. Both reopened with 244 valid members. Headless Qt produced thumbnail warnings, so use the separate figures for previews.
+The films project the solved CAD centreline graph. They show physical geometry beside displacement from rest at ×18, or arbitrarily normalised modes with stated factors. The 30 fps quarter-speed playback samples the motion and may alias rapid vibration. Use the computed histories for peaks. [Standing](../fem/results32/runs/DA_standing.FCStd) and [high bounce](../fem/results32/runs/DA_b300.FCStd) native documents show D on A at its respective peak VM instant. They use local mm, ×1 coordinates, solid tube envelopes and strand polylines. Each member carries instantaneous endpoint maximum VM (blue to red, 0–60 MPa) and whole-record maximum grid amplitude properties. They are visualisations without the terrain or detailed hardware. Both reopened with 244 valid members. Headless Qt produced thumbnail warnings, so use the separate figures for previews.
 
 ### Data dictionary
 
-* Case names follow [cases.json](fem/bounce/cases.json). The first character of a structural key is layout and the second is tower. `DA3.npz` holds D, tower A, LC3. `w` is rad/s, `P` has mode columns, `K,M` are SI, `gamma` and `B` have L,T,U rows, and `H[frequency,input,output]` uses `f` in Hz and `names` for outputs. `L` is the output derivative projected onto modes. `DA_standing_linear.npz` stores matched Rayleigh and quasi-static increments in the order in [linear.py](fem/dynamics/linear.py).
+* Case names follow [cases.json](../fem/bounce/cases.json). The first character of a structural key is layout and the second is tower. `DA3.npz` holds D, tower A, LC3. `w` is rad/s, `P` has mode columns, `K,M` are SI, `gamma` and `B` have L,T,U rows, and `H[frequency,input,output]` uses `f` in Hz and `names` for outputs. `L` is the output derivative projected onto modes. `DA_standing_linear.npz` stores matched Rayleigh and quasi-static increments in the order in [linear.py](../fem/dynamics/linear.py).
 * `standing.npy` and analogous inputs have time, tower and ENU axes. In `DA_standing.npz`, time is sample index divided by `rate`. `force` is the filtered pull in N. `state` holds q, v, a at every sample in double precision. First come six entries per frame node in sorted installation index order, head first, then three translations per free guy node from tower towards ground. These are increments from the FEM 2.1 stage, including the initial re-equilibration. `soil` checkpoints at 10 ms in the standard runs contain reference x,y, gap and cumulative slip per cell. Replay q with the previous history to recover intermediate states.
 * `Tower.unpack(output)` gives beam, strand, pressure and foundation arrays in float32. Each tube has N followed by M·u, M·v, torque and bending magnitude at each end. Each guy has all interval tensions then three components of terminal traction including half weight. Pressure reshapes to 24 × 24 as in FEM 2.1. The final block contains foundation force and moment, minimum wall clearance, elastic and gravitational energy, slip work increment and the exit position relative to the installed master origin. `energy` retains double-precision kinetic, elastic, gravitational, cumulative damping, cumulative sliding, cumulative work and signed residual in J, then iteration count, equilibrium error and maximum additional slip in m.
 * `DA_standing_summary.npz` includes absolute LTU head mm, acceleration in m/s², rotation and tilt in rad, lift in m, pressure peak in kPa, contact fraction, tower tensions, anchor reactions, spatial envelopes and signed traces. Cycle rows are range, mean in MPa and count. In the CSVs, stress is MPa, times and durations are seconds, and contact is the positive fraction. Additional response rows named like `4000_400_2` encode clock, bandwidth and mesh factor for D A standing.

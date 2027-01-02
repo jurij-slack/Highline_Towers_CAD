@@ -191,7 +191,7 @@ Imagery and elevation © Land Tirol, cadastre © BEV, CC BY 4.0. Screenshots sho
 
 ## Recessed towers for FEM 2
 
-The [recessed variant](configurations/fem2_permarig.json) keeps the original XY positions, yaw, anchor coordinates and full truss lengths. Both tower elevation offsets are −300 mm. Its optional `bottom_plate` object drives the H34V plate and connector geometry. [Open the assembly](cad/fem2_permarig.FCStd), inspect the [exposed foot](exports/fem2_permarig/recess.png) and [isolated plate](exports/fem2_permarig/bottom_plate.png), or see [FEM2.md](../FEM2.md) for bearing, clearance and contact assumptions. The source terrain remains intact. The close-ups hide terrain for inspection.
+The [recessed variant](configurations/fem2_permarig.json) keeps the original XY positions, yaw, anchor coordinates and full truss lengths. Both tower elevation offsets are −300 mm. Its optional `bottom_plate` object drives the H34V plate and connector geometry. [Open the assembly](cad/fem2_permarig.FCStd), inspect the [exposed foot](exports/fem2_permarig/recess.png) and [isolated plate](exports/fem2_permarig/bottom_plate.png), or see [FEM2.md](../reports/FEM2.md) for bearing, clearance and contact assumptions. The source terrain remains intact. The close-ups hide terrain for inspection.
 
 ```bash
 bash installations/scripts/generate_installation.sh installations/configurations/fem2_permarig.json --strict --screenshots

@@ -6,7 +6,7 @@
 
 **The 3.76 kN maximum is a recorded sample.** An early release gives a broad 3.72 kN peak but misses the preceding unloading, rebound timing and rebound force. The same records admit many combinations of release state and losses. These are exploratory force histories, unsuitable for specifying capacity, clearance, fatigue life or a design load.
 
-[Original logs and plots](data/50mRigwith4_56bungees/) · [Importer](fem/validation/records.py) · [Event catalogue](fem/results33b/events.csv) · [Rig](fem/validation/rig.py) · [Simulations](fem/validation/run.py) · [Reproduction](#reproduction)
+[Original logs and plots](../data/50mRigwith4_56bungees/) · [Importer](../fem/validation/records.py) · [Event catalogue](../fem/results33b/events.csv) · [Rig](../fem/validation/rig.py) · [Simulations](../fem/validation/run.py) · [Reproduction](#reproduction)
 
 ## What the instrument recorded
 
@@ -20,9 +20,9 @@ I matched all five CSVs to the same-stem PNGs by header clock, envelope and extr
 | D 12:14:01 | 5964 | 255 | 23.384 | 1.23–3.45 | 725, 1746, 4248 |
 | E 12:17:23 | 4591 | 195 | 23.538 | 1.19–3.61 | 847 |
 
-[Per-file statistics](fem/results33b/records.csv). The [overview](fem/results33b/recordings.png) uses zero-based samples after the header. Orange bands mark probable pumping from visually increasing envelopes. Green spans start at a possible catch and include the transient discarded before fitting. Only part of a log need be in either class.
+[Per-file statistics](../fem/results33b/records.csv). The [overview](../fem/results33b/recordings.png) uses zero-based samples after the header. Orange bands mark probable pumping from visually increasing envelopes. Green spans start at a possible catch and include the transient discarded before fitting. Only part of a log need be in either class.
 
-![All five records, candidate catches and decay windows](fem/results33b/recordings.png)
+![All five records, candidate catches and decay windows](../fem/results33b/recordings.png)
 
 * **A** starts with a median 1.53 kN over samples 0–249. Samples 1000–1449 have median 1.46 and 5th–95th percentiles 1.445–1.47 kN before a sustained rise around 1800. Walking, partial support or retensioning could contribute. Dynamic minima below this plateau do not measure installed pretension. Two late high peaks are separated by just two cycles.
 * **B** has repeated builds, the largest sample at 19.87 s and a short decay before renewed activity. B1203 is a weaker candidate because growth resumes almost immediately. Longer usable tails follow 2787 and 3822.
@@ -34,7 +34,7 @@ For a reproducible candidate screen use local maxima at least 53 samples apart w
 
 ## Decay observations
 
-For successive peaks pᵢ and pᵢ₊₁ take Aᵢ = (F[pᵢ] − min F[pᵢ:pᵢ₊₁])/2. Use complete rebound cycles after the selected crest. Drop the first rebound amplitude to reduce mixing with arrest. Fit log Aᵢ = b − δi by least squares. Fractional amplitude loss is 1 − exp(−δ). Period is the mean interval between all selected rebound peaks, including the first. [Cycle samples](fem/results33b/envelope.csv) and [fits and window sensitivities](fem/results33b/decay.csv) retain the boundaries. The selected windows stop before clear growth, motion changes or the record end.
+For successive peaks pᵢ and pᵢ₊₁ take Aᵢ = (F[pᵢ] − min F[pᵢ:pᵢ₊₁])/2. Use complete rebound cycles after the selected crest. Drop the first rebound amplitude to reduce mixing with arrest. Fit log Aᵢ = b − δi by least squares. Fractional amplitude loss is 1 − exp(−δ). Period is the mean interval between all selected rebound peaks, including the first. [Cycle samples](../fem/results33b/envelope.csv) and [fits and window sensitivities](../fem/results33b/decay.csv) retain the boundaries. The selected windows stop before clear growth, motion changes or the record end.
 
 | Log and crest | First fitted to bounding peak | Amplitudes | Period s | δ | Loss % |
 |---|---|---:|---:|---:|---:|
@@ -53,7 +53,7 @@ Including rebound one moves C and E to .1376 and .1090. Omitting the last amplit
 
 ## Reconstructing the installation
 
-[Static sweep](fem/results33b/static.csv) · [Inverse calculations](fem/validation/static.py) · [Chain equilibrium](fem/rig.py) · [Bungee measurements](materials/bungee_measurements_v1.json)
+[Static sweep](../fem/results33b/static.csv) · [Inverse calculations](../fem/validation/static.py) · [Chain equilibrium](../fem/rig.py) · [Bungee measurements](../materials/bungee_measurements_v1.json)
 
 Use fixed, level points 50 m apart, a vertical guide at the material midpoint, equal sides and gravity 9.81 m/s². Take the measured prestretched **B_4_56** run on each side, already two parallel 4/28 units, with 1.56 m rest length. Use the existing piecewise linear interpolation and imposed origin. Retain the [FEM 3.1](FEM3.1.md) two 4 m limiter proxies, 2.88 kg per assembly as a mass proxy, separate external limiter mass, 431 g junctions and 58 g ring. The Dyneemite Pro outer mains and independent backups have equal side cuts with 2.5% extra backup inventory. The common-node centre retains the 5 m Half-Marathon main, 5 m Dyneemite Pro backup and both sleeves, 0.870 kg in total. Hardware length, tree compliance, anchor height difference and off-centre position are unmeasured and omitted.
 
@@ -73,15 +73,15 @@ On the original curve 73–75 kg gives 2.421–2.443 kN loaded. Setting 1.39–1
 
 Use the [FEM 3.1b](FEM3.1b.md) intact line, unilateral leash and Verlet kernel with the fixed tree inventory. The optional fixed-rig constructor bypasses the tower archive. At the instrument use **cell_A_N**, the sum of physical tensions in the first rubber, internal and external intervals sharing a tangent. Neither limiter engages here. The terminal half-mass weight contributes to support reaction and momentum, outside the inline force. A and B are symmetric in the installation. Choosing A for the instrument does not require knowing which tree carried it.
 
-For comparison integrate the computed force into 1 ms means, then use a centred 41 ms box, roughly one exported sample, as an explicit bandwidth assumption. Keep the unfiltered microstep extrema too. There is no identified instrument transfer function. Experimental samples receive no further filtering. The [pulse table](fem/results33b/pulses.csv) also gives 1 and 101 ms peaks and the spread across integer millisecond phases of a 41 ms sampler.
+For comparison integrate the computed force into 1 ms means, then use a centred 41 ms box, roughly one exported sample, as an explicit bandwidth assumption. Keep the unfiltered microstep extrema too. There is no identified instrument transfer function. Experimental samples receive no further filtering. The [pulse table](../fem/results33b/pulses.csv) also gives 1 and 101 ms peaks and the spread across integer millisecond phases of a 41 ms sampler.
 
 ### Free decay
 
 Start below the midpoint on an extended 1.25 m leash with EA 50 kN and harness 50 mm below the COM. Use the existing controlled equilibrium solve at the fixed cut to raise the cell tension by 100, 300, 500 or 650 N over loaded equilibrium. Extend the leash to carry the corresponding equivalent point load less ring weight. Release from rest with the actual mass and relaxed branches. Only the walker starts out of force balance. This idealizes the lower turning point of a hanging rebound. A standing person with leg compliance could give a different period. No arrest history, residual waves or hidden sensor delay are fitted.
 
-First run the conservative laws. With 300 N excess the original installation gives 3.235 s, the loaded-only fit 3.141 s and the scaled curve 3.362 s. All three have |δ| below .0002. A small negative apparent decrement can arise from changing wave phase in a conservative system. The scaled curve is used for the damping study because it reproduces both proposed static levels. Compare the first two alternatives at the same added relaxation in [models.csv](fem/results33b/models.csv). The original chart then gives 3.204 s and δ ≈ .098 over eight cycles.
+First run the conservative laws. With 300 N excess the original installation gives 3.235 s, the loaded-only fit 3.141 s and the scaled curve 3.362 s. All three have |δ| below .0002. A small negative apparent decrement can arise from changing wave phase in a conservative system. The scaled curve is used for the damping study because it reproduces both proposed static levels. Compare the first two alternatives at the same added relaxation in [models.csv](../fem/results33b/models.csv). The original chart then gives 3.204 s and δ ≈ .098 over eight cycles.
 
-Use the existing parallel relaxation branch on each selected interval. Its reference strain z follows ż = ([ε]₊ − z)/τ. With x = [ε − z]₊, the added tension, energy and dissipated power are Kx, L₀Kx²/2 and L₀Kx²/τ. This branch also stiffens loading. K is in N per unit strain. The [parameter sweep](fem/results33b/models.csv) uses the first seven complete amplitudes for a common comparison.
+Use the existing parallel relaxation branch on each selected interval. Its reference strain z follows ż = ([ε]₊ − z)/τ. With x = [ε − z]₊, the added tension, energy and dissipated power are Kx, L₀Kx²/2 and L₀Kx²/τ. This branch also stiffens loading. K is in N per unit strain. The [parameter sweep](../fem/results33b/models.csv) uses the first seven complete amplitudes for a common comparison.
 
 | Model on scaled curve | K rubber N | τ ms | δ over seven amplitudes |
 |---|---:|---:|---:|
@@ -94,15 +94,15 @@ Use the existing parallel relaxation branch on each selected interval. Its refer
 | Body and line drag / double area | 0 | — | .0240 / .0447 |
 | Body and line drag plus rubber | 4800 | 80 | .1457 |
 
-**Air and wind.** The inherited solver has no aerodynamic term. The [separate still-air experiment](fem/validation/drag.py) assumes ρ = 1.2 kg/m³, effective CᴅA = 0.6 m² on the walker and Cᴅ times width = 0.03 m on each exposed rest metre. Count each outer web independently, one centre and one assembly per end. Lump area at adjacent nodes by halves. Apply vertical force −c|v|v with c = ρCᴅA/2. For each half of a 2 ms split step use v′ = v/(1 + c|v|Δt/m) around the unmodified dynamics. Count the exact momentum change and kinetic energy loss of each drag update. Halving the split step changes the drag-only decrement by less than 2 × 10⁻⁸. This proxy ignores wind, shielding, flutter, orientation and horizontal drag. Ambient wind could also do work on the system. The records contain no wind measurement.
+**Air and wind.** The inherited solver has no aerodynamic term. The [separate still-air experiment](../fem/validation/drag.py) assumes ρ = 1.2 kg/m³, effective CᴅA = 0.6 m² on the walker and Cᴅ times width = 0.03 m on each exposed rest metre. Count each outer web independently, one centre and one assembly per end. Lump area at adjacent nodes by halves. Apply vertical force −c|v|v with c = ρCᴅA/2. For each half of a 2 ms split step use v′ = v/(1 + c|v|Δt/m) around the unmodified dynamics. Count the exact momentum change and kinetic energy loss of each drag update. Halving the split step changes the drag-only decrement by less than 2 × 10⁻⁸. This proxy ignores wind, shielding, flutter, orientation and horizontal drag. Ambient wind could also do work on the system. The records contain no wind measurement.
 
 At 300 N excess the assumed air term alone removes 39.0 J in 26 s and about 2.37% of amplitude per cycle. At 500 N excess its δ rises to .0363. In contrast, the 4800 N relaxation-only values for 100, 300, 500 and 650 N excess are .130, .128, .126 and .124 over seven cycles. These competing trends matter when extrapolating to catches.
 
 ### Calibration and independent checks
 
-Use C alone to choose K by smallest absolute decrement error on 14 amplitudes at τ = 80 ms. The [local grid](fem/results33b/calibration.csv) brackets the optimum in 200 N increments. The model starts at the second measured rebound, with 300 N excess giving 283 N half-range versus 275 N observed. No force offset, time stretch or later realignment is applied. E uses a new initial amplitude, 500 N excess giving 451 N versus 470 N, with the same damping. The other logs use the nearest of these amplitude groups and the 650 N case for B. These are conditional checks given the starting amplitude. The 2.21 kN static target is shared.
+Use C alone to choose K by smallest absolute decrement error on 14 amplitudes at τ = 80 ms. The [local grid](../fem/results33b/calibration.csv) brackets the optimum in 200 N increments. The model starts at the second measured rebound, with 300 N excess giving 283 N half-range versus 275 N observed. No force offset, time stretch or later realignment is applied. E uses a new initial amplitude, 500 N excess giving 451 N versus 470 N, with the same damping. The other logs use the nearest of these amplitude groups and the 650 N case for B. These are conditional checks given the starting amplitude. The 2.21 kN static target is shared.
 
-![Measured and simulated traces and envelopes, C and E](fem/results33b/decays.png)
+![Measured and simulated traces and envelopes, C and E](../fem/results33b/decays.png)
 
 | Window | Measured δ | Model δ | Envelope RMS N | Force history RMS N |
 |---|---:|---:|---:|---:|
@@ -114,7 +114,7 @@ Use C alone to choose K by smallest absolute decrement error on 14 amplitudes at
 | B3822, rubber 4800 N | .1430 | .1218 | 25 | 76 |
 | D4248, rubber 4800 N | .1099 | .1239 | 15 | 33 |
 
-[All comparisons](fem/results33b/validation.csv) use the common number of complete cycles, ending the history at the earlier bounding peak. The original and scaled elastic controls on E give 311 and 197 N history RMS over ten amplitudes. The fitted C simulation averages 3.339 s over 15 cycles and E 3.335 s over 11. The relaxation fit improves the held-out history substantially but underestimates remaining amplitude. Adding air improves C's envelope while worsening E. K and τ trade against each other, and assigning losses to the rubber alone conflates several mechanisms. Webbing loss is nearly invisible in slow motion yet can suppress fast waves during a fall.
+[All comparisons](../fem/results33b/validation.csv) use the common number of complete cycles, ending the history at the earlier bounding peak. The original and scaled elastic controls on E give 311 and 197 N history RMS over ten amplitudes. The fitted C simulation averages 3.339 s over 15 cycles and E 3.335 s over 11. The relaxation fit improves the held-out history substantially but underestimates remaining amplitude. Adding air improves C's envelope while worsening E. K and τ trade against each other, and assigning losses to the rubber alone conflates several mechanisms. Webbing loss is nearly invisible in slow motion yet can suppress fast waves during a fall.
 
 ## Freestyle releases
 
@@ -125,9 +125,9 @@ Two families probe the missing kinematics. Both retain the nominal walker, 1.25 
 
 The early-release speed grid corresponds to 0.05–1.27 m of ballistic rise if unconstrained. For the representative 50 kg shape at 5 m/s, changing mass from 73 to 75 kg gives 3.635–3.683 kN. Leash lengths 1.20 and 1.30 m give 3.656 and 3.654 kN. Reducing the initial COM gap to 0.45 m gives 3.571 kN. Removing web relaxation gives 3.764 kN and retaining the original chart instead of scaling gives 4.232 kN. This local comparison does not fix leash length or posture.
 
-![Peak-aligned measured and modelled pulses, rebounds and later oscillations](fem/results33b/catches.png)
+![Peak-aligned measured and modelled pulses, rebounds and later oscillations](../fem/results33b/catches.png)
 
-For each log use the trough between the preceding crest and selected crest, the connected pulse above half the excess over 2.21 kN, then the trough and next crest. For early release the preceding trough search starts at release. The simulated peak search is 1.2–2.8 s after early release or 3.8–5.6 s after entry, with successive crests sought 2.6–4.0 s later. These identify broad arrest pulses, distinct from first leash engagement. [Signed differences](fem/results33b/differences.csv) are model minus data. Waveform RMS uses experimental samples from −1.5 to +4.2 s around the aligned peak.
+For each log use the trough between the preceding crest and selected crest, the connected pulse above half the excess over 2.21 kN, then the trough and next crest. For early release the preceding trough search starts at release. The simulated peak search is 1.2–2.8 s after early release or 3.8–5.6 s after entry, with successive crests sought 2.6–4.0 s later. These identify broad arrest pulses, distinct from first leash engagement. [Signed differences](../fem/results33b/differences.csv) are model minus data. Waveform RMS uses experimental samples from −1.5 to +4.2 s around the aligned peak.
 
 | Case | Pre kN | Peak kN | Width s | Post kN | Rebound kN | To rebound s |
 |---|---:|---:|---:|---:|---:|---:|
@@ -145,7 +145,7 @@ Over four complete half-ranges beginning at arrest, the 50 kg, 5 m/s no-air case
 
 ## Energy and convergence
 
-[Full-rate extrema and balances](fem/results33b/energy.csv) · [Independent reduction](fem/validation/compare.py) · [Numerical diagnostics](fem/results33b/diagnostics.png)
+[Full-rate extrema and balances](../fem/results33b/energy.csv) · [Independent reduction](../fem/validation/compare.py) · [Numerical diagnostics](../fem/results33b/diagnostics.png)
 
 Retain the [3.3a](FEM3.3a.md) and [3.3a.1](FEM3.3a.1.md) criteria. There is no structural step, contact, Rayleigh damping or interface work here. Use the tighter 2.5 J global screen on every tree run, including elastic controls, and 0.001 N s on each momentum component. No tower guard or tolerance changed. At every microstep evaluate
 
@@ -154,7 +154,7 @@ Retain the [3.3a](FEM3.3a.md) and [3.3a.1](FEM3.3a.1.md) criteria. There is no s
 
 Use the existing trapezoidal powers, both terminal weights, guide reactions, initial momentum and the separate drag impulse. The reducer independently recomputes R at output times and checks nondecreasing losses. Positive residual indicates numerical gain. Among 84 runs, 83 pass. Maximum passing imbalance is 1.176 J or less and maximum momentum discrepancy below 3.84 × 10⁻⁸ N s. The coarse elastic early release fails at 3.857 J and is excluded from all physical comparisons. At 2.5 µs it passes with 0.066 J maximum and +0.006 J final. Its 41 ms arrest peak is 3.94 kN and the next crest is 4.02 kN. Its apparent δ of .038 over four amplitudes despite zero physical loss illustrates redistribution and filtering. Elastic entry and release controls can drive local webbing well beyond the charts, up to 22.7 kN in passing runs. They use the inherited terminal tangent continuation and offer no strength evidence.
 
-![Physical losses, signed residuals and resolved cell force](fem/results33b/diagnostics.png)
+![Physical losses, signed residuals and resolved cell force](../fem/results33b/diagnostics.png)
 
 **Independent refinements.** Freeze the 8-interval inventory across mesh changes, re-equilibrate the same cuts and compare equal time spans. For 300 N excess on the scaled elastic curve, refining 10 → 5 → 2.5 µs at n = 8 reduces maximum absolute error from 11.95 to 3.00 to 1.13 nJ. The final signed drift at 10 µs is −11.2 nJ. At 5 µs, n = 8 → 16 → 32 gives 3.3621, 3.3599, 3.3587 s and δ of −.000171, −.000117, −.000087. With 4800 N relaxation the seven-amplitude δ changes by less than .0001 across the meshes, around .1281. The 52 s calibration run dissipates 124.55 J with a residual below 13 nJ. Numerical loss cannot explain the experimental attenuation.
 
@@ -172,7 +172,7 @@ The 8/10 case peaks at 4.065, 3.663 and 3.605 kN using 1, 41 and 101 ms windows.
 
 ## Reproduction
 
-Use the repository root, [existing Python dependencies](fem/requirements.txt) and g++ with C++17. The tree calculations read the committed material and rig definitions and CSVs directly. The full historical test suite also needs the earlier installation and simulation archives as in 3.3a.1. The scripts replace their own derived outputs. Allow about 160 MiB for local 1 ms histories. The supplied reference analysis is retained separately from generated results.
+Use the repository root, [existing Python dependencies](../fem/requirements.txt) and g++ with C++17. The tree calculations read the committed material and rig definitions and CSVs directly. The full historical test suite also needs the earlier installation and simulation archives as in 3.3a.1. The scripts replace their own derived outputs. Allow about 160 MiB for local 1 ms histories. The supplied reference analysis is retained separately from generated results.
 
 ```bash
 export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MPLBACKEND=Agg MPLCONFIGDIR=/tmp/fem33bmpl
@@ -185,7 +185,7 @@ python3 -B -m unittest -v fem.test_validation
 python3 -B -m unittest discover -v
 ```
 
-[Cases](fem/validation/run.py) can also be run by name, e.g. `python3 -m fem.validation.run chart soft train holdout`. Reduction expects the complete set. Each ignored NPZ in `fem/results33b/runs` has the JSON report and interval mean cell force in N. Body and ring heights, velocity, leash force and energy fields are sampled at bin ends in SI. For drag runs air work is cumulative positive loss. In the energy table n counts intervals per section, us denotes step size, scale multiplies rubber forces, excess is in N, upward and incoming are speed magnitudes in m/s, and air holds the effective body area and line width. Default excess is 300 N for decays, release gap 0.95 m, and drag split 2 ms. The negative takeoff flag means no separation occurred. [Seven new tests](fem/test_validation.py) cover import, decay, equilibrium, inline force, drag, accounting and archive screens. All 81 tests passed locally.
+[Cases](../fem/validation/run.py) can also be run by name, e.g. `python3 -m fem.validation.run chart soft train holdout`. Reduction expects the complete set. Each ignored NPZ in `fem/results33b/runs` has the JSON report and interval mean cell force in N. Body and ring heights, velocity, leash force and energy fields are sampled at bin ends in SI. For drag runs air work is cumulative positive loss. In the energy table n counts intervals per section, us denotes step size, scale multiplies rubber forces, excess is in N, upward and incoming are speed magnitudes in m/s, and air holds the effective body area and line width. Default excess is 300 N for decays, release gap 0.95 m, and drag split 2 ms. The negative takeoff flag means no separation occurred. [Seven new tests](../fem/test_validation.py) cover import, decay, equilibrium, inline force, drag, accounting and archive screens. All 81 tests passed locally.
 
 ## Transfer to coupled towers
 

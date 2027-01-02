@@ -4,23 +4,23 @@
 
 **Local motion matters for drag.** In the B475 ascent example, speeds above 10 m/s occupy 0.254% of effective area × time and account for 54% of modeled air loss. Releasing at the top reduces that contribution from 868 J to 8 J. The area and vertical drag law are assumptions. This is a fixed-support reconstruction with no change to the tower model or material database.
 
-[Measured and calculated samples](fem/results33c/histories.csv) · [Forecast scores](fem/results33c/comparison.csv) · [Work by cycle](fem/results33c/cycles.csv) · [Reproduction](#reproduction)
+[Measured and calculated samples](../fem/results33c/histories.csv) · [Forecast scores](../fem/results33c/comparison.csv) · [Work by cycle](../fem/results33c/cycles.csv) · [Reproduction](#reproduction)
 
 **Complete animations** at 25 frames/s show the computed meshes, ring, COM, active work and instrument trace from rest through decay. A filled point marks the ring, a hollow point the walker. The green segment carries foot load and red shows a loaded leash. The plots use equal spatial scales. The force cursor follows a 41 ms average.
 
-[B475 ascent](fem/results33c/B475_scaled_ascent.gif) · [C861 upper turn](fem/results33c/C861_scaled_upper.gif) · [Two takeoffs and landings before a fall](fem/results33c/recontact.gif)
+[B475 ascent](../fem/results33c/B475_scaled_ascent.gif) · [C861 upper turn](../fem/results33c/C861_scaled_upper.gif) · [Two takeoffs and landings before a fall](../fem/results33c/recontact.gif)
 
-![Five fitted windows and subsequent held-out samples](fem/results33c/forecast.png)
+![Five fitted windows and subsequent held-out samples](../fem/results33c/forecast.png)
 
 ## What is known about the installation
 
-The [experiment metadata](data/50mRigwith4_56bungees/LineScale_benchmark.json) now identifies the 1.46 kN plateau as unloaded. The rig had already been sessioned. Air temperature was below 10 °C, with no exact value. Orange and black sleeves distinguish two separate B_4_56 assemblies. Only one was characterized. Neither the correspondence to a particular end nor either installed length is known. Combined nominal area of main and backup is approximately 2 m². Possible zero error or drift is 0.1–0.2 kN. No measured correction or temperature law is available.
+The [experiment metadata](../data/50mRigwith4_56bungees/LineScale_benchmark.json) now identifies the 1.46 kN plateau as unloaded. The rig had already been sessioned. Air temperature was below 10 °C, with no exact value. Orange and black sleeves distinguish two separate B_4_56 assemblies. Only one was characterized. Neither the correspondence to a particular end nor either installed length is known. Combined nominal area of main and backup is approximately 2 m². Possible zero error or drift is 0.1–0.2 kN. No measured correction or temperature law is available.
 
 Keep the [3.3b configuration and timebase](FEM3.3b.md), including the level 50 m supports, equal outer cuts, 2.5% backup excess, separate outer backup nodes, tied 5 m centre, end masses, both limiter proxies and the 58 g ring. A 74 kg walker moves vertically at midspan. The harness is 50 mm below the COM and the 1.25 m leash has EA 50 kN. The line can cross the projected body. Ring travel along the web, posture, lateral misses, wind and tree displacement are unresolved. The late C and E medians are 2.21 and 2.20 kN. A stationary person at the centre remains a modeling assumption.
 
 ### Static uncertainty
 
-[Solver](fem/pumping/static.py) · [990 scenarios](fem/results33c/static.csv)
+[Solver](../fem/pumping/static.py) · [990 scenarios](../fem/results33c/static.csv)
 
 Let reading = force + bias. Infer the common main cut at 1460 N minus A-log bias before adding the ring, then lock it, add the ring and solve empty and occupied. Ring weight changes the empty reading by less than 1 N here. Treat each force multiplier and effective relaxed length independently in the force–strain inversion. Changing length also changes tangent stiffness per metre. Hold assembly masses fixed. Use both orderings for selected unequal pairs. A and B here denote supports, independent of recording IDs.
 
@@ -40,7 +40,7 @@ With both original charts no constant offset on this grid passes. The best maxim
 
 ## One evolving mechanical system
 
-[Start state](fem/pumping/model.py) · [Leg and line kernel](fem/bounce/step.cpp) · [Integration and measurements](fem/pumping/run.py)
+[Start state](../fem/pumping/model.py) · [Leg and line kernel](../fem/bounce/step.cpp) · [Integration and measurements](../fem/pumping/run.py)
 
 Use the [3.1b](FEM3.1b.md) intact mesh, velocity Verlet, vertical force pair and continuously available unilateral Euclidean leash. Start each train in occupied equilibrium with zero velocities. Each branch begins relaxed at its current positive strain. Prior cycling is unknown, so this initial internal state is conditional. Subsequently positions, velocities, relaxing strains and their previous targets advance together through every block. The backup, ring and walker remain in the same solve. Neither a static reshape nor a velocity assignment occurs at release.
 
@@ -52,7 +52,7 @@ Start shortening at 0.1 s. Use a smooth cubic S(u) = 3u² − 2u³ on a clamped 
 
 ### Work and timing
 
-[Motion at 20 ms](fem/results33c/motion.csv) · [Contact changes at integration rate](fem/results33c/transitions.csv) · [Complete interval ledger](fem/results33c/cycles.csv)
+[Motion at 20 ms](../fem/results33c/motion.csv) · [Contact changes at integration rate](../fem/results33c/transitions.csv) · [Complete interval ledger](../fem/results33c/cycles.csv)
 
 B475 ascent on the conditional curve starts at −829.10 J with gravity referred to support A. The first six rows run from command period boundaries to the next boundary or slip. Pumping work through slip is +1552 J. Mechanical energy increases by 779 J. The first arrest interval ends at the broad crest and subsequent intervals follow actual crest times. Signs on negative work denote absorption. Loss includes relaxation, air and slip.
 
@@ -73,7 +73,7 @@ The last pumping interval reaches 4.55 m/s upward at the walker and 4.43 at the 
 
 ## Forecasting the five candidate falls
 
-[Selection code](fem/pumping/fit.py) · [Search](fem/results33c/search.csv) · [Chosen trains](fem/results33c/selected.csv) · [Successive highs and lows](fem/results33c/growth.csv) · [Pulse and waveform errors](fem/results33c/forecasts.csv)
+[Selection code](../fem/pumping/fit.py) · [Search](../fem/results33c/search.csv) · [Chosen trains](../fem/results33c/selected.csv) · [Successive highs and lows](../fem/results33c/growth.csv) · [Pulse and waveform errors](../fem/results33c/forecasts.csv)
 
 Keep the original chart and the conditional .82662 force scaling separate. Both use a 1.56 m effective length, the 1460 N setting, rubber K = 4400 N at 80 ms, web K = 120 kN at 1 ms and the 3.3b still-air baseline. The rubber coefficient came from the earlier C decay study. This limits independence on C. No arrest or rebound enters the new drive selection. As a sensitivity, repeat selection for the original chart with −200 N applied only to displayed force after recording A. That extreme shift approximates the static levels. It was chosen to probe instrument uncertainty and is unverified.
 
@@ -97,7 +97,7 @@ Take two release clocks from the simulated train in the next 2 s, maximum upward
 | C861 | 3.2 / .35 | 3.74 | 3.12 / 2.68 | 3.08 / 2.91 | 3.41 / 3.14 |
 | E847 | 3.2 / .45 | 4.66 | 3.61 / 2.86 | 3.21 / 3.01 | 3.54 / 3.24 |
 
-Search for the broad arrest crest 0.9–3.0 s after slip, then for rebounds 2.6–4.0 s after each crest. Use the previous connected half-excess width over 2210 N. The forecast RMS covers the next eight seconds from the last fitted crest without adjustment. For comparison with [3.3b](fem/results33b/differences.csv) also score after registering the arrest crest, from −1.5 to +4.2 s. The latter discards timing error. The earlier initial-state examples have no forecast clock. Values below are means across events in N. MAE denotes mean absolute error.
+Search for the broad arrest crest 0.9–3.0 s after slip, then for rebounds 2.6–4.0 s after each crest. Use the previous connected half-excess width over 2210 N. The forecast RMS covers the next eight seconds from the last fitted crest without adjustment. For comparison with [3.3b](../fem/results33b/differences.csv) also score after registering the arrest crest, from −1.5 to +4.2 s. The latter discards timing error. The earlier initial-state examples have no forecast clock. Values below are means across events in N. MAE denotes mean absolute error.
 
 | Model | Arrest MAE | Rebound MAE | Forecast RMS | Peak-aligned RMS |
 |---|---:|---:|---:|---:|
@@ -115,11 +115,11 @@ Upper-turn release in the conditional model has only −1 N average signed arres
 
 ## Where the air loss occurs
 
-[Drag integration](fem/pumping/air.py) · [Component totals](fem/results33c/air.csv) · [Spatial samples](fem/results33c/spatial.csv)
+[Drag integration](../fem/pumping/air.py) · [Component totals](../fem/results33c/air.csv) · [Spatial samples](../fem/results33c/spatial.csv)
 
 Retain vertical still-air drag with density 1.2 kg/m³, effective walker area 0.6 m², and 0.03 m effective width on each loose path, the tied centre counted once and each combined end once. Half the interval area goes to each neighboring node. Apply the exact update v′ = v/(1 + c|v|Δt/m), c = ρCᴅA/2, in half-steps around each 2 ms block. Charge the exact kinetic decrement at a shared node in proportion to each component's contribution to c. This avoids applying sequential independent drags at common nodes. Speed thresholds and RMS use incoming vertical speed at each half-step.
 
-![Spatial variation of speed and air losses after release](fem/results33c/air.png)
+![Spatial variation of speed and air losses after release](../fem/results33c/air.png)
 
 B475 conditional ascent, whole 33.468 s run. The fall column covers the first 3 s from slip to capture the broad pulse. This window is fixed for spatial comparisons and differs from the crest-based work intervals.
 
@@ -150,7 +150,7 @@ The mechanisms change one another's excitation. Removing drag greatly increases 
 
 ## Numerical verification
 
-[Full-rate extrema and balances](fem/results33c/energy.csv) · [Independent output audit](fem/pumping/compare.py) · [Regression tests](fem/test_pumping.py)
+[Full-rate extrema and balances](../fem/results33c/energy.csv) · [Independent output audit](../fem/pumping/compare.py) · [Regression tests](../fem/test_pumping.py)
 
 At every microstep retain the [3.3a](FEM3.3a.md) and [3.3a.1](FEM3.3a.1.md) fixed-support checks used in 3.3b. With E including line and walker kinetic and gravitational terms, all path elastic and relaxation energy, leash and leg storage, compute
 
@@ -174,7 +174,7 @@ The broad peak varies by about 10 N, much less than the release-phase effect. Ra
 
 ## Reproduction
 
-Run from the repository root with [Python dependencies](fem/requirements.txt), Pillow supplied with Matplotlib and g++ with C++17. Allow about 0.5 GiB for ignored histories. The earlier committed differences table supplies the 3.3b comparisons. The full historical test suite also needs the earlier installation and simulation archives.
+Run from the repository root with [Python dependencies](../fem/requirements.txt), Pillow supplied with Matplotlib and g++ with C++17. Allow about 0.5 GiB for ignored histories. The earlier committed differences table supplies the 3.3b comparisons. The full historical test suite also needs the earlier installation and simulation archives.
 
 ```bash
 export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MPLBACKEND=Agg MPLCONFIGDIR=/tmp/fem33cmpl
@@ -188,7 +188,7 @@ python3 -B -m unittest -v fem.test_pumping
 python3 -B -m unittest discover -v
 ```
 
-[Run definitions](fem/pumping/run.py) allow named subsets, e.g. `python3 -m fem.pumping.run falls B475_scaled_ascent` after training. Reduction expects the full set. Files in `fem/results33c/runs` contain JSON metadata, transitions and per-node diagnostics, 1 ms cell means and end-of-bin states in SI. Representative movie frames use 40 ms spacing from time zero. In the cycle table pumping intervals follow the command, the last can truncate at slip, and the final decay interval can truncate at run end. A/B lengths there are extensions above 1.56 m. Negative lag means extension midpoint precedes the bottom. Cell envelopes use the 41 ms box. The energy table carries raw extrema and defaults to n = 8, step 10 µs, baseline air and both branches where options are blank. The 10 new tests and 81 existing tests passed locally.
+[Run definitions](../fem/pumping/run.py) allow named subsets, e.g. `python3 -m fem.pumping.run falls B475_scaled_ascent` after training. Reduction expects the full set. Files in `fem/results33c/runs` contain JSON metadata, transitions and per-node diagnostics, 1 ms cell means and end-of-bin states in SI. Representative movie frames use 40 ms spacing from time zero. In the cycle table pumping intervals follow the command, the last can truncate at slip, and the final decay interval can truncate at run end. A/B lengths there are extensions above 1.56 m. Negative lag means extension midpoint precedes the bottom. Cell envelopes use the 41 ms box. The energy table carries raw extrema and defaults to n = 8, step 10 µs, baseline air and both branches where options are blank. The 10 new tests and 81 existing tests passed locally.
 
 ## Independent assessment and next measurements
 

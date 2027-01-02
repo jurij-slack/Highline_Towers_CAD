@@ -8,7 +8,7 @@ All 16 installation tests passed, including the three-tower fixture, JSON export
 
 ## Outcome
 
-The [site editor](scripts/site_editor.py) edits independent installations over the existing Hötting 1824 property. It supports point placement and numeric editing, attachment selection, shared anchors, arbitrary tower and connection counts, terrain and manual base elevations, line measurements, validation, atomic saves, duplication and side-by-side comparison. The [operator guide](README.md) includes controls, the [schema](README.md#files-and-schema-1), catalogue editing and the [CAD handover API](README.md#validation-and-future-cad-access).
+The [site editor](scripts/site_editor.py) edits independent installations over the existing Hötting 1824 property. It supports point placement and numeric editing, attachment selection, shared anchors, arbitrary tower and connection counts, terrain and manual base elevations, line measurements, validation, atomic saves, duplication and side-by-side comparison. The [operator guide](README.md) includes controls, the [schema](README.md#files-and-schema-1), catalogue editing and the [CAD handover API](README.md#validation-and-cad-access).
 
 All new files are under `installations/`. No existing file was changed.
 

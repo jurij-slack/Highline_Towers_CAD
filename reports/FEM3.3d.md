@@ -4,9 +4,9 @@
 
 **Adding tapes changed where fast motion and loss occurred.** On the matched 40-element B475 ascent runs the low-friction layouts reached about 35 m/s locally, up from 28 m/s untaped. The 41 ms arrest crests all stayed within 3 N of the untaped 3.194 kN. The experimental sample was 3.76 kN. Changing release phase mattered much more than spacing.
 
-[Installation and equilibrium](fem/tapes/model.py) · [Contact law](fem/tapes/contact.h) · [Run definitions](fem/tapes/run.py) · [Balances](fem/results33d/energy.csv) · [Reproduction](#reproduction)
+[Installation and equilibrium](../fem/tapes/model.py) · [Contact law](../fem/tapes/contact.h) · [Run definitions](../fem/tapes/run.py) · [Balances](../fem/results33d/energy.csv) · [Reproduction](#reproduction)
 
-**Animations** show simulated nodes and tape labels. [Irregular ascent](fem/results33d/ascent_i11.gif) and [regular upper turn](fem/results33d/upper_regular.gif) run from one second before slip to 3.18 s after, at half speed. The overview uses equal scales. The enlarged view subtracts the moving main chord on A and the gauges show change of main rest label since occupied equilibrium. Distance totals include the entire pumping train. The grey guide joins COM and ring irrespective of leash load. [Regular and irregular lateral pulses](fem/results33d/pulse.gif) show the first 1.2 s in plan at one tenth speed with magnified transverse deflection. The short velocity traces follow the backbone. All three use 25 frames/s.
+**Animations** show simulated nodes and tape labels. [Irregular ascent](../fem/results33d/ascent_i11.gif) and [regular upper turn](../fem/results33d/upper_regular.gif) run from one second before slip to 3.18 s after, at half speed. The overview uses equal scales. The enlarged view subtracts the moving main chord on A and the gauges show change of main rest label since occupied equilibrium. Distance totals include the entire pumping train. The grey guide joins COM and ring irrespective of leash load. [Regular and irregular lateral pulses](../fem/results33d/pulse.gif) show the first 1.2 s in plan at one tenth speed with magnified transverse deflection. The short velocity traces follow the backbone. All three use 25 frames/s.
 
 ## What was held constant
 
@@ -55,13 +55,13 @@ Choose k = 2 kN/m and c = 5 mm as compliant eye assumptions. A 1 N pull adds 0.5
 
 ### Static solution
 
-[Installed and settled labels, bay lengths and depths](fem/results33d/static.csv) · [Analytical checks](fem/results33d/catenary.csv)
+[Installed and settled labels, bay lengths and depths](../fem/results33d/static.csv) · [Analytical checks](../fem/results33d/catenary.csv)
 
 Specify two sequences of `Tape(main, backup, mu, fixed, clearance, k)` in metres and SI through `install`. Main labels never snap to a node. Divide the backup at its exact specified labels, assigning full elements within each bay. Only the **number** of intervals is rounded. Recompute individual rest lengths, half masses, areas, strains, branch energies and work from those lengths. The 40-element comparisons have 6–10 elements per taped bay. Use finer grids for wave checks.
 
 Shoot for the initial backbone force, each bay's starting force and free labels. Add gravity along each polygon with half weights at the ends. The difference between the next starting and previous ending tension vectors is F. Thus B = M + (c/|F| + 1/k) F for loaded eyes. Apply the interpolated forces to the backbone, invert the existing force curves, integrate lengths and close every bay and the support span together. For frictional starts assume monotone slip from installed labels to equilibrium. Enforce F·t in the static cone with equality of the appropriate sign for displaced labels. Other loading paths can stick at other equilibria. Initialize the relaxation branches at the settled positive strains. No placement work enters the subsequent dynamics.
 
-![Individual hanging bays and analytical catenary check](fem/results33d/static.png)
+![Individual hanging bays and analytical catenary check](../fem/results33d/static.png)
 
 For inextensible length L, horizontal span X and rise Z, solve 2a sinh(X/2a) = √(L²−Z²), a = horizontal tension divided by weight per metre. The low point is at X/2 − a atanh(Z/L). Compare the cosh profile at equal **arc labels** with an independently closed polygon using vertical force linear in rest length. At level, 0.36% main strain, maximum position errors for 4, 8, 16 and 32 elements are 12.18, 2.94, 0.73 and 0.18 mm. The actual elastic seed 11 A bays also agree with the inextensible limit within 6 mm at their own endpoints.
 
@@ -71,7 +71,7 @@ For inextensible length L, horizontal span X and rise Z, solve 2a sinh(X/2a) = �
 
 ## Controlled transverse motion
 
-[Modes and participation](fem/results33d/modes.csv) · [Modal refinement](fem/results33d/modal_grid.csv) · [Wave statistics](fem/results33d/waves.csv) · [Half-second envelopes](fem/results33d/envelopes.csv) · [Spatial samples](fem/results33d/spatial.csv)
+[Modes and participation](../fem/results33d/modes.csv) · [Modal refinement](../fem/results33d/modal_grid.csv) · [Wave statistics](../fem/results33d/waves.csv) · [Half-second envelopes](../fem/results33d/envelopes.csv) · [Spatial samples](../fem/results33d/spatial.csv)
 
 The [3.1b kernel](FEM3.1b.md) integrates three Cartesian components at line nodes. Gravity equilibrium and unperturbed pumping stay in the vertical span plane. The separate tests excite the horizontal cross-span direction y. The walker remains vertically guided and the foot transmits only a vertical force. The unilateral leash can exert lateral pull. There is no lateral balance controller, torsion, finite ribbon width, bending, web collision, wind or lateral drag. Disable the vertical drag split for these tests too. These results concern transverse string waves with a standing point load.
 
@@ -79,7 +79,7 @@ For each taut interval the small lateral stiffness is T/length times the two-nod
 
 Give A main an initial Gaussian velocity patch centred at 6.2 rest metres with 1 m standard deviation and exactly 0.5 J total kinetic energy. Alternatively start from rest and distribute a sinusoidal force of total amplitude 0.8 N with the same weights. Apply impulses every 2 ms and count the exact kinetic change and momentum increment. Hold leg reach constant throughout each 8 s test. The drive frequencies probe the occupied low mode and strong coarse-grid participation around 7.73 Hz taped and 8.06 Hz untaped. Equal forces can do very different work.
 
-![Lateral pulse envelopes and constant-amplitude excitation](fem/results33d/waves.png)
+![Lateral pulse envelopes and constant-amplitude excitation](../fem/results33d/waves.png)
 
 The three dissipative panels use n = 120 and 5 µs. The elastic panel uses n = 40 and 10 µs. Measure main and backup y velocities on corresponding fractions of outer rest inventory, interpolating the backup. For main velocity matrix V over seconds 4–8, define common fraction as mean-square spatial average divided by overall mean square. Also measure the largest eigenvalue of VᵀV divided by its trace. This second fraction counts a coherent standing shape even when its opposite lobes cancel. Estimate apparent amplitude decay by fitting log RMS across all sixteen half-second bins. Loss includes both material branches and sliding.
 
@@ -94,7 +94,7 @@ Individual losses in the regular pulse were .249 J web, .046 J rubber and .057 J
 
 **Redistribution.** With both branches disabled and μ = 0, regular apparent decay is .050 s⁻¹ despite zero physical loss. The eyes transfer a net .264 J to the backup and retain about .003 J more energy. Irregular apparent rates are .046–.053 s⁻¹. Different phases, reflections and transfer can shrink a main envelope in a conservative solve. An envelope slope alone cannot identify friction.
 
-![Main wavefronts and energy per metre on A](fem/results33d/spatial.png)
+![Main wavefronts and energy per metre on A](../fem/results33d/spatial.png)
 
 The heat maps use equal horizontal widths per section, red for positive y velocity and blue for negative. At about 3 m on A main, separate incoming and returning packets approximately with (vᵧ ± 316 ∂y/∂s)/2, using √(2210/.022) m/s. At n = 120 the incident peak arrives near 10 ms and the return from the end assembly near 28 ms, with 0.89 peak magnitude ratio in all four cases. This local amplitude ratio does not measure reflected energy. Later waves overlap. The spatial CSV reports sampled velocity, finite-difference acceleration RMS and half-mass kinetic contributions per node. The figures use per-metre density. Acceleration is bandwidth limited.
 
@@ -104,9 +104,9 @@ The heat maps use equal horizontal widths per section, red for positive y veloci
 
 ## Continuous B475 pumping and release
 
-[Matched histories](fem/results33d/histories.csv) · [Work, forecast and peaks](fem/results33d/pumping.csv) · [Air losses](fem/results33d/air.csv) · [Each tape](fem/results33d/contacts.csv) · [Each bay](fem/results33d/loops.csv) · [Spectral bands](fem/results33d/spectra.csv)
+[Matched histories](../fem/results33d/histories.csv) · [Work, forecast and peaks](../fem/results33d/pumping.csv) · [Air losses](../fem/results33d/air.csv) · [Each tape](../fem/results33d/contacts.csv) · [Each bay](../fem/results33d/loops.csv) · [Spectral bands](../fem/results33d/spectra.csv)
 
-Keep the [selected 3.3c drive](fem/results33c/selected.csv), 3.3 s period, 0.35 m stroke, 0.55 s ramps starting at 0.1 s, 9 kN/m leg and 2600 N cap. Keep rubber 4400 N at 80 ms, web 120 kN at 1 ms and the existing 2 ms still-air split. Use the same 10 ms withdrawal at 19.468 s on ascent or 20.400 s near the upper turn and continue for 14 s. Both start in occupied equilibrium and include uninterrupted pumping. The clocks describe the reference takeoffs. There is no retiming, velocity assignment, force adjustment or new fit for the tapes.
+Keep the [selected 3.3c drive](../fem/results33c/selected.csv), 3.3 s period, 0.35 m stroke, 0.55 s ramps starting at 0.1 s, 9 kN/m leg and 2600 N cap. Keep rubber 4400 N at 80 ms, web 120 kN at 1 ms and the existing 2 ms still-air split. Use the same 10 ms withdrawal at 19.468 s on ascent or 20.400 s near the upper turn and continue for 14 s. Both start in occupied equilibrium and include uninterrupted pumping. The clocks describe the reference takeoffs. There is no retiming, velocity assignment, force adjustment or new fit for the tapes.
 
 Register sample 395 to bin index 18667 of the simulated 1 ms A-cell means with the centred 41 ms filter. Retain the B clock of 192/4589 s per sample. Score the first 396 samples and the following eight seconds separately. Use the 3.3c crest windows of 0.9–3.0 s after slip and 2.6–4.0 s after arrest. The following comparisons use n = 40 and 10 µs. Irregular ranges cover all three seeds at μ = .05.
 
@@ -120,7 +120,7 @@ Register sample 395 to bin index 18667 of the simulated 1 ms A-cell means with t
 | Regular, .25 | 3193 / 3000 | 3555 / 3258 | 28.29 | 98 |
 | Regular, locked | 3198 / 3002 | 3557 / 3261 | 0 | 129 |
 
-![Measured and forecast forces, spatial speed, spectrum and tape work](fem/results33d/loads.png)
+![Measured and forecast forces, spatial speed, spectrum and tape work](../fem/results33d/loads.png)
 
 The pre-fall RMS stays close to 86 N for all unshielded cases. The regular low-friction forecast RMS is 483 N on ascent and 122 N on upper release. The corresponding untaped values are 476 and 122 N. The tapes leave the ascent underprediction unresolved. The 3.3b calibration, clock registration and retrospective choice of event limit independence. There is no additional validation from reusing one observed pulse for both phases.
 
@@ -144,11 +144,11 @@ The regular peak is in the tied centre. Outer backup drag grows from 523 to 613 
 
 Reducing the outer backup effective area to 25% raises regular arrest by 37 N and rebound by 36 N and doubles friction work to 19.75 J. The corresponding untaped arrest increase is 35 N. Seed 11 reaches 37.79 m/s under shielding. Reduced exposure permits larger speeds and changes their distribution even during pumping. The exposure fraction is a sensitivity assumption shared with 3.3c. These simulations do not resolve wakes or prove that taping shields a particular area.
 
-**Anchor transients.** The 80–200 Hz A-cell RMS on ascent is 13.44 N untaped, 10.83 regular and 9.42–11.43 irregular. At 20–80 Hz the corresponding values are 18.43, 13.10 and 13.82–17.66 N. For n = 80 at 5 µs the 80–200 Hz band is 12.65 untaped, 6.53 regular and 7.62 for seed 11. The unfiltered minimum changes especially strongly with resolution, falling to 7 N untaped against 1006 N regular at n = 80. The [comparison table](fem/results33d/pumping.csv) also gives the B-end broad peaks. None of these short features can be verified against a roughly 24 Hz scalar export. The CSV integrates a Hann periodogram over the first 3 s after slip. The figure smooths by averaging overlapping 500 ms Hann spectra. Millisecond averaging attenuates fast signals and cannot exclude aliasing. Neither spectral peaks nor microstep extrema are converged design loads.
+**Anchor transients.** The 80–200 Hz A-cell RMS on ascent is 13.44 N untaped, 10.83 regular and 9.42–11.43 irregular. At 20–80 Hz the corresponding values are 18.43, 13.10 and 13.82–17.66 N. For n = 80 at 5 µs the 80–200 Hz band is 12.65 untaped, 6.53 regular and 7.62 for seed 11. The unfiltered minimum changes especially strongly with resolution, falling to 7 N untaped against 1006 N regular at n = 80. The [comparison table](../fem/results33d/pumping.csv) also gives the B-end broad peaks. None of these short features can be verified against a roughly 24 Hz scalar export. The CSV integrates a Hann periodogram over the first 3 s after slip. The figure smooths by averaging overlapping 500 ms Hann spectra. Millisecond averaging attenuates fast signals and cannot exclude aliasing. Neither spectral peaks nor microstep extrema are converged design loads.
 
 ## Verification
 
-[Native sliding check](fem/tapes/check.cpp) · [Tests](fem/test_tapes.py) · [Reduction](fem/tapes/compare.py) · [Every run](fem/results33d/energy.csv)
+[Native sliding check](../fem/tapes/check.cpp) · [Tests](../fem/test_tapes.py) · [Reduction](../fem/tapes/compare.py) · [Every run](../fem/results33d/energy.csv)
 
 Retain the [3.3a](FEM3.3a.md) and [3.3a.1](FEM3.3a.1.md) accounting convention and [3.3c](FEM3.3c.md) fixed-support limits. At integration rate use
 
@@ -173,7 +173,7 @@ The last three rows compare with 40 at 5 µs. Use the same cuts, labels, split a
 
 ## Reproduction
 
-Use the repository root, [existing dependencies](fem/requirements.txt), Pillow, DejaVu Sans and g++ with C++17. Allow about 3 GiB for ignored histories. The full historical test suite also needs the earlier installation and simulation archives.
+Use the repository root, [existing dependencies](../fem/requirements.txt), Pillow, DejaVu Sans and g++ with C++17. Allow about 3 GiB for ignored histories. The full historical test suite also needs the earlier installation and simulation archives.
 
 ```bash
 export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MPLBACKEND=Agg MPLCONFIGDIR=/tmp/fem33dmpl
@@ -186,7 +186,7 @@ python3 -B -m unittest -v fem.test_tapes
 python3 -B -m unittest discover -v
 ```
 
-For a subset use e.g. `python3 -m fem.tapes.run ascent_regular ascent_i11 fine0_regular`. Reduction expects the whole set. In [run definitions](fem/tapes/run.py), bare means untaped, free means frictionless, rough means .25 and locked means fixed. Prefixes grid, dense, refine and fine mark resolution studies. See the energy CSV for each mesh and timestep. The histories store SI 1 ms cell means and lateral A pull, 2 ms energy channels, node paths and rest lengths, and snapshots of positions, velocities, main labels, cumulative distances and losses. In spatial.csv paths 3 and 7 are A and B outer mains, 4 and 8 their backups. In contacts.csv eyes 1–4 are A and 5–8 are B in increasing span coordinates.
+For a subset use e.g. `python3 -m fem.tapes.run ascent_regular ascent_i11 fine0_regular`. Reduction expects the whole set. In [run definitions](../fem/tapes/run.py), bare means untaped, free means frictionless, rough means .25 and locked means fixed. Prefixes grid, dense, refine and fine mark resolution studies. See the energy CSV for each mesh and timestep. The histories store SI 1 ms cell means and lateral A pull, 2 ms energy channels, node paths and rest lengths, and snapshots of positions, velocities, main labels, cumulative distances and losses. In spatial.csv paths 3 and 7 are A and B outer mains, 4 and 8 their backups. In contacts.csv eyes 1–4 are A and 5–8 are B in increasing span coordinates.
 
 ## Independent assessment
 
