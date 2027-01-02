@@ -24,16 +24,18 @@ class Tape:
     k: float = 2000.
 
 
-def layout(seed=None, **props):
+def layout(seed=None, *, cut=CUT, **props):
     """Five bays per side, independently randomized conditional on total cut."""
     rng = np.random.default_rng(seed)
     sides = []
     for _ in range(2):
-        gaps = np.full(5, CUT/5)
+        if seed is not None and not 15 < cut < 25:
+            raise ValueError("Infeasible tape pitch")
+        gaps = np.full(5, cut/5)
         if seed is not None:
             while True:
                 gaps[:4] = rng.uniform(3, 5, 4)
-                gaps[4] = CUT-gaps[:4].sum()
+                gaps[4] = cut-gaps[:4].sum()
                 if 3 <= gaps[4] <= 5:
                     break
         sides.append(tuple(Tape(s, s*EXTRA, **props) for s in gaps.cumsum()[:-1]))
@@ -45,6 +47,12 @@ def install(sides=((), ()), n=40, us=10, elastic=False, *,
     """Unloaded is a static-only state with a zero-mass walker placeholder."""
     K = dict(web_K=0., rubber_K=0.) if elastic else {}
     m = occupied(n=n, us=us, cut=cut, scale=scale, extra=excess, **K)
+    return attach(m, sides, cut, excess, unloaded)
+
+
+def attach(m, sides, cut, excess=.025, unloaded=False):
+    """Conform an existing installation, keeping the locked cut."""
+    n = m.n
     if unloaded:
         m.q[:] = m.q0
         m.mass[-1] = 0.
@@ -115,7 +123,9 @@ def equilibrium(m):
     mobile = fixed==0
     lengths = np.array([r.sum() for _,r in bays])
     pitch = cut/n
-    zero = -(m.standing if m.mass[-1] else m.unloaded)['pulls_N'][1,[0,2]]
+    target_end = m.q[-2,[0,2]].copy()
+    pull_b = (m.standing if m.mass[-1] else m.unloaded)['pulls_N'][1]
+    zero = -(pull_b @ m.basis.T)[[0,2]]
     zero[1] -= g*m.mass.sum()
     # Forces increasing by the lumped weights give each bay's polygon.
     bay_index = np.repeat(np.arange(len(bays)), [len(r) for _,r in bays])
@@ -171,7 +181,7 @@ def equilibrium(m):
             m.q[node.astype(int)[:,None],[0,2]] = eye
         if hold:
             stick = s-initial
-        return np.r_[q[-1]-[50.,0.], (closure+origin-target).ravel(),stick[mobile]]
+        return np.r_[q[-1]-target_end, (closure+origin-target).ravel(),stick[mobile]]
 
     seed = np.r_[zero,guess,initial[mobile]]
     seed = root(lambda x: residual(x,hold=True),seed,tol=1e-11).x

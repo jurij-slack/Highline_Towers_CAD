@@ -15,13 +15,15 @@ class Guys:
         self.options = []
         self.laws = []
         self.curves = {}
-        lib = Library() if loops else None
+        lib = None
         for key, _, _ in records:
             defaults = cfg["guy"]
             if key in loops:
                 defaults = {"webbing_id": loops[key], "anchor_N_m": None} | cfg["intermediate"]
             o = defaults | cfg["guy_overrides"].get(key, {})
-            if key in loops:
+            if "webbing_id" in o:
+                if lib is None:
+                    lib = Library()
                 wid = o["webbing_id"]
                 if wid not in self.curves:
                     self.curves[wid] = (lib.webbing(wid), [])
@@ -40,7 +42,7 @@ class Guys:
         self.flex = np.array(
             [0 if o["anchor_N_m"] is None else 1 / o["anchor_N_m"] for o in self.options]
         )
-        self.linear_compliance = np.array([1/m.EA_N if isinstance(m, Guy) else 0
+        self.linear_compliance = np.array([1/m.EA_N if isinstance(m, Guy) else 0.
                                            for m in self.laws])[:, None]
         lengths = np.linalg.norm(self.anchor - initial, axis=1)
         nominal = np.array([o["preload_N"] for o in self.options], float)

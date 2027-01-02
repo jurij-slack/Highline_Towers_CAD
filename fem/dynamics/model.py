@@ -54,9 +54,10 @@ def kernel():
     return fn
 
 
-def installations(config, refinement=1):
-    cfg = configurations()[config][0]
-    cfg["mesh"].update(beam=refinement, guy=8 * refinement)
+def installations(config, refinement=1, *, custom=None):
+    cfg = custom if custom is not None else configurations()[config][0]
+    if custom is None:
+        cfg["mesh"].update(beam=refinement, guy=8 * refinement)
     m = Installation(cfg)
     for name, stage, args in stages("normal", 72):
         if "mass" in args:

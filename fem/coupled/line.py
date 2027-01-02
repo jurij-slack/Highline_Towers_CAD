@@ -37,17 +37,17 @@ def kernel():
     return lib
 
 
-def install(c, layout="D", hardware=0.10):
+def install(c, layout="D", hardware=0.10, *, config=None, empty=False):
     """Lock the original LC2 cut before fitting ring and changing line mesh."""
     if layout not in ("D", "B") or c["installation"] or c["elements"] % 2:
         raise ValueError("Expected B or D with standard inventory and even line mesh")
-    for stage, m, state in installations(layout):
+    for stage, m, state in installations(layout, custom=config):
         if stage == 2:
             break
     if c["gravity_m_s2"] != m.g:
         raise ValueError("Gravity mismatch")
     m.rig.n = c["elements"]
-    for kg in [0] if c["incoming"] else [0, c["walker_kg"] / 2, c["walker_kg"]]:
+    for kg in [0] if c["incoming"] or empty else [0, c["walker_kg"] / 2, c["walker_kg"]]:
         m.rig.c["walker_kg"] = kg + c["ring_kg"]
         state, _ = m.solve(3)
     towers = [Tower(m, state, s, hardware) for s in "AB"]
@@ -76,6 +76,11 @@ def clone(line):
     trial = copy(line)
     for k in ("q", "v", "memory", "off"):
         setattr(trial, k, getattr(line, k).copy())
+    if hasattr(line, "tapes"):
+        trial.tapes = line.tapes.copy()
+    if hasattr(line, "mount"):
+        trial.mount = copy(line.mount)
+        trial.mount.state = line.mount.state.copy()
     return trial
 
 

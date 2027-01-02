@@ -93,3 +93,6 @@ Thumbs.db
 
 # FEM 3.3b decimated histories. Keep compact evidence and overlay plots.
 /fem/results33b/runs/
+
+# FEM 3.4 local checkpoints, sampled histories and large films
+/fem/results34/runs/

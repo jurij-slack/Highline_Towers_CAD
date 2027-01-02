@@ -76,6 +76,7 @@ extern "C" int bounce(int count, int ring, int n, int paths, int steps, int stri
             q[a] = heads[0]; q[b] = heads[1];
             v[a] = heads[2]; v[b] = heads[3];
         }
+        if (!mass[w]) q[w] = q[ring];
         forces(count,ring,q,f.data(),mass,g,offset,length,stiffness,row,false);
         double time = (start+t)*dt;
         double gap = q[w].z-q[ring].z;
@@ -187,7 +188,7 @@ extern "C" int bounce(int count, int ring, int n, int paths, int steps, int stri
         Vec momentum{};
         double kinetic = 0, gravity = 0, walker_y = 0;
         for (int i=0; i<count; ++i) {
-            bool free = i<a || i==w;
+            bool free = i<a || (i==w && mass[w]>0);
             Vec kick = free ? f[i]*(.5*dt/mass[i]) : Vec{};
             if (t) v[i] = v[i]+kick;
             if (save) {
@@ -201,7 +202,7 @@ extern "C" int bounce(int count, int ring, int n, int paths, int steps, int stri
             }
             if (i==w) {
                 walker_y = v[i].y;
-                row[5] = q[i].z; row[6] = v[i].z; row[7] = f[i].z/mass[i];
+                row[5] = q[i].z; row[6] = v[i].z; row[7] = mass[i] ? f[i].z/mass[i] : 0.;
             }
             if (i==ring) { row[8] = q[i].z; row[9] = v[i].z; }
             if (t<steps && free) {

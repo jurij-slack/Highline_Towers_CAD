@@ -125,7 +125,7 @@ class Run:
             if heads.shape != (steps+1, 3, 2, 3) or not np.isfinite(heads).all():
                 raise ValueError("Check prescribed head histories")
         c = self.c
-        if self.mass[-1] <= 0:
+        if self.mass[-1] <= 0 and not (self.mass[-1] == 0 and getattr(self,"empty",False) and pump is None):
             raise ValueError("Cannot advance a static-only unloaded mesh")
         if not 0 <= steps <= 1000000 or (stride is not None and stride<1):
             raise ValueError("Invalid step count or stride")
@@ -155,8 +155,8 @@ class Run:
                   getattr(self, "rest", None))
         mount = getattr(self, "mount", None)
         if mount is not None:
-            if pump is None or heads is not None or shear < 0:
-                raise ValueError("Remount requires fixed supports and lateral pumping model")
+            if pump is None or shear < 0:
+                raise ValueError("Remount requires lateral pumping model")
             state = mount.checked(self)
             support = np.zeros((steps+1, 9))
         error = kernel()(len(self.mass), self.ring, self.n, len(PATHS), steps, stride or 1,
